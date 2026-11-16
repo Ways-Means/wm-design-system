@@ -1,0 +1,60 @@
+{
+  "space": {
+    "$type": "dimension",
+    "$description": "Spacing steps, named by their pixel size. Taken from the values The Means uses most.",
+    "1": { "$value": "1px" },
+    "2": { "$value": "2px" },
+    "4": { "$value": "4px" },
+    "6": { "$value": "6px" },
+    "8": { "$value": "8px" },
+    "10": { "$value": "10px" },
+    "12": { "$value": "12px" },
+    "14": { "$value": "14px" },
+    "16": { "$value": "16px" },
+    "24": { "$value": "24px" }
+  },
+  "size": {
+    "radius": {
+      "$type": "dimension",
+      "2": { "$value": "2px" },
+      "4": { "$value": "4px" },
+      "6": { "$value": "6px" },
+      "8": { "$value": "8px" },
+      "10": { "$value": "10px" },
+      "12": { "$value": "12px" },
+      "pill": { "$value": "999px" }
+    },
+    "text": {
+      "$type": "dimension",
+      "$description": "Type sizes. 13px is The Means' body size; 12px is its most used.",
+      "xs": { "$value": "11px" },
+      "sm": { "$value": "12px" },
+      "base": { "$value": "13px" },
+      "md": { "$value": "14px" },
+      "lg": { "$value": "15px" },
+      "xl": { "$value": "17px" },
+      "2xl": { "$value": "22px" },
+      "3xl": { "$value": "28px" }
+    },
+    "leading": {
+      "$type": "number",
+      "tight": { "$value": 1.2 },
+      "normal": { "$value": 1.4 }
+    }
+  },
+  "typeface": {
+    "$type": "fontFamily",
+    "system": {
+      "$value": ["-apple-system", "BlinkMacSystemFont", "SF Pro Text", "Helvetica Neue", "system-ui", "Segoe UI", "Roboto", "sans-serif"]
+    },
+    "system-mono": {
+      "$value": ["ui-monospace", "SF Mono", "SFMono-Regular", "Menlo", "Consolas", "Liberation Mono", "monospace"]
+    },
+    "helvetica": {
+      "$value": ["Helvetica Neue", "Helvetica", "Arial", "sans-serif"]
+    },
+    "jetbrains-mono": {
+      "$value": ["JetBrains Mono", "ui-monospace", "SFMono-Regular", "Menlo", "monospace"]
+    }
+  }
+}

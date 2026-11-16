@@ -1,0 +1,32 @@
+{
+  "color": {
+    "$type": "color",
+    "$description": "From wm-statusboard app/globals.css: --wm-bg, --wm-plate, --wm-row, --wm-border, --wm-ink, --wm-muted and the stage colours. Roles not listed here come from The Means' dark appearance.",
+    "background": { "$value": "{palette.slate.950}" },
+    "foreground": { "$value": "{palette.slate.50}" },
+    "card": { "$value": "{palette.slate.900}" },
+    "card-foreground": { "$value": "{palette.slate.50}" },
+    "popover": { "$value": "{palette.slate.900}" },
+    "popover-foreground": { "$value": "{palette.slate.50}" },
+    "secondary": { "$value": "{palette.slate.850}" },
+    "secondary-hover": { "$value": "{palette.slate.800}" },
+    "secondary-foreground": { "$value": "{palette.slate.50}" },
+    "muted": { "$value": "{palette.slate.850}" },
+    "muted-foreground": { "$value": "{palette.slate.300}" },
+    "good": { "$value": "{palette.green.300}" },
+    "warn": { "$value": "{palette.stage.gold}" },
+    "border": { "$value": "{palette.slate.775}" },
+    "border-strong": { "$value": "{palette.slate.700}" },
+    "input": { "$value": "{palette.slate.700}" }
+  },
+  "radius": {
+    "$type": "dimension",
+    "default": { "$value": "{size.radius.6}" },
+    "panel": { "$value": "{size.radius.8}" }
+  },
+  "font": {
+    "$type": "fontFamily",
+    "sans": { "$value": "{typeface.helvetica}" },
+    "mono": { "$value": "{typeface.jetbrains-mono}" }
+  }
+}

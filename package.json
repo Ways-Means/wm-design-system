@@ -1,0 +1,13 @@
+{
+  "name": "wm-design-system",
+  "private": true,
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "build": "npm run build -w @wm/tokens",
+    "test": "npm test -w @wm/tokens",
+    "storybook": "npm run storybook -w @wm/storybook"
+  }
+}

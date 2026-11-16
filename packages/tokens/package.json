@@ -1,0 +1,25 @@
+{
+  "name": "@wm/tokens",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Ways & Means design tokens: the one source for CSS variables, Tailwind, Swift, Figma and Storybook.",
+  "files": [
+    "dist",
+    "src"
+  ],
+  "exports": {
+    "./tokens.css": "./dist/tokens.css",
+    "./theme.css": "./dist/theme.css",
+    "./tailwind-preset": "./dist/tailwind-preset.cjs",
+    "./tokens.json": "./dist/tokens.json",
+    "./WMTokens.swift": "./dist/WMTokens.swift"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node build.mjs && node --test test.mjs"
+  },
+  "devDependencies": {
+    "style-dictionary": "5.8.0"
+  }
+}

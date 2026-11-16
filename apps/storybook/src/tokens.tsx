@@ -1,0 +1,174 @@
+// The token pages. Everything is read from @wm/tokens/tokens.json and drawn
+// with the live --wm-* variables, so a page cannot drift from the tokens.
+import { useEffect, useState } from "react";
+import tokens from "@wm/tokens/tokens.json";
+
+export type Role = (typeof tokens.roles)[number];
+export const roles = tokens.roles;
+
+// The value a variable has now, following theme and appearance changes.
+function useLive(css: string) {
+  const read = () => getComputedStyle(document.documentElement).getPropertyValue(css).trim();
+  const [value, setValue] = useState(read);
+  useEffect(() => {
+    const observer = new MutationObserver(() => setValue(read()));
+    observer.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme", "data-wm-theme"] });
+    setValue(read());
+    return () => observer.disconnect();
+  }, [css]);
+  return value;
+}
+
+const nameOf = (role: Role) => role.path.replace(/^color\./, "");
+
+function Swatch({ role }: { role: Role }) {
+  const value = useLive(role.css);
+  return (
+    <figure className="swatch">
+      <div className="chip" style={{ background: `var(${role.css})` }} />
+      <figcaption>
+        <strong>{nameOf(role)}</strong>
+        <code>{role.css}</code>
+        <span className="value">{value}</span>
+        <span className="note">{role.description}</span>
+      </figcaption>
+    </figure>
+  );
+}
+
+export function Swatches({ filter }: { filter: (role: Role) => boolean }) {
+  return (
+    <div className="swatches">
+      {roles.filter(filter).map((role) => (
+        <Swatch key={role.path} role={role} />
+      ))}
+    </div>
+  );
+}
+
+// Cost categories as The Means shows them: a pill of text on its tint.
+export function Categories() {
+  const names = [...new Set(roles.filter((r) => r.path.startsWith("color.category.")).map((r) => r.path.split(".")[2]))];
+  return (
+    <div className="pills">
+      {names.map((name) => (
+        <span
+          key={name}
+          className="pill"
+          style={{ background: `var(--wm-category-${name}-bg)`, color: `var(--wm-category-${name}-fg)` }}
+        >
+          {name.replace("-", " ")}
+        </span>
+      ))}
+    </div>
+  );
+}
+
+export function TypeScale() {
+  const sizes = tokens.primitives.filter((p) => p.path.startsWith("size.text."));
+  return (
+    <table className="table">
+      <tbody>
+        {sizes.map((size) => (
+          <tr key={size.path}>
+            <td><code>{size.css}</code></td>
+            <td>{String(size.value)}</td>
+            <td style={{ fontSize: `var(${size.css})` }}>Bid total for Northbound, shoot day 2</td>
+            <td style={{ fontSize: `var(${size.css})`, fontFamily: "var(--wm-font-mono)" }}>1,284,350.00</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  );
+}
+
+export function Shape() {
+  const radii = tokens.primitives.filter((p) => p.path.startsWith("size.radius."));
+  const space = tokens.primitives.filter((p) => p.path.startsWith("space."));
+  const shadows = roles.filter((r) => r.path.startsWith("shadow.") || r.path.startsWith("radius."));
+  return (
+    <>
+      <h3>In use</h3>
+      <div className="shapes">
+        {shadows.map((role) => (
+          <figure key={role.path} className="shape">
+            <div
+              className="box"
+              style={
+                role.path.startsWith("shadow.")
+                  ? { boxShadow: `var(${role.css})`, borderRadius: "var(--wm-radius)" }
+                  : { borderRadius: `var(${role.css})`, border: "1px solid var(--wm-border-strong)" }
+              }
+            />
+            <figcaption>
+              <code>{role.css}</code>
+              <span className="note">{role.description}</span>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+      <h3>Radius steps</h3>
+      <div className="shapes">
+        {radii.map((r) => (
+          <figure key={r.path} className="shape">
+            <div className="box" style={{ borderRadius: `var(${r.css})`, border: "1px solid var(--wm-border-strong)" }} />
+            <figcaption><code>{r.css}</code> {String(r.value)}</figcaption>
+          </figure>
+        ))}
+      </div>
+      <h3>Space steps</h3>
+      <table className="table">
+        <tbody>
+          {space.map((s) => (
+            <tr key={s.path}>
+              <td><code>{s.css}</code></td>
+              <td>{String(s.value)}</td>
+              <td><div className="bar" style={{ width: `var(${s.css})` }} /></td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </>
+  );
+}
+
+function MappingRow({ role }: { role: Role }) {
+  const value = useLive(role.css);
+  return (
+    <tr>
+      <td><code>{role.path}</code></td>
+      <td><code>{role.css}</code></td>
+      <td><code>{role.tailwind}</code></td>
+      <td>{role.shadcn ? <code>{role.shadcn}</code> : "—"}</td>
+      <td><code>{role.swift}</code></td>
+      <td>{role.means ? <code>{role.means}</code> : "—"}</td>
+      <td>
+        {role.type === "color" && <span className="dot" style={{ background: `var(${role.css})` }} />}
+        <span className="value">{value}</span>
+      </td>
+    </tr>
+  );
+}
+
+export function Mapping() {
+  return (
+    <table className="table mapping">
+      <thead>
+        <tr>
+          <th>Token</th>
+          <th>CSS</th>
+          <th>Tailwind v4</th>
+          <th>shadcn</th>
+          <th>Swift</th>
+          <th>The Means (old)</th>
+          <th>Now</th>
+        </tr>
+      </thead>
+      <tbody>
+        {roles.map((role) => (
+          <MappingRow key={role.path} role={role} />
+        ))}
+      </tbody>
+    </table>
+  );
+}

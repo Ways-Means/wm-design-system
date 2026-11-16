@@ -1,0 +1,79 @@
+import type { Meta, StoryObj } from "@storybook/react-vite";
+import type { ReactNode } from "react";
+import { Categories, Mapping, Shape, Swatches, TypeScale } from "./tokens";
+
+function Page({ title, intro, children }: { title: string; intro: string; children: ReactNode }) {
+  return (
+    <main className="page">
+      <h1>{title}</h1>
+      <p className="intro">{intro}</p>
+      {children}
+    </main>
+  );
+}
+
+const meta: Meta = { title: "Tokens" };
+export default meta;
+type Story = StoryObj;
+
+const isColour = (path: string) => path.startsWith("color.");
+
+export const ColourRoles: Story = {
+  name: "Colour roles",
+  render: () => (
+    <Page
+      title="Colour roles"
+      intro="What each colour is for. Use the toolbar to see each theme in light and dark."
+    >
+      <Swatches filter={(r) => isColour(r.path) && !r.path.startsWith("color.stage.") && !r.path.startsWith("color.category.")} />
+    </Page>
+  ),
+};
+
+export const StageColours: Story = {
+  name: "Stage colours",
+  render: () => (
+    <Page title="Stage colours" intro="A job's stage, the same in every app: bidding, production, post, wrapped.">
+      <Swatches filter={(r) => r.path.startsWith("color.stage.")} />
+    </Page>
+  ),
+};
+
+export const CostCategories: Story = {
+  name: "Cost categories",
+  render: () => (
+    <Page title="Cost categories" intro="The tints The Means gives each kind of recorded cost.">
+      <Categories />
+      <Swatches filter={(r) => r.path.startsWith("color.category.")} />
+    </Page>
+  ),
+};
+
+export const Type: Story = {
+  render: () => (
+    <Page title="Type" intro="The type steps, in the theme's text face and its figure face.">
+      <TypeScale />
+    </Page>
+  ),
+};
+
+export const SpaceRadiusShadow: Story = {
+  name: "Space, radius and shadow",
+  render: () => (
+    <Page title="Space, radius and shadow" intro="The roles in use first, then the steps they are drawn from.">
+      <Shape />
+    </Page>
+  ),
+};
+
+export const TokenMapping: Story = {
+  name: "Token mapping",
+  render: () => (
+    <Page
+      title="Token mapping"
+      intro="Every role and its name in each place it is used. Now is the value in the theme and appearance chosen in the toolbar."
+    >
+      <Mapping />
+    </Page>
+  ),
+};

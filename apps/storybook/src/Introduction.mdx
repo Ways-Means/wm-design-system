@@ -1,0 +1,31 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Introduction" />
+
+# Ways & Means design system
+
+The tokens shared by Ways & Means apps: The Means, the statusboard and, later, the reel site.
+
+## Three tiers
+
+1. **Primitives**: the palette, type sizes, space, radii and typefaces. Apps never use them directly.
+2. **Roles**: what a value is for, such as `background`, `primary`, `border` or `stage.production`. The colour names follow shadcn/ui, so shadcn components work unchanged.
+3. **Themes**: the values each app gives the roles. `means` has light and dark, `board` is dark only, and `brand` is a stub until there is a brand source.
+
+## Where the truth is
+
+`packages/tokens/src` (DTCG JSON) is the only source. Everything else is built from it:
+
+- `tokens.css`: `--wm-*` variables, light and dark following the device or `data-theme`, and the theme from `data-wm-theme`
+- `theme.css` for Tailwind v4 and `tailwind-preset.cjs` for Tailwind v3
+- `WMTokens.swift` for the macOS and iOS apps
+- `tokens.json`, which these pages, the Figma file and the dials in The Means all read
+
+Figma and the dials never feed back on their own.
+
+## Proposing a change
+
+1. In The Means, run `npm run dev` and open the dials (bottom right).
+2. Move the dials until it looks right, in light and in dark.
+3. **Export changes** downloads `tokens-diff.json`.
+4. Merge it into `packages/tokens/src/themes/`, run `npm test` in `packages/tokens`, and open a pull request.
