@@ -218,7 +218,10 @@ const json = {
     css: cssName(role.path),
     tailwind: tailwindName(role.path),
     shadcn: role.shadcn ?? null,
-    swift: swiftName(role.path),
+    // WMTokens.swift has colours, sizes and numbers; shadows and font stacks stay CSS-only.
+    swift: ["color", "dimension", "number"].includes(resolved[`${defaultTheme}.light`].get(role.path).type)
+      ? swiftName(role.path)
+      : null,
     means: role.means ?? null,
     values: Object.fromEntries(
       Object.entries(resolved).map(([key, tokens]) => {

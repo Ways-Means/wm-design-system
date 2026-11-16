@@ -140,7 +140,7 @@ function MappingRow({ role }: { role: Role }) {
       <td><code>{role.css}</code></td>
       <td><code>{role.tailwind}</code></td>
       <td>{role.shadcn ? <code>{role.shadcn}</code> : "—"}</td>
-      <td><code>{role.swift}</code></td>
+      <td>{role.swift ? <code>{role.swift}</code> : "—"}</td>
       <td>{role.means ? <code>{role.means}</code> : "—"}</td>
       <td>
         {role.type === "color" && <span className="dot" style={{ background: `var(${role.css})` }} />}

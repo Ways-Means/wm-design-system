@@ -41,7 +41,7 @@ test("every old The Means variable has exactly one role", () => {
 
 test("names are unique in each place", () => {
   for (const field of ["path", "css", "tailwind", "swift"]) {
-    const names = tokens.roles.map((role) => role[field]);
+    const names = tokens.roles.map((role) => role[field]).filter(Boolean);
     assert.equal(new Set(names).size, names.length, field);
   }
 });

@@ -23,5 +23,9 @@ Change a token in the JSON, never in a built file. In The Means, `npm run dev`
 has dials (bottom right) to try values live; **Export changes** gives a DTCG
 file to merge into `src/themes/`.
 
+Figma: [Ways & Means Design System](https://www.figma.com/design/b7iGYLKt8osuuMeRIVizvM)
+(variables and token pages, pushed from `tokens.json`; never edited by hand).
+For now it is in a personal Figma team, not a Ways & Means one.
+
 Not hosted yet: The Means links `packages/tokens` with a `file:` dependency,
 so this repo must sit beside `the-means` and be built first.
