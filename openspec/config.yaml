@@ -13,6 +13,10 @@ context: |
     (themes.json: means light/dark, board dark, site light).
   - apps/storybook: Storybook 10 (React, Vite); every page is drawn from
     tokens.json.
+  - packages/mcp (@ways-means/mcp): read-only stdio MCP server answering from
+    the installed tokens.json (get_system, find_tokens, get_token, get_theme,
+    compare_themes); see the mcp spec. npm test at the root runs its
+    protocol tests after the token tests.
   - Figma: "Ways & Means Design System",
     https://www.figma.com/design/b7iGYLKt8osuuMeRIVizvM (file key
     b7iGYLKt8osuuMeRIVizvM; personal team for now). Variables and doc pages
