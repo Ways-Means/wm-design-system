@@ -1,5 +1,5 @@
 {
-  "$description": "From ways-means.co (17 Nov 2026): grey field, black type, Inter, orange as the accent for selected and hovered pills, 8px image corners. Roles the site has no colour for (muted, warn, good, destructive, stage and category colours, shadows, mono face) are The Means' light values.",
+  "$description": "The ways-means.co theme, taken from the live site on 17 Nov 2026 (its Cargo stylesheet and WM.palette script). Only what the site defines is here; everything else comes from means/light.json.",
   "color": {
     "$type": "color",
     "background": {

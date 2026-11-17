@@ -20,16 +20,12 @@
       ]
     }
   },
-  "brand": {
-    "description": "Ways & Means brand, from ways-means.co: grey field, black type, Inter, orange accent. No dark appearance on the site; dark is The Means' with Inter.",
+  "site": {
+    "description": "ways-means.co: grey field, black type, Inter, orange accent. Light only, as the site is. Roles the site has no colour for (muted, warn, good, destructive, stage and category colours, shadows, mono face) are The Means' light values.",
     "appearances": {
       "light": [
         "means/light.json",
-        "brand/light.json"
-      ],
-      "dark": [
-        "means/dark.json",
-        "brand/dark.json"
+        "site/light.json"
       ]
     }
   }
