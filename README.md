@@ -12,12 +12,14 @@ Dictionary into everything else.
 | `packages/tokens/src/themes` | Each theme's values for the roles: `means` (light, dark), `board` (dark), `site` (light, from ways-means.co) |
 | `packages/tokens/dist` | Built: `tokens.css`, `theme.css` (Tailwind v4), `tailwind-preset.cjs` (v3), `WMTokens.swift`, `tokens.json` |
 | `apps/storybook` | Token pages, all drawn from `tokens.json` |
+| `packages/mcp` | Read-only MCP server that answers questions about the tokens |
 
 ```
 npm install
 npm run build        # the tokens
-npm test             # build, then check every role resolves in every theme
+npm test             # build, check the tokens, then test the MCP server
 npm run storybook    # http://localhost:6006
+npm run mcp          # the MCP server, on stdio
 ```
 
 ## Themes
@@ -77,6 +79,26 @@ Tailwind v4, or the `@ways-means/tokens/tailwind-preset` preset for v3).
 - **Trying unpublished tokens**: in the app,
   `npm install --no-save ../../wm-design-system/packages/tokens` (after
   `npm run build` here) uses your local build until the next `npm ci`.
+
+## MCP server
+
+`packages/mcp` is a read-only MCP server so agents can use the tokens without
+guessing names. It answers from the built `tokens.json` (run `npm run build`
+first) and changes nothing.
+
+| Tool | Gives |
+|---|---|
+| `get_system` | themes and appearances, how to apply them, what to import, the rules |
+| `find_tokens` | roles matching a name, purpose ("error text") or value ("#ff5f1f") |
+| `get_token` | one role by any name: `color.primary`, `--wm-primary`, `--color-primary`, `primary`, or The Means' old `--accent-fill` |
+| `get_theme` | every role's value in one theme and appearance |
+| `compare_themes` | the roles that differ between themes |
+
+To use it from Claude Code in any project on this machine:
+
+```
+claude mcp add --scope user wm-design-system -- node /path/to/wm-design-system/packages/mcp/src/server.mjs
+```
 
 ## Releasing
 

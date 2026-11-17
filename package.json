@@ -7,7 +7,8 @@
   ],
   "scripts": {
     "build": "npm run build -w @ways-means/tokens",
-    "test": "npm test -w @ways-means/tokens",
-    "storybook": "npm run storybook -w @ways-means/storybook"
+    "test": "npm test -w @ways-means/tokens && npm test -w @ways-means/mcp",
+    "storybook": "npm run storybook -w @ways-means/storybook",
+    "mcp": "node packages/mcp/src/server.mjs"
   }
 }
