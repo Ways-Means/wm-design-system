@@ -48,5 +48,6 @@ Figma: [Ways & Means Design System](https://www.figma.com/design/b7iGYLKt8osuuMe
 (variables and token pages, pushed from `tokens.json`; never edited by hand).
 For now it is in a personal Figma team, not a Ways & Means one.
 
-Not hosted yet: The Means links `packages/tokens` with a `file:` dependency,
+Repo: https://github.com/Ways-Means/wm-design-system (private). Packages are
+not published yet: The Means links `packages/tokens` with a `file:` dependency,
 so this repo must sit beside `the-means` and be built first.

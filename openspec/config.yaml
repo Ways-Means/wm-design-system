@@ -22,7 +22,8 @@ context: |
     npm run dev export DTCG diffs), the Figma file.
   - Direction of truth: JSON -> everything else. Figma and the dials never
     write back on their own; their changes are merged into src/ on purpose.
-  - Not hosted yet: no git remote, no published packages.
+  - Repo: https://github.com/Ways-Means/wm-design-system (private). No
+    published packages yet; The Means uses a file: dependency.
 
 rules:
   proposal:
