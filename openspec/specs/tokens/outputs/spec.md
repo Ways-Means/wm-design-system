@@ -2,7 +2,7 @@
 
 ## Purpose
 
-The files `@wm/tokens` builds for each kind of consumer, and the names each uses.
+The files `@ways-means/tokens` builds for each kind of consumer, and the names each uses.
 
 ## Requirements
 
