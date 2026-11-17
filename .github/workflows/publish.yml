@@ -1,0 +1,43 @@
+name: Publish tokens
+
+# Publishes @ways-means/tokens to the org's GitHub Packages registry when main
+# has a version of it that is not published yet. A token change without a
+# version bump publishes nothing (see README, Releasing).
+on:
+  push:
+    branches: [main]
+    paths: ["packages/tokens/**", ".github/workflows/publish.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+concurrency:
+  group: publish-tokens
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    env:
+      NODE_AUTH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          registry-url: https://npm.pkg.github.com
+          scope: "@ways-means"
+      - run: npm ci
+      - run: npm test
+      - run: npm run build -w @ways-means/storybook
+      - name: Publish if this version is new
+        run: |
+          version=$(node -p 'require("./packages/tokens/package.json").version')
+          if npm view "@ways-means/tokens@$version" version > /dev/null 2>&1; then
+            echo "::notice::@ways-means/tokens@$version is already published, so nothing was published. Bump packages/tokens/package.json to release token changes."
+          else
+            npm publish -w @ways-means/tokens
+            echo "::notice::Published @ways-means/tokens@$version"
+          fi

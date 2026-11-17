@@ -1,0 +1,22 @@
+name: Check
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm test
+      - run: npm run build -w @ways-means/storybook
+      - name: Specs and open changes are valid
+        run: npx --yes @fission-ai/openspec@1.13.1 validate --all --no-interactive

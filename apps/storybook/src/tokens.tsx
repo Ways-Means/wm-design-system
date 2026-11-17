@@ -1,7 +1,7 @@
-// The token pages. Everything is read from @wm/tokens/tokens.json and drawn
+// The token pages. Everything is read from @ways-means/tokens/tokens.json and drawn
 // with the live --wm-* variables, so a page cannot drift from the tokens.
 import { useEffect, useState } from "react";
-import tokens from "@wm/tokens/tokens.json";
+import tokens from "@ways-means/tokens/tokens.json";
 
 export type Role = (typeof tokens.roles)[number];
 export const roles = tokens.roles;

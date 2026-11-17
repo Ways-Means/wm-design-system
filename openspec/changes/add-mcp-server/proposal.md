@@ -6,7 +6,7 @@ Agents working in The Means, statusboard or the ways-means.co site need the toke
 
 ## What Changes
 
-- New package `packages/mcp` (`@wm/mcp`): a read-only stdio MCP server that answers from the installed `@wm/tokens` build (`dist/tokens.json`).
+- New package `packages/mcp` (`@ways-means/mcp`): a read-only stdio MCP server that answers from the installed `@ways-means/tokens` build (`dist/tokens.json`).
 - Tools: `get_system`, `find_tokens`, `get_token`, `get_theme`, `compare_themes`. Resource: `wm://tokens/tokens.json`.
 - `npm run mcp` at the repo root starts it; `npm test` also runs a protocol test against it.
 - No token values change. No consumer changes; The Means, Storybook and Figma are untouched.

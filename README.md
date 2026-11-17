@@ -48,6 +48,45 @@ Figma: [Ways & Means Design System](https://www.figma.com/design/b7iGYLKt8osuuMe
 (variables and token pages, pushed from `tokens.json`; never edited by hand).
 For now it is in a personal Figma team, not a Ways & Means one.
 
-Repo: https://github.com/Ways-Means/wm-design-system (private). Packages are
-not published yet: The Means links `packages/tokens` with a `file:` dependency,
-so this repo must sit beside `the-means` and be built first.
+Repo: https://github.com/Ways-Means/wm-design-system (private).
+
+## Using the tokens in an app
+
+The tokens are published as `@ways-means/tokens` to the Ways-Means org's
+private npm registry on GitHub Packages. In the app (next to its
+`package.json`), add an `.npmrc`:
+
+```
+@ways-means:registry=https://npm.pkg.github.com
+//npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}
+```
+
+and pin an exact version: `npm install --save-exact @ways-means/tokens@0.1.0`.
+Then `@import "@ways-means/tokens/tokens.css";` (and `theme.css` for
+Tailwind v4, or the `@ways-means/tokens/tailwind-preset` preset for v3).
+
+- **On your machine**, `NODE_AUTH_TOKEN` must be a GitHub token that can read
+  packages. Once: `gh auth refresh -s read:packages`; then
+  `export NODE_AUTH_TOKEN=$(gh auth token)` (e.g. in your shell profile).
+  Without it `npm install` fails with 401 from `npm.pkg.github.com`.
+- **On GitHub Actions**, give the job `permissions: packages: read`, set up
+  Node with `registry-url: https://npm.pkg.github.com` and
+  `scope: "@ways-means"`, and set `NODE_AUTH_TOKEN: ${{ github.token }}`. No
+  secret is needed, but the repo must be given access once: package settings →
+  Manage Actions access → add the repo (Read). Without it, 403.
+- **Trying unpublished tokens**: in the app,
+  `npm install --no-save ../../wm-design-system/packages/tokens` (after
+  `npm run build` here) uses your local build until the next `npm ci`.
+
+## Releasing
+
+Publishing is automatic: `.github/workflows/publish.yml` runs on every push to
+`main` that touches `packages/tokens`, runs the tests and the Storybook build,
+and publishes if `packages/tokens/package.json` has a version that isn't
+published yet. A token change without a version bump publishes nothing (the
+job says so).
+
+Versions follow semver. Before 1.0: a changed value or a new role is a minor
+bump; a renamed or removed role is a minor bump, marked breaking in the Figma
+changelog; a fix that keeps the specs true is a patch. Apps take a new version
+by changing their pinned version.

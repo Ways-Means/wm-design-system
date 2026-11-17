@@ -6,8 +6,8 @@
     "apps/*"
   ],
   "scripts": {
-    "build": "npm run build -w @wm/tokens",
-    "test": "npm test -w @wm/tokens",
-    "storybook": "npm run storybook -w @wm/storybook"
+    "build": "npm run build -w @ways-means/tokens",
+    "test": "npm test -w @ways-means/tokens",
+    "storybook": "npm run storybook -w @ways-means/storybook"
   }
 }

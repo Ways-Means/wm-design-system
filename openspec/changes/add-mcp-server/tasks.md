@@ -2,8 +2,8 @@
 
 ## 1. Package
 
-- [ ] 1.1 Add `packages/mcp` (`@wm/mcp`, private, ESM, bin `wm-design-system`) depending on `@wm/tokens`, `@modelcontextprotocol/sdk` 1.32.2 and `zod` 4
-- [ ] 1.2 Export `./package.json` from `@wm/tokens`
+- [ ] 1.1 Add `packages/mcp` (`@ways-means/mcp`, private, ESM, bin `wm-design-system`) depending on `@ways-means/tokens`, `@modelcontextprotocol/sdk` 1.32.2 and `zod` 4
+- [ ] 1.2 Export `./package.json` from `@ways-means/tokens`
 - [ ] 1.3 Add root scripts: `mcp` (start the server) and make `test` run the tokens tests then the MCP test
 
 ## 2. Server
