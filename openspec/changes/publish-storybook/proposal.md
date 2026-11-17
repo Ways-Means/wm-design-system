@@ -28,6 +28,5 @@ Storybook is the readable reference for the tokens, but today it only exists for
 - New `.github/workflows/storybook.yml`; Storybook gets a `noindex` meta tag and a version line on the Introduction.
 - **One-time setup by you:**
   - a Vercel token for the DB13 team, saved in wm-design-system's GitHub secrets as `VERCEL_TOKEN`
-  - the Vercel project `wm-design-system` in DB13, whose org and project IDs go in as `VERCEL_ORG_ID` and `VERCEL_PROJECT_ID`
-  - I can create the project; the token has to come from you
+  - the Vercel project `wm-design-system` in DB13 (created by me; its team and project IDs are not secret and sit in the workflow)
 - The MCP server stays local (stdio). A hosted MCP server is a possible later change, not part of this one.
