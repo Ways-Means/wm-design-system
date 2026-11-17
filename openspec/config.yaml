@@ -12,7 +12,9 @@ context: |
     shadcn names plus warn, good, stage.*, brand.*, category.*) -> themes
     (themes.json: means light/dark, board dark, site light).
   - apps/storybook: Storybook 10 (React, Vite); every page is drawn from
-    tokens.json.
+    tokens.json. Public at https://wm-design-system.vercel.app (Vercel team
+    DB13, project wm-design-system; noindex), deployed by storybook.yml from
+    main after tests, with a preview per pull request.
   - packages/mcp (@ways-means/mcp): read-only stdio MCP server answering from
     the installed tokens.json (get_system, find_tokens, get_token, get_theme,
     compare_themes); see the mcp spec. npm test at the root runs its

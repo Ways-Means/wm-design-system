@@ -15,8 +15,8 @@
 
 - [x] 3.1 `.github/workflows/storybook.yml`: on push to `main` (paths) → `npm ci`, `npm test`, build, `vercel deploy --prod`; on pull requests → same without `--prod`, URL to the job summary; skip the deploy when secrets are missing; pinned Vercel CLI
 - [x] 3.2 Open the change as a pull request; confirm the preview deploy and its link
-- [ ] 3.3 After merge: confirm the production deploy, the `noindex` tag and the version line on the live site
+- [x] 3.3 After merge: confirm the production deploy, the `noindex` tag and the version line on the live site
 
 ## 4. Docs
 
-- [ ] 4.1 README and `openspec/config.yaml` context: the Storybook URL, that it is public and not indexed, and that it sits in DB13 for now
+- [x] 4.1 README and `openspec/config.yaml` context: the Storybook URL, that it is public and not indexed, and that it sits in DB13 for now

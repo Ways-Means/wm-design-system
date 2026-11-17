@@ -4,6 +4,12 @@ Design tokens shared by Ways & Means apps, with a Storybook reference. The
 tokens are the system: DTCG JSON in `packages/tokens/src`, built by Style
 Dictionary into everything else.
 
+**Storybook:** https://wm-design-system.vercel.app (public, not indexed by
+search engines). It is deployed by `.github/workflows/storybook.yml` from
+`main` after the tests pass; each pull request gets a preview link in its run
+summary. It sits in the DB13 Vercel team for now and needs the `VERCEL_TOKEN`
+repo secret (a DB13-scoped Vercel token with an expiry).
+
 | Path | What it is |
 |---|---|
 | `packages/tokens/src/primitives` | Palette, type sizes, space, radii, typefaces |
