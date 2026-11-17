@@ -1,0 +1,49 @@
+# tokens/outputs Specification
+
+## Purpose
+
+The files `@wm/tokens` builds for each kind of consumer, and the names each uses.
+
+## Requirements
+
+### Requirement: Package exports
+`@wm/tokens` SHALL export `./tokens.css`, `./theme.css`, `./tailwind-preset`, `./tokens.json` and `./WMTokens.swift`, each built into `packages/tokens/dist` by `npm run build`.
+
+#### Scenario: Importing the CSS
+- **WHEN** an app imports `@wm/tokens/tokens.css`
+- **THEN** every role is available as a `--wm-*` variable for the theme and appearance in effect
+
+### Requirement: CSS variables
+`tokens.css` SHALL declare every primitive once on `:root` as `--wm-<path>` (e.g. `--wm-palette-gray-50`) and every role per theme appearance. A role's variable SHALL be `--wm-` followed by its path with the leading `color.` and a trailing `default` dropped and dots as dashes (`color.background` → `--wm-background`, `color.stage.post` → `--wm-stage-post`, `radius.default` → `--wm-radius`). Role values SHALL be resolved values, not references to primitive variables.
+
+#### Scenario: Category tint name
+- **WHEN** `color.category.petty-cash.bg` is built
+- **THEN** it is `--wm-category-petty-cash-bg`
+
+### Requirement: Tailwind v4 theme
+`theme.css` SHALL be an `@theme inline` block mapping each role to a Tailwind theme variable that points at its `--wm-*` variable, so utilities follow theme changes: colours as `--color-<name>`, shadows as `--shadow-<name>`, `radius.default` as `--radius-control`, `radius.panel` as `--radius-panel`, fonts as `--font-<name>`, and `text.base` / `leading.base` as `--text-body` / `--text-body--line-height` (not `--text-base`, which Tailwind apps rely on being 16px).
+
+#### Scenario: Utility follows the theme
+- **WHEN** an element with `bg-primary` is inside `data-wm-theme="site"`
+- **THEN** its background is `#ff5f1f`
+
+### Requirement: Tailwind v3 preset
+`tailwind-preset.cjs` SHALL extend `colors`, `borderRadius`, `boxShadow`, `fontFamily` and `fontSize` with the same names as the v4 theme, each pointing at its `--wm-*` variable.
+
+#### Scenario: v3 colour
+- **WHEN** a Tailwind v3 app uses the preset
+- **THEN** `bg-muted-foreground` resolves to `var(--wm-muted-foreground)`
+
+### Requirement: Swift values
+`WMTokens.swift` SHALL define `WMTokens.<Theme>.<Appearance>` with a static value for each colour role (`Color` in sRGB with opacity), dimension role (`CGFloat`, points) and number role. Shadows and font stacks SHALL NOT be emitted, and their `swift` name in `tokens.json` SHALL be null. Names SHALL be the path without `color.`, in lower camel case (`color.stage.production` → `stageProduction`).
+
+#### Scenario: Board background in Swift
+- **WHEN** `WMTokens.Board.Dark.background` is read
+- **THEN** it is the colour `#0e1013`
+
+### Requirement: tokens.json
+`tokens.json` SHALL contain `defaultTheme`; `themes` (description and appearances of each); `primitives` (path, type, value, CSS name); and `roles`, each with path, type, description, CSS name, Tailwind name, shadcn name or null, Swift name or null, The Means' old name or null, and `values` keyed `<theme>.<appearance>` holding the resolved value and the primitive it aliases (or null). It SHALL be the one file Storybook, Figma and the dials read.
+
+#### Scenario: A role's values
+- **WHEN** `color.background` is read from `tokens.json`
+- **THEN** `values["site.light"]` is `{ "value": "#e4e4e4", "alias": "palette.neutral.100" }`

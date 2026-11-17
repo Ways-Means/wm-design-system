@@ -1,0 +1,43 @@
+schema: spec-driven
+
+context: |
+  wm-design-system: design tokens shared by Ways & Means apps (The Means,
+  wm-statusboard, ways-means.co). npm workspaces; Node 22+; plain ESM.
+
+  - packages/tokens: DTCG JSON in src/ is the only source. build.mjs (Style
+    Dictionary 5) writes dist/tokens.css, theme.css (Tailwind v4),
+    tailwind-preset.cjs (v3), WMTokens.swift and tokens.json. test.mjs
+    (node --test) checks every role resolves in every theme appearance.
+  - Three tiers: primitives (palette, size, typeface) -> roles (roles.json;
+    shadcn names plus warn, good, stage.*, brand.*, category.*) -> themes
+    (themes.json: means light/dark, board dark, site light).
+  - apps/storybook: Storybook 10 (React, Vite); every page is drawn from
+    tokens.json.
+  - Figma: "Ways & Means Design System",
+    https://www.figma.com/design/b7iGYLKt8osuuMeRIVizvM (file key
+    b7iGYLKt8osuuMeRIVizvM; personal team for now). Variables and doc pages
+    are pushed from tokens.json through the Figma MCP; see the figma spec.
+  - Consumers: the-means (beside this repo, file: dependency on
+    packages/tokens; aliases its old variables to --wm-*; DialKit dials in
+    npm run dev export DTCG diffs), the Figma file.
+  - Direction of truth: JSON -> everything else. Figma and the dials never
+    write back on their own; their changes are merged into src/ on purpose.
+  - Not hosted yet: no git remote, no published packages.
+
+rules:
+  proposal:
+    - Say which consumers (The Means, statusboard, ways-means.co, Figma, Storybook) a change touches, and whether any visible value changes.
+    - Name tokens by role, never by primitive or raw value.
+  specs:
+    - Requirements describe behaviour a consumer can check (a variable, a file, a tool response, a Figma variable), not implementation.
+  design:
+    - Keep dist/tokens.json the one file other tools read; do not add parallel catalogs.
+  tasks:
+    - Include npm test in packages/tokens and a Storybook build when tokens or outputs change.
+    - Include re-pushing Figma from tokens.json when primitives, roles, themes or values change.
+
+operations:
+  apply:
+    guidance:
+      - Never edit packages/tokens/dist by hand.
+      - When a change is not meant to alter The Means, check its 25 old variables still resolve to the same values in light and dark.

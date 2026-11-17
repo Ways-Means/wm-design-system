@@ -34,6 +34,12 @@ and `data-theme="light"|"dark"` overrides the device's appearance where the
 theme has both. To add a theme, add its file under `src/themes/` and an entry
 in `themes.json`.
 
+## Specs
+
+The system is specified with OpenSpec in `openspec/specs/` (tokens, themes,
+outputs, validation, Storybook, Figma, change intake). New work starts as a
+proposal in `openspec/changes/`; see `CLAUDE.md`.
+
 Change a token in the JSON, never in a built file. In The Means, `npm run dev`
 has dials (bottom right) to try values live; **Export changes** gives a DTCG
 file to merge into `src/themes/`.
