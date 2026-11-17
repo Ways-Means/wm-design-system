@@ -9,12 +9,12 @@
 ## 2. Vercel and secrets
 
 - [x] 2.1 Create the Vercel project `wm-design-system` in DB13 (no Git connection, static output)
-- [ ] 2.2 You: create a DB13-scoped Vercel token with an expiry and add it to the repo's Actions secrets as `VERCEL_TOKEN` (the team and project IDs are not secret and sit in the workflow)
+- [x] 2.2 You: create a DB13-scoped Vercel token with an expiry and add it to the repo's Actions secrets as `VERCEL_TOKEN` (the team and project IDs are not secret and sit in the workflow)
 
 ## 3. Workflow
 
 - [x] 3.1 `.github/workflows/storybook.yml`: on push to `main` (paths) → `npm ci`, `npm test`, build, `vercel deploy --prod`; on pull requests → same without `--prod`, URL to the job summary; skip the deploy when secrets are missing; pinned Vercel CLI
-- [ ] 3.2 Open the change as a pull request; confirm the preview deploy and its link
+- [x] 3.2 Open the change as a pull request; confirm the preview deploy and its link
 - [ ] 3.3 After merge: confirm the production deploy, the `noindex` tag and the version line on the live site
 
 ## 4. Docs
