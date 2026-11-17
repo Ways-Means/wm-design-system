@@ -25,7 +25,7 @@ export const ColourRoles: Story = {
       title="Colour roles"
       intro="What each colour is for. Use the toolbar to see each theme in light and dark."
     >
-      <Swatches filter={(r) => isColour(r.path) && !r.path.startsWith("color.stage.") && !r.path.startsWith("color.category.")} />
+      <Swatches filter={(r) => isColour(r.path) && !r.path.startsWith("color.stage.") && !r.path.startsWith("color.category.") && !r.path.startsWith("color.brand.")} />
     </Page>
   ),
 };
@@ -35,6 +35,18 @@ export const StageColours: Story = {
   render: () => (
     <Page title="Stage colours" intro="A job's stage, the same in every app: bidding, production, post, wrapped.">
       <Swatches filter={(r) => r.path.startsWith("color.stage.")} />
+    </Page>
+  ),
+};
+
+export const BrandPalette: Story = {
+  name: "Brand palette",
+  render: () => (
+    <Page
+      title="Brand palette"
+      intro="The Ways & Means palette from ways-means.co, the same in every theme. Each colour's -ink is black or white by the site's own luminance rule."
+    >
+      <Swatches filter={(r) => r.path.startsWith("color.brand.")} />
     </Page>
   ),
 };

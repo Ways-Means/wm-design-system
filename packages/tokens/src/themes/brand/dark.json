@@ -1,3 +1,9 @@
 {
-  "$description": "Stub. Overrides go here once there is a brand source."
+  "$description": "ways-means.co has no dark appearance. Only the typeface is taken from it; everything else is The Means' dark values until there is a decision.",
+  "font": {
+    "$type": "fontFamily",
+    "sans": {
+      "$value": "{typeface.inter}"
+    }
+  }
 }

@@ -3,21 +3,34 @@
   "means": {
     "description": "The Means: system type, soft grouped surfaces, one blue accent.",
     "appearances": {
-      "light": ["means/light.json"],
-      "dark": ["means/dark.json"]
+      "light": [
+        "means/light.json"
+      ],
+      "dark": [
+        "means/dark.json"
+      ]
     }
   },
   "board": {
     "description": "The office statusboard: dark only, cool greys, stage colours. Roles statusboard has no colour for (primary, destructive, categories) come from The Means' dark appearance for now.",
     "appearances": {
-      "dark": ["means/dark.json", "board/dark.json"]
+      "dark": [
+        "means/dark.json",
+        "board/dark.json"
+      ]
     }
   },
   "brand": {
-    "description": "Ways & Means brand. A stub with The Means' values until there is a brand source.",
+    "description": "Ways & Means brand, from ways-means.co: grey field, black type, Inter, orange accent. No dark appearance on the site; dark is The Means' with Inter.",
     "appearances": {
-      "light": ["means/light.json", "brand/light.json"],
-      "dark": ["means/dark.json", "brand/dark.json"]
+      "light": [
+        "means/light.json",
+        "brand/light.json"
+      ],
+      "dark": [
+        "means/dark.json",
+        "brand/dark.json"
+      ]
     }
   }
 }

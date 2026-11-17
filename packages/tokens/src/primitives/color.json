@@ -2,72 +2,208 @@
   "palette": {
     "$type": "color",
     "$description": "Raw colours. Apps never use these directly; the semantic roles in themes/ point at them.",
-    "white": { "$value": "#ffffff" },
+    "white": {
+      "$value": "#ffffff"
+    },
+    "black": {
+      "$value": "#000000"
+    },
     "gray": {
       "$description": "The Means' system greys (light and dark).",
-      "50": { "$value": "#f5f5f7" },
-      "100": { "$value": "#e9e9eb" },
-      "150": { "$value": "#e5e5ea" },
-      "200": { "$value": "#dededf" },
-      "300": { "$value": "#c7c7cc" },
-      "400": { "$value": "#a1a1a6" },
-      "500": { "$value": "#6e6e73" },
-      "600": { "$value": "#48484a" },
-      "700": { "$value": "#3a3a3d" },
-      "750": { "$value": "#2f2f32" },
-      "800": { "$value": "#242426" },
-      "850": { "$value": "#1d1d1f" },
-      "875": { "$value": "#1c1c1e" },
-      "950": { "$value": "#111112" }
+      "50": {
+        "$value": "#f5f5f7"
+      },
+      "100": {
+        "$value": "#e9e9eb"
+      },
+      "150": {
+        "$value": "#e5e5ea"
+      },
+      "200": {
+        "$value": "#dededf"
+      },
+      "300": {
+        "$value": "#c7c7cc"
+      },
+      "400": {
+        "$value": "#a1a1a6"
+      },
+      "500": {
+        "$value": "#6e6e73"
+      },
+      "600": {
+        "$value": "#48484a"
+      },
+      "700": {
+        "$value": "#3a3a3d"
+      },
+      "750": {
+        "$value": "#2f2f32"
+      },
+      "800": {
+        "$value": "#242426"
+      },
+      "850": {
+        "$value": "#1d1d1f"
+      },
+      "875": {
+        "$value": "#1c1c1e"
+      },
+      "950": {
+        "$value": "#111112"
+      }
     },
     "slate": {
       "$description": "Statusboard's cool greys (dark only).",
-      "50": { "$value": "#edeef0" },
-      "250": { "$value": "#949ca5" },
-      "300": { "$value": "#8b939c" },
-      "700": { "$value": "#38414a" },
-      "775": { "$value": "#262b31" },
-      "800": { "$value": "#22272c" },
-      "850": { "$value": "#1d2126" },
-      "900": { "$value": "#171a1e" },
-      "950": { "$value": "#0e1013" }
+      "50": {
+        "$value": "#edeef0"
+      },
+      "250": {
+        "$value": "#949ca5"
+      },
+      "300": {
+        "$value": "#8b939c"
+      },
+      "700": {
+        "$value": "#38414a"
+      },
+      "775": {
+        "$value": "#262b31"
+      },
+      "800": {
+        "$value": "#22272c"
+      },
+      "850": {
+        "$value": "#1d2126"
+      },
+      "900": {
+        "$value": "#171a1e"
+      },
+      "950": {
+        "$value": "#0e1013"
+      }
     },
     "blue": {
-      "100": { "$value": "#e9f2fd" },
-      "400": { "$value": "#4da3ff" },
-      "500": { "$value": "#0a84ff" },
-      "600": { "$value": "#0071e3" },
-      "700": { "$value": "#0066cc" },
-      "900": { "$value": "#14283f" }
+      "100": {
+        "$value": "#e9f2fd"
+      },
+      "400": {
+        "$value": "#4da3ff"
+      },
+      "500": {
+        "$value": "#0a84ff"
+      },
+      "600": {
+        "$value": "#0071e3"
+      },
+      "700": {
+        "$value": "#0066cc"
+      },
+      "900": {
+        "$value": "#14283f"
+      }
     },
     "amber": {
-      "100": { "$value": "#fff4d6" },
-      "300": { "$value": "#ffd60a" },
-      "700": { "$value": "#8a5300" },
-      "950": { "$value": "#332b00" }
+      "100": {
+        "$value": "#fff4d6"
+      },
+      "300": {
+        "$value": "#ffd60a"
+      },
+      "700": {
+        "$value": "#8a5300"
+      },
+      "950": {
+        "$value": "#332b00"
+      }
     },
     "red": {
-      "100": { "$value": "#ffeceb" },
-      "400": { "$value": "#ff6961" },
-      "700": { "$value": "#c4281c" },
-      "950": { "$value": "#3b1715" }
+      "100": {
+        "$value": "#ffeceb"
+      },
+      "400": {
+        "$value": "#ff6961"
+      },
+      "700": {
+        "$value": "#c4281c"
+      },
+      "950": {
+        "$value": "#3b1715"
+      }
     },
     "green": {
-      "300": { "$value": "#8fd0a0" },
-      "400": { "$value": "#30d158" },
-      "700": { "$value": "#1d7a3a" }
+      "300": {
+        "$value": "#8fd0a0"
+      },
+      "400": {
+        "$value": "#30d158"
+      },
+      "700": {
+        "$value": "#1d7a3a"
+      }
     },
     "stage": {
       "$description": "Statusboard's job stage colours.",
-      "lilac": { "$value": "#c8a2e8" },
-      "gold": { "$value": "#e8c37f" },
-      "sky": { "$value": "#7fb8d8" },
-      "pewter": { "$value": "#7d858e" }
+      "lilac": {
+        "$value": "#c8a2e8"
+      },
+      "gold": {
+        "$value": "#e8c37f"
+      },
+      "sky": {
+        "$value": "#7fb8d8"
+      },
+      "pewter": {
+        "$value": "#7d858e"
+      }
     },
     "glass": {
       "$description": "Translucent fills for the frosted top bar.",
-      "light": { "$value": "rgba(255, 255, 255, 0.78)" },
-      "dark": { "$value": "rgba(28, 28, 30, 0.78)" }
+      "light": {
+        "$value": "rgba(255, 255, 255, 0.78)"
+      },
+      "dark": {
+        "$value": "rgba(28, 28, 30, 0.78)"
+      }
+    },
+    "neutral": {
+      "$description": "ways-means.co's greys: the page field (#e4e4e4), pill outline (#bbb), tag fill (#aaa), links (#999) and body copy (#666).",
+      "100": {
+        "$value": "#e4e4e4"
+      },
+      "300": {
+        "$value": "#bbbbbb"
+      },
+      "350": {
+        "$value": "#aaaaaa"
+      },
+      "400": {
+        "$value": "#999999"
+      },
+      "600": {
+        "$value": "#666666"
+      }
+    },
+    "brand": {
+      "$description": "The Ways & Means palette from ways-means.co (WM.palette). The site picks from it at random for the corner shapes, the browser theme colour and tag pills. green, blue, yellow and purple are the CSS named colours the site uses.",
+      "green": {
+        "$value": "#008000"
+      },
+      "blue": {
+        "$value": "#0000ff"
+      },
+      "orange": {
+        "$value": "#ff5f1f"
+      },
+      "yellow": {
+        "$value": "#ffff00"
+      },
+      "purple": {
+        "$value": "#800080"
+      },
+      "red": {
+        "$value": "#d71e28"
+      }
     }
   }
 }

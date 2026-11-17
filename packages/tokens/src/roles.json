@@ -1,60 +1,317 @@
 {
   "$description": "Every semantic role, what it is for, and what it is called elsewhere. Each theme gives each role a value (themes.json says which files make up a theme). shadcn: the shadcn/ui variable it stands for. means: the variable The Means used before the tokens.",
   "roles": [
-    { "path": "color.background", "shadcn": "background", "means": "--paper", "description": "The page behind everything." },
-    { "path": "color.foreground", "shadcn": "foreground", "means": "--ink", "description": "Body text." },
-    { "path": "color.card", "shadcn": "card", "means": "--surface", "description": "Panels, cards and tables sitting on the page." },
-    { "path": "color.card-foreground", "shadcn": "card-foreground", "description": "Text on a card." },
-    { "path": "color.popover", "shadcn": "popover", "description": "Menus, popovers and dialogs." },
-    { "path": "color.popover-foreground", "shadcn": "popover-foreground", "description": "Text in a popover." },
-    { "path": "color.primary", "shadcn": "primary", "means": "--accent-fill", "description": "The one accent fill: the main button, the scenario being edited." },
-    { "path": "color.primary-foreground", "shadcn": "primary-foreground", "means": "--on-accent", "description": "Text and icons on the primary fill." },
-    { "path": "color.secondary", "shadcn": "secondary", "means": "--control", "description": "Quiet buttons and controls." },
-    { "path": "color.secondary-hover", "means": "--control-hover", "description": "A quiet control under the pointer." },
-    { "path": "color.secondary-foreground", "shadcn": "secondary-foreground", "description": "Text on a quiet control." },
-    { "path": "color.muted", "shadcn": "muted", "means": "--head", "description": "Recessed fills: table heads, wells." },
-    { "path": "color.muted-foreground", "shadcn": "muted-foreground", "means": "--muted", "description": "Secondary text, labels, captions." },
-    { "path": "color.accent", "shadcn": "accent", "means": "--accent-wash", "description": "A pale wash of the accent: selection, the row being edited." },
-    { "path": "color.accent-foreground", "shadcn": "accent-foreground", "means": "--accent", "description": "Accent-coloured text: links, the active tab." },
-    { "path": "color.destructive", "shadcn": "destructive", "means": "--bad", "description": "Errors, deletes, figures that are wrong." },
-    { "path": "color.destructive-wash", "means": "--bad-wash", "description": "Behind an error." },
-    { "path": "color.warn", "means": "--warn", "description": "Text that needs a look but is not wrong." },
-    { "path": "color.warn-wash", "means": "--warn-wash", "description": "Behind a warning." },
-    { "path": "color.good", "means": "--good", "description": "Saved, matched, under budget." },
-    { "path": "color.border", "shadcn": "border", "means": "--rule", "description": "Hairline rules and outlines." },
-    { "path": "color.border-strong", "means": "--rule-strong", "description": "Rules that must hold up: inputs, the edge of a table." },
-    { "path": "color.input", "shadcn": "input", "description": "The outline of a text field." },
-    { "path": "color.ring", "shadcn": "ring", "description": "The focus ring." },
-    { "path": "color.bar", "means": "--bar", "description": "The frosted top bar." },
-    { "path": "color.stage.bidding", "description": "A job being bid (statusboard: creative)." },
-    { "path": "color.stage.production", "description": "A job in production." },
-    { "path": "color.stage.post", "description": "A job in post." },
-    { "path": "color.stage.wrapped", "description": "A job delivered and wrapped (statusboard: delivered)." },
-    { "path": "color.category.invoice.bg", "description": "Cost category Invoice, fill." },
-    { "path": "color.category.invoice.fg", "description": "Cost category Invoice, text." },
-    { "path": "color.category.timecard.bg", "description": "Cost category Timecard, fill." },
-    { "path": "color.category.timecard.fg", "description": "Cost category Timecard, text." },
-    { "path": "color.category.expense.bg", "description": "Cost category Expense, fill." },
-    { "path": "color.category.expense.fg", "description": "Cost category Expense, text." },
-    { "path": "color.category.check.bg", "description": "Cost category Check, fill." },
-    { "path": "color.category.check.fg", "description": "Cost category Check, text." },
-    { "path": "color.category.petty-cash.bg", "description": "Cost category Petty cash, fill." },
-    { "path": "color.category.petty-cash.fg", "description": "Cost category Petty cash, text." },
-    { "path": "color.category.credit-card.bg", "description": "Cost category Credit card, fill." },
-    { "path": "color.category.credit-card.fg", "description": "Cost category Credit card, text." },
-    { "path": "color.category.eft.bg", "description": "Cost category EFT, fill." },
-    { "path": "color.category.eft.fg", "description": "Cost category EFT, text." },
-    { "path": "color.category.projection.bg", "description": "Cost category Projection, fill." },
-    { "path": "color.category.projection.fg", "description": "Cost category Projection, text." },
-    { "path": "color.category.internal.bg", "description": "Cost category Internal, fill." },
-    { "path": "color.category.internal.fg", "description": "Cost category Internal, text." },
-    { "path": "shadow.panel", "means": "--shadow", "description": "A panel resting on the page." },
-    { "path": "shadow.raised", "means": "--raised", "description": "A control or popover lifted off the page." },
-    { "path": "radius.default", "shadcn": "radius", "means": "--radius", "description": "Controls and small cards." },
-    { "path": "radius.panel", "means": "--radius-panel", "description": "Panels and dialogs." },
-    { "path": "font.sans", "means": "--sans", "description": "Everything that is not a figure." },
-    { "path": "font.mono", "means": "--mono", "description": "Figures, so they line up in a column." },
-    { "path": "text.base", "description": "Body text size." },
-    { "path": "leading.base", "description": "Body line height." }
+    {
+      "path": "color.background",
+      "shadcn": "background",
+      "means": "--paper",
+      "description": "The page behind everything."
+    },
+    {
+      "path": "color.foreground",
+      "shadcn": "foreground",
+      "means": "--ink",
+      "description": "Body text."
+    },
+    {
+      "path": "color.card",
+      "shadcn": "card",
+      "means": "--surface",
+      "description": "Panels, cards and tables sitting on the page."
+    },
+    {
+      "path": "color.card-foreground",
+      "shadcn": "card-foreground",
+      "description": "Text on a card."
+    },
+    {
+      "path": "color.popover",
+      "shadcn": "popover",
+      "description": "Menus, popovers and dialogs."
+    },
+    {
+      "path": "color.popover-foreground",
+      "shadcn": "popover-foreground",
+      "description": "Text in a popover."
+    },
+    {
+      "path": "color.primary",
+      "shadcn": "primary",
+      "means": "--accent-fill",
+      "description": "The one accent fill: the main button, the scenario being edited."
+    },
+    {
+      "path": "color.primary-foreground",
+      "shadcn": "primary-foreground",
+      "means": "--on-accent",
+      "description": "Text and icons on the primary fill."
+    },
+    {
+      "path": "color.secondary",
+      "shadcn": "secondary",
+      "means": "--control",
+      "description": "Quiet buttons and controls."
+    },
+    {
+      "path": "color.secondary-hover",
+      "means": "--control-hover",
+      "description": "A quiet control under the pointer."
+    },
+    {
+      "path": "color.secondary-foreground",
+      "shadcn": "secondary-foreground",
+      "description": "Text on a quiet control."
+    },
+    {
+      "path": "color.muted",
+      "shadcn": "muted",
+      "means": "--head",
+      "description": "Recessed fills: table heads, wells."
+    },
+    {
+      "path": "color.muted-foreground",
+      "shadcn": "muted-foreground",
+      "means": "--muted",
+      "description": "Secondary text, labels, captions."
+    },
+    {
+      "path": "color.accent",
+      "shadcn": "accent",
+      "means": "--accent-wash",
+      "description": "A pale wash of the accent: selection, the row being edited."
+    },
+    {
+      "path": "color.accent-foreground",
+      "shadcn": "accent-foreground",
+      "means": "--accent",
+      "description": "Accent-coloured text: links, the active tab."
+    },
+    {
+      "path": "color.destructive",
+      "shadcn": "destructive",
+      "means": "--bad",
+      "description": "Errors, deletes, figures that are wrong."
+    },
+    {
+      "path": "color.destructive-wash",
+      "means": "--bad-wash",
+      "description": "Behind an error."
+    },
+    {
+      "path": "color.warn",
+      "means": "--warn",
+      "description": "Text that needs a look but is not wrong."
+    },
+    {
+      "path": "color.warn-wash",
+      "means": "--warn-wash",
+      "description": "Behind a warning."
+    },
+    {
+      "path": "color.good",
+      "means": "--good",
+      "description": "Saved, matched, under budget."
+    },
+    {
+      "path": "color.border",
+      "shadcn": "border",
+      "means": "--rule",
+      "description": "Hairline rules and outlines."
+    },
+    {
+      "path": "color.border-strong",
+      "means": "--rule-strong",
+      "description": "Rules that must hold up: inputs, the edge of a table."
+    },
+    {
+      "path": "color.input",
+      "shadcn": "input",
+      "description": "The outline of a text field."
+    },
+    {
+      "path": "color.ring",
+      "shadcn": "ring",
+      "description": "The focus ring."
+    },
+    {
+      "path": "color.bar",
+      "means": "--bar",
+      "description": "The frosted top bar."
+    },
+    {
+      "path": "color.stage.bidding",
+      "description": "A job being bid (statusboard: creative)."
+    },
+    {
+      "path": "color.stage.production",
+      "description": "A job in production."
+    },
+    {
+      "path": "color.stage.post",
+      "description": "A job in post."
+    },
+    {
+      "path": "color.stage.wrapped",
+      "description": "A job delivered and wrapped (statusboard: delivered)."
+    },
+    {
+      "path": "color.brand.green",
+      "description": "Green from the Ways & Means palette."
+    },
+    {
+      "path": "color.brand.green-ink",
+      "description": "Text on green: black or white, by ways-means.co's own rule."
+    },
+    {
+      "path": "color.brand.blue",
+      "description": "Blue from the Ways & Means palette."
+    },
+    {
+      "path": "color.brand.blue-ink",
+      "description": "Text on blue: black or white, by ways-means.co's own rule."
+    },
+    {
+      "path": "color.brand.orange",
+      "description": "Orange from the Ways & Means palette."
+    },
+    {
+      "path": "color.brand.orange-ink",
+      "description": "Text on orange: black or white, by ways-means.co's own rule."
+    },
+    {
+      "path": "color.brand.yellow",
+      "description": "Yellow from the Ways & Means palette."
+    },
+    {
+      "path": "color.brand.yellow-ink",
+      "description": "Text on yellow: black or white, by ways-means.co's own rule."
+    },
+    {
+      "path": "color.brand.purple",
+      "description": "Purple from the Ways & Means palette."
+    },
+    {
+      "path": "color.brand.purple-ink",
+      "description": "Text on purple: black or white, by ways-means.co's own rule."
+    },
+    {
+      "path": "color.brand.red",
+      "description": "Red from the Ways & Means palette."
+    },
+    {
+      "path": "color.brand.red-ink",
+      "description": "Text on red: black or white, by ways-means.co's own rule."
+    },
+    {
+      "path": "color.category.invoice.bg",
+      "description": "Cost category Invoice, fill."
+    },
+    {
+      "path": "color.category.invoice.fg",
+      "description": "Cost category Invoice, text."
+    },
+    {
+      "path": "color.category.timecard.bg",
+      "description": "Cost category Timecard, fill."
+    },
+    {
+      "path": "color.category.timecard.fg",
+      "description": "Cost category Timecard, text."
+    },
+    {
+      "path": "color.category.expense.bg",
+      "description": "Cost category Expense, fill."
+    },
+    {
+      "path": "color.category.expense.fg",
+      "description": "Cost category Expense, text."
+    },
+    {
+      "path": "color.category.check.bg",
+      "description": "Cost category Check, fill."
+    },
+    {
+      "path": "color.category.check.fg",
+      "description": "Cost category Check, text."
+    },
+    {
+      "path": "color.category.petty-cash.bg",
+      "description": "Cost category Petty cash, fill."
+    },
+    {
+      "path": "color.category.petty-cash.fg",
+      "description": "Cost category Petty cash, text."
+    },
+    {
+      "path": "color.category.credit-card.bg",
+      "description": "Cost category Credit card, fill."
+    },
+    {
+      "path": "color.category.credit-card.fg",
+      "description": "Cost category Credit card, text."
+    },
+    {
+      "path": "color.category.eft.bg",
+      "description": "Cost category EFT, fill."
+    },
+    {
+      "path": "color.category.eft.fg",
+      "description": "Cost category EFT, text."
+    },
+    {
+      "path": "color.category.projection.bg",
+      "description": "Cost category Projection, fill."
+    },
+    {
+      "path": "color.category.projection.fg",
+      "description": "Cost category Projection, text."
+    },
+    {
+      "path": "color.category.internal.bg",
+      "description": "Cost category Internal, fill."
+    },
+    {
+      "path": "color.category.internal.fg",
+      "description": "Cost category Internal, text."
+    },
+    {
+      "path": "shadow.panel",
+      "means": "--shadow",
+      "description": "A panel resting on the page."
+    },
+    {
+      "path": "shadow.raised",
+      "means": "--raised",
+      "description": "A control or popover lifted off the page."
+    },
+    {
+      "path": "radius.default",
+      "shadcn": "radius",
+      "means": "--radius",
+      "description": "Controls and small cards."
+    },
+    {
+      "path": "radius.panel",
+      "means": "--radius-panel",
+      "description": "Panels and dialogs."
+    },
+    {
+      "path": "font.sans",
+      "means": "--sans",
+      "description": "Everything that is not a figure."
+    },
+    {
+      "path": "font.mono",
+      "means": "--mono",
+      "description": "Figures, so they line up in a column."
+    },
+    {
+      "path": "text.base",
+      "description": "Body text size."
+    },
+    {
+      "path": "leading.base",
+      "description": "Body line height."
+    }
   ]
 }

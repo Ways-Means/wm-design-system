@@ -1,3 +1,67 @@
 {
-  "$description": "Stub. Overrides go here once there is a brand source."
+  "$description": "From ways-means.co (17 Nov 2026): grey field, black type, Inter, orange as the accent for selected and hovered pills, 8px image corners. Roles the site has no colour for (muted, warn, good, destructive, stage and category colours, shadows, mono face) are The Means' light values.",
+  "color": {
+    "$type": "color",
+    "background": {
+      "$value": "{palette.neutral.100}"
+    },
+    "foreground": {
+      "$value": "{palette.black}"
+    },
+    "card": {
+      "$value": "{palette.white}"
+    },
+    "card-foreground": {
+      "$value": "{palette.black}"
+    },
+    "popover": {
+      "$value": "{palette.white}"
+    },
+    "popover-foreground": {
+      "$value": "{palette.black}"
+    },
+    "primary": {
+      "$value": "{palette.brand.orange}"
+    },
+    "primary-foreground": {
+      "$value": "{palette.black}"
+    },
+    "secondary": {
+      "$value": "{palette.neutral.350}",
+      "$description": "The site's default tag pill fill."
+    },
+    "secondary-foreground": {
+      "$value": "{palette.neutral.100}",
+      "$description": "The site's default tag pill text. 1.8:1 on its fill: decorative only."
+    },
+    "muted-foreground": {
+      "$value": "{palette.neutral.600}",
+      "$description": "The site's body copy and headings colour."
+    },
+    "accent-foreground": {
+      "$value": "{palette.neutral.400}",
+      "$description": "The site's link colour. 2.2:1 on the background: too faint for app text."
+    },
+    "border": {
+      "$value": "{palette.neutral.300}"
+    },
+    "input": {
+      "$value": "{palette.neutral.300}"
+    },
+    "ring": {
+      "$value": "{palette.brand.orange}"
+    }
+  },
+  "radius": {
+    "$type": "dimension",
+    "default": {
+      "$value": "{size.radius.8}"
+    }
+  },
+  "font": {
+    "$type": "fontFamily",
+    "sans": {
+      "$value": "{typeface.inter}"
+    }
+  }
 }
