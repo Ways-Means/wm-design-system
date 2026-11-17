@@ -1,7 +1,7 @@
 import type { Decorator, Preview } from "@storybook/react-vite";
 import { useEffect } from "react";
-import "@wm/tokens/tokens.css";
-import tokens from "@wm/tokens/tokens.json";
+import "@ways-means/tokens/tokens.css";
+import tokens from "@ways-means/tokens/tokens.json";
 import "../src/page.css";
 
 // The theme and appearance from the toolbar go on the page, as an app sets them.

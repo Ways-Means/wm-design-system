@@ -1,9 +1,16 @@
 {
-  "name": "@wm/tokens",
+  "name": "@ways-means/tokens",
   "version": "0.1.0",
-  "private": true,
   "type": "module",
   "description": "Ways & Means design tokens: the one source for CSS variables, Tailwind, Swift, Figma and Storybook.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Ways-Means/wm-design-system.git",
+    "directory": "packages/tokens"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
   "files": [
     "dist",
     "src"

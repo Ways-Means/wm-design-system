@@ -7,7 +7,7 @@ A read-only MCP server that lets agents find and use the Ways & Means tokens by 
 ## ADDED Requirements
 
 ### Requirement: Read-only server over stdio
-`@wm/mcp` SHALL run as a stdio MCP server named `wm-design-system` whose version is the installed `@wm/tokens` version. It SHALL read `@wm/tokens/tokens.json` through package resolution, change no files, and mark every tool read-only and idempotent. stdout SHALL carry only protocol messages.
+`@ways-means/mcp` SHALL run as a stdio MCP server named `wm-design-system` whose version is the installed `@ways-means/tokens` version. It SHALL read `@ways-means/tokens/tokens.json` through package resolution, change no files, and mark every tool read-only and idempotent. stdout SHALL carry only protocol messages.
 
 #### Scenario: Startup
 - **WHEN** a client connects after `npm run build` in `packages/tokens`

@@ -17,8 +17,8 @@
 
 ## Decisions
 
-- **Read `tokens.json` through package resolution** (`require.resolve("@wm/tokens/tokens.json")`), so it works wherever `@wm/tokens` is installed. Alternative, reading `../tokens/dist`, breaks once packages are published. Requires `@wm/tokens` to export `./package.json` for the version.
-- **Version = `@wm/tokens` version**, reported in every response, so an agent knows which build it read.
+- **Read `tokens.json` through package resolution** (`require.resolve("@ways-means/tokens/tokens.json")`), so it works wherever `@ways-means/tokens` is installed. Alternative, reading `../tokens/dist`, breaks once packages are published. Requires `@ways-means/tokens` to export `./package.json` for the version.
+- **Version = `@ways-means/tokens` version**, reported in every response, so an agent knows which build it read.
 - **Lookup by any name**: path, `--wm-*` (with or without `var()`), Tailwind, shadcn, Swift, or The Means' old variable, case-insensitive. Unknown names return an error with near matches, never a guess.
 - **Search** matches every word of the query against names, description and values (so `#ff5f1f`, `error text` and `stage` all work), optionally filtered to one theme/appearance; primitives only on request, since apps should use roles.
 - **Rules travel with the server** (`get_system`): use roles not primitives, how `data-wm-theme` / `data-theme` work, which file to import, pairs of fill and text roles, never edit `dist/`.
