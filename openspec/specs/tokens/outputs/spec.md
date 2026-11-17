@@ -7,10 +7,10 @@ The files `@wm/tokens` builds for each kind of consumer, and the names each uses
 ## Requirements
 
 ### Requirement: Package exports
-`@wm/tokens` SHALL export `./tokens.css`, `./theme.css`, `./tailwind-preset`, `./tokens.json` and `./WMTokens.swift`, each built into `packages/tokens/dist` by `npm run build`.
+`@ways-means/tokens` SHALL export `./tokens.css`, `./theme.css`, `./tailwind-preset`, `./tokens.json` and `./WMTokens.swift`, each built into `packages/tokens/dist` by `npm run build`.
 
 #### Scenario: Importing the CSS
-- **WHEN** an app imports `@wm/tokens/tokens.css`
+- **WHEN** an app imports `@ways-means/tokens/tokens.css`
 - **THEN** every role is available as a `--wm-*` variable for the theme and appearance in effect
 
 ### Requirement: CSS variables
