@@ -1,0 +1,52 @@
+name: Storybook
+
+# Deploys Storybook to Vercel (team DB13, project wm-design-system) as a
+# public static site: production from main after the tests pass, a preview for
+# each pull request. Uses the Vercel CLI with VERCEL_TOKEN from the repo's
+# secrets; Vercel's Git integration is not connected.
+on:
+  push:
+    branches: [main]
+    paths: ["packages/tokens/**", "apps/storybook/**", ".github/workflows/storybook.yml"]
+  pull_request:
+    paths: ["packages/tokens/**", "apps/storybook/**", ".github/workflows/storybook.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: storybook-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # Not secret: they only say which Vercel team and project to deploy to.
+  VERCEL_ORG_ID: team_IzqDQqPb9yNGu4Z1f73vEctW
+  VERCEL_PROJECT_ID: prj_WZ75ZHEDw71mQhDJOHHfoIAUsfZn
+  VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+
+jobs:
+  deploy:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm test
+      - name: Build Storybook
+        run: npm run build -w @ways-means/storybook
+      - name: Deploy to Vercel
+        if: env.VERCEL_TOKEN != ''
+        run: |
+          prod=""
+          if [ "$GITHUB_EVENT_NAME" != "pull_request" ] && [ "$GITHUB_REF" = "refs/heads/main" ]; then prod="--prod"; fi
+          url=$(npx --yes vercel@65.15.0 deploy apps/storybook/storybook-static $prod --yes --token "$VERCEL_TOKEN")
+          kind=$([ -n "$prod" ] && echo "Production" || echo "Preview")
+          echo "::notice::$kind Storybook: $url"
+          echo "### $kind Storybook" >> "$GITHUB_STEP_SUMMARY"
+          echo "$url" >> "$GITHUB_STEP_SUMMARY"
+      - name: No Vercel token
+        if: env.VERCEL_TOKEN == ''
+        run: echo "::warning::VERCEL_TOKEN is not set (or this is a fork), so Storybook was built but not deployed."

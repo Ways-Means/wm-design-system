@@ -21,7 +21,7 @@
 ## Decisions
 
 ### Deploy from GitHub Actions with the Vercel CLI
-The workflow builds Storybook itself and uploads the static folder with `vercel deploy <dir> --prod` (or without `--prod` for previews), authenticated by `VERCEL_TOKEN` and pointed at the project by `VERCEL_ORG_ID` / `VERCEL_PROJECT_ID`. The CLI version is pinned.
+The workflow builds Storybook itself and uploads the static folder with `vercel deploy <dir> --prod` (or without `--prod` for previews), authenticated by `VERCEL_TOKEN` (the one secret) and pointed at the project by `VERCEL_ORG_ID` / `VERCEL_PROJECT_ID`, which are not secret and are set in the workflow. The CLI version is pinned.
 - **Alternative: Vercel's Git integration.** It would need Vercel's GitHub app in the Ways-Means org and possibly a paid plan for an org's private repo, and it would build on Vercel's machines, where `npm ci` would need the Storybook workspace only.
 - **Alternative: GitHub Pages.** Not chosen: you picked Vercel.
 
