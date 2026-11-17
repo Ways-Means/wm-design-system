@@ -1,0 +1,22 @@
+{
+  "name": "@ways-means/mcp",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Read-only MCP server for the Ways & Means design tokens.",
+  "bin": {
+    "wm-design-system": "src/server.mjs"
+  },
+  "files": [
+    "src"
+  ],
+  "scripts": {
+    "start": "node src/server.mjs",
+    "test": "node --test test.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "@ways-means/tokens": "*",
+    "zod": "4.6.7"
+  }
+}
