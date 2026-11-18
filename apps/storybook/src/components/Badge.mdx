@@ -1,0 +1,38 @@
+import { ArgTypes, Canvas, Meta, Primary } from "@storybook/addon-docs/blocks";
+import * as Stories from "./Badge.stories";
+
+<Meta of={Stories} />
+
+# Badge
+
+A short status or label beside something: a budget's state, a cost's category. It replaces The Means' `.tag`, `.petty-status` and `.env-status`.
+
+<Primary />
+
+## Tones
+
+<Canvas of={Stories.Tones} />
+
+- **`neutral`**: a plain label. The default.
+- **`accent`**: the thing being worked on now.
+- **`warn`**: needs attention but isn't wrong, like example data.
+- **`good`**: done or settled, like paid.
+- **`destructive`**: wrong or over a limit.
+
+## Cost categories
+
+`category` gives a badge its cost category's own colours, from the tokens' `color.category.*` roles. It takes a category *or* a tone, never both; the type won't allow both. The list of categories is checked against the tokens, so a new category in the tokens shows up here.
+
+<Canvas of={Stories.CostCategories} />
+
+## Writing
+
+One or two words, in sentence case: "Over budget", not "OVER BUDGET". A badge isn't a button; if it does something when pressed, use a Button.
+
+## Accessibility
+
+Colour alone never carries the meaning: the badge's words do. Badges are plain text to assistive technology.
+
+## Props
+
+<ArgTypes of={Stories} />

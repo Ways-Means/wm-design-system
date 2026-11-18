@@ -1,0 +1,5 @@
+/* @ways-means/ui: import after `@import "tailwindcss"` and
+   @ways-means/tokens/tokens.css. It brings the tokens' Tailwind theme and
+   tells Tailwind where the components' classes are. */
+@import "@ways-means/tokens/theme.css";
+@source "./dist";

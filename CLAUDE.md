@@ -2,7 +2,7 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-Ways & Means design tokens. `README.md` covers consuming the package, the MCP
+Ways & Means design tokens and components. `README.md` covers consuming the package, the MCP
 server's tools and releasing; `openspec/config.yaml` has the project context
 (consumers, Figma file key, Storybook deploy).
 
@@ -23,11 +23,13 @@ Figma re-push).
 
 ## Commands
 
-npm workspaces, Node 22+, plain ESM (`.mjs`), no TypeScript outside Storybook.
+npm workspaces, Node 22+. `packages/tokens` and `packages/mcp` are plain ESM
+(`.mjs`); `packages/ui` and `apps/storybook` are TypeScript (strict).
 
 ```
-npm run build                         # tokens: packages/tokens/build.mjs → dist/
-npm test                              # build, token tests, then MCP protocol tests
+npm run build                         # tokens (build.mjs → dist/), then ui (tsup → dist/)
+npm test                              # token tests, ui (tsc, tsup, vitest), then MCP protocol tests
+npm test -w @ways-means/ui            # just the components
 npm run build -w @ways-means/storybook  # Storybook build (CI runs this too)
 npm run storybook                     # dev server on :6006
 npm run mcp                           # MCP server on stdio
@@ -65,13 +67,22 @@ renaming a role changes all of them and is a breaking (minor) bump.
 when a change shouldn't alter The Means, those must still resolve the same in
 light and dark.
 
+`packages/ui` (`@ways-means/ui`) is shadcn/ui (radix-nova, Radix) copied in
+with the shadcn CLI and then owned: components use only role utilities that
+resolve to `--wm-*` (no literal colours, Tailwind default palette, `dark:` or
+other `var(--…)`), every variant is a typed `cva` prop, and `cn()`
+(`src/lib/cn.ts`) has tailwind-merge taught the token names. `test/rules.test.ts`
+enforces this; `styles.css` is what apps import. Storybook renders the ui
+source directly (alias in `.storybook/main.ts`), so no build is needed to see a
+change.
+
 ## Rules
 
 - `packages/tokens/src` is the only source. Never edit `dist/`.
 - `npm test` (repo root) must pass. Rebuild Storybook when tokens or outputs change.
-- Publishing is by version: `publish.yml` publishes on push to `main` only if
-  `packages/tokens/package.json` has an unpublished version. A token change
-  without a bump ships nothing. Semver rules are in `README.md` → Releasing.
+- Publishing is by version: `publish.yml` publishes each of `packages/tokens`
+  and `packages/ui` on push to `main` only if its `package.json` has an
+  unpublished version. A change without a bump ships nothing. Semver rules are in `README.md` → Releasing.
 - Figma (https://www.figma.com/design/b7iGYLKt8osuuMeRIVizvM) is pushed from
   `dist/tokens.json` through the Figma MCP. Pull its edits into `src/` before
   pushing (see `openspec/specs/figma` and `change-intake`).

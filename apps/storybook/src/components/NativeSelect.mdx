@@ -1,0 +1,27 @@
+import { ArgTypes, Canvas, Meta, Primary } from "@storybook/addon-docs/blocks";
+import * as Stories from "./NativeSelect.stories";
+
+<Meta of={Stories} />
+
+# NativeSelect
+
+The browser's own select, styled like [Input](?path=/docs/components-input--docs). Use it for choosing one of a short or long list of plain options, especially in dense views: it's fast, works with the keyboard and screen readers everywhere, and opens the system picker on touch devices.
+
+<Primary />
+
+## Groups
+
+<Canvas of={Stories.Grouped} />
+
+## When to use something else
+
+- Options with icons, descriptions or search: a combobox (coming with overlays).
+- Two to four options always visible: a segmented control (coming with layout).
+
+## Accessibility
+
+Inside a [Field](?path=/docs/components-field--docs) it takes the field's label, hint and error. On its own it needs an `aria-label`.
+
+## Props
+
+<ArgTypes of={Stories} />

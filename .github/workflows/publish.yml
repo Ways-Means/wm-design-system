@@ -1,12 +1,12 @@
-name: Publish tokens
+name: Publish packages
 
-# Publishes @ways-means/tokens to the org's GitHub Packages registry when main
-# has a version of it that is not published yet. A token change without a
-# version bump publishes nothing (see README, Releasing).
+# Publishes @ways-means/tokens and @ways-means/ui to the org's GitHub Packages
+# registry when main has a version of either that is not published yet. A
+# change without a version bump publishes nothing (see README, Releasing).
 on:
   push:
     branches: [main]
-    paths: ["packages/tokens/**", ".github/workflows/publish.yml"]
+    paths: ["packages/tokens/**", "packages/ui/**", ".github/workflows/publish.yml"]
   workflow_dispatch:
 
 permissions:
@@ -14,7 +14,7 @@ permissions:
   packages: write
 
 concurrency:
-  group: publish-tokens
+  group: publish-packages
   cancel-in-progress: false
 
 jobs:
@@ -32,12 +32,15 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run build -w @ways-means/storybook
-      - name: Publish if this version is new
+      - name: Publish each package whose version is new
         run: |
-          version=$(node -p 'require("./packages/tokens/package.json").version')
-          if npm view "@ways-means/tokens@$version" version > /dev/null 2>&1; then
-            echo "::notice::@ways-means/tokens@$version is already published, so nothing was published. Bump packages/tokens/package.json to release token changes."
-          else
-            npm publish -w @ways-means/tokens
-            echo "::notice::Published @ways-means/tokens@$version"
-          fi
+          for pkg in tokens ui; do
+            name="@ways-means/$pkg"
+            version=$(node -p "require('./packages/$pkg/package.json').version")
+            if npm view "$name@$version" version > /dev/null 2>&1; then
+              echo "::notice::$name@$version is already published, so it was not published again. Bump packages/$pkg/package.json to release changes."
+            else
+              npm publish -w "$name"
+              echo "::notice::Published $name@$version"
+            fi
+          done

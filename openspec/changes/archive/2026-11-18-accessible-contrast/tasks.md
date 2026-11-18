@@ -9,5 +9,5 @@
 ## 2. Release
 
 - [x] 2.1 Bump `@ways-means/tokens` to 0.5.0. Verify `npm test`, the Storybook build and `openspec validate accessible-contrast --strict` pass.
-- [ ] 2.2 Open a pull request, merge it once checks pass, and confirm `@ways-means/tokens@0.5.0` is published.
-- [ ] 2.3 Pull Figma, then push: the two primitives, `color/good-wash` in each theme, and the Means Dark `color/primary` alias set to `palette/blue/600`. Add a 0.5.0 Changelog line. Verify by reading the variables back and comparing with `tokens.json`.
+- [x] 2.2 Open a pull request, merge it once checks pass, and confirm `@ways-means/tokens@0.5.0` is published.
+- [x] 2.3 Pull Figma, then push: the two primitives, `color/good-wash` in each theme, and the Means Dark `color/primary` alias set to `palette/blue/600`. Add a 0.5.0 Changelog line. Verify by reading the variables back and comparing with `tokens.json`.

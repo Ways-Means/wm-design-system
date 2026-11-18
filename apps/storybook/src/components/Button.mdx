@@ -1,0 +1,46 @@
+import { ArgTypes, Canvas, Meta, Primary } from "@storybook/addon-docs/blocks";
+import * as Stories from "./Button.stories";
+
+<Meta of={Stories} />
+
+# Button
+
+Filled, borderless and quiet. Use a button for an action that happens here: saving, sending, adding, deleting. To go somewhere, use a link (or `asChild` with an `<a>` when it should look like a button).
+
+<Primary />
+
+## Variants
+
+- **`default`**: most actions. Quiet, so a screen full of them stays calm.
+- **`primary`**: the one action a place is for. **One primary per place**: a dialog, a toolbar, a form.
+- **`destructive`**: deleting or discarding. Pair it with a confirmation that says what will be lost.
+- **`ghost`**: small actions inside rows and lists that shouldn't draw the eye until hovered.
+- **`link`**: secondary actions in running text or beside a primary, like Cancel.
+
+<Canvas of={Stories.OnePrimaryPerPlace} />
+
+## Sizes
+
+`md` (28px) is the default. `sm` (22px) and `xs` (20px) are for dense views such as tables and row tools. Heights come from the tokens' `control.*` roles.
+
+<Canvas of={Stories.Sizes} />
+
+## Icon-only buttons
+
+`size="icon"` or `"icon-sm"` drops the text, so the button has to be named: `aria-label` is required by its type, and the code won't compile without it.
+
+<Canvas of={Stories.IconOnly} />
+
+## Labels
+
+Say what happens, as a verb and its object: "Send to client", "Delete budget", "Add a line". Not "OK", "Submit" or "Yes". See [Writing](?path=/docs/writing--docs).
+
+## Accessibility
+
+- Keyboard: Tab to focus, Enter or Space to press. The focus ring uses the `ring` role.
+- A disabled button can't be focused. If people need to know *why* it's unavailable, keep it enabled and explain on press, or put the reason beside it.
+- `asChild` renders the child element (an `<a>`, say) with the button's look and keeps the child's semantics.
+
+## Props
+
+<ArgTypes of={Stories} />

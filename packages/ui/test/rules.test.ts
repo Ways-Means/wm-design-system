@@ -1,0 +1,58 @@
+// The rules every component follows (openspec/specs/components): only the
+// tokens' values, no literal colours, no Tailwind default palette, no dark:,
+// every component exported, Badge's categories equal to the tokens'.
+import { readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import { describe, expect, it } from "vitest";
+import tokens from "@ways-means/tokens/tokens.json";
+import { badgeCategories } from "../src/components/badge";
+
+const root = new URL("..", import.meta.url).pathname;
+const componentDir = join(root, "src/components");
+const componentFiles = readdirSync(componentDir).filter((f) => f.endsWith(".tsx"));
+const sources = [
+  ...componentFiles.map((f) => ({ name: `src/components/${f}`, text: readFileSync(join(componentDir, f), "utf8") })),
+  { name: "dist/index.js", text: readFileSync(join(root, "dist/index.js"), "utf8") },
+];
+
+const palette =
+  "slate|gray|zinc|neutral|stone|red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose|black|white";
+const forbidden: [string, RegExp][] = [
+  ["literal hex colours", /#[0-9a-fA-F]{3}(?:[0-9a-fA-F]{1,5})?\b/],
+  ["literal colour functions", /\b(?:rgba?|hsla?|oklch|oklab|lab|lch|hwb)\(/],
+  ["Tailwind default palette classes", new RegExp(`\\b(?:bg|text|border|ring|fill|stroke|outline|from|to|via|shadow|accent|caret|decoration|divide|placeholder)-(?:${palette})(?:-\\d{2,3})?\\b`)],
+  ["dark: variants", /\bdark:/],
+  ["variables other than --wm-*", /var\(--(?!wm-)/],
+];
+
+describe("components use only the tokens", () => {
+  for (const { name, text } of sources) {
+    for (const [what, pattern] of forbidden) {
+      it(`${name} has no ${what}`, () => {
+        expect(text.match(pattern)?.[0], `${name}: ${what}`).toBeUndefined();
+      });
+    }
+  }
+});
+
+describe("the package", () => {
+  const index = readFileSync(join(root, "src/index.ts"), "utf8");
+  it("exports every component file", () => {
+    for (const file of componentFiles) expect(index, file).toContain(`"./components/${file.replace(/\.tsx$/, "")}"`);
+  });
+  it("documents every component in Storybook", () => {
+    const stories = join(root, "../../apps/storybook/src/components");
+    for (const file of componentFiles) {
+      const name = file.replace(/\.tsx$/, "").replace(/(^|-)([a-z])/g, (_, __, c: string) => c.toUpperCase());
+      for (const ext of [".stories.tsx", ".mdx"]) {
+        expect(readdirSync(stories), `${name}${ext}`).toContain(`${name}${ext}`);
+      }
+    }
+  });
+  it("names the same cost categories as the tokens", () => {
+    const fromTokens = new Set(
+      tokens.roles.filter((r) => r.path.startsWith("color.category.")).map((r) => r.path.split(".")[2]),
+    );
+    expect(new Set(badgeCategories)).toEqual(fromTokens);
+  });
+});

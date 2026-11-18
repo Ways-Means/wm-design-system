@@ -12,7 +12,8 @@ function Page({ title, intro, children }: { title: string; intro: string; childr
   );
 }
 
-const meta: Meta = { title: "Tokens" };
+// Token pages are references, not components: no story tests.
+const meta: Meta = { title: "Tokens", tags: ["!test"] };
 export default meta;
 type Story = StoryObj;
 

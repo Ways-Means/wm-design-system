@@ -18,5 +18,9 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run build -w @ways-means/storybook
+      - name: Story tests (render, interactions, accessibility in means light and dark)
+        run: |
+          npx playwright install --with-deps chromium
+          npm run test-storybook -w @ways-means/storybook
       - name: Specs and open changes are valid
         run: npx --yes @fission-ai/openspec@1.13.1 validate --all --no-interactive

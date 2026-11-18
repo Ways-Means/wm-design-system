@@ -1,0 +1,8 @@
+/* Storybook styles itself as an app using the components would. */
+@import "tailwindcss";
+@import "@ways-means/tokens/tokens.css";
+@import "@ways-means/tokens/fonts.css";
+@import "@ways-means/ui/styles.css";
+
+/* Storybook renders the ui source, not its build. */
+@source "../../../packages/ui/src";

@@ -1,8 +1,7 @@
 import type { Decorator, Preview } from "@storybook/react-vite";
 import { useEffect } from "react";
-import "@ways-means/tokens/tokens.css";
-import "@ways-means/tokens/fonts.css";
 import tokens from "@ways-means/tokens/tokens.json";
+import "../src/app.css";
 import "../src/page.css";
 
 // The theme and appearance from the toolbar go on the page, as an app sets them.
@@ -40,7 +39,13 @@ const preview: Preview = {
       },
     },
   },
-  initialGlobals: { theme: tokens.defaultTheme, appearance: "light" },
-  parameters: { layout: "fullscreen", options: { storySort: { order: ["Introduction", "Tokens"] } } },
+  // Story tests run once per appearance (vitest.config.ts sets VITE_APPEARANCE).
+  initialGlobals: { theme: tokens.defaultTheme, appearance: import.meta.env.VITE_APPEARANCE ?? "light" },
+  parameters: {
+    layout: "fullscreen",
+    // An accessibility violation fails the story's test.
+    a11y: { test: "error" },
+    options: { storySort: { order: ["Introduction", "Writing", "Tokens", "Components"] } },
+  },
 };
 export default preview;

@@ -1,0 +1,25 @@
+import { describe, expect, it } from "vitest";
+import { cn } from "../src/lib/cn";
+
+describe("cn knows the token names", () => {
+  it("keeps a token text size beside a role colour", () => {
+    expect(cn("text-body", "text-muted-foreground")).toBe("text-body text-muted-foreground");
+  });
+  it("lets a later size replace text-body", () => {
+    expect(cn("text-body", "text-xs")).toBe("text-xs");
+  });
+  it("treats token radii as radii", () => {
+    expect(cn("rounded-control", "rounded-panel")).toBe("rounded-panel");
+    expect(cn("rounded-md", "rounded-control")).toBe("rounded-control");
+  });
+  it("treats token shadows as shadows", () => {
+    expect(cn("shadow-raised", "shadow-popover")).toBe("shadow-popover");
+  });
+  it("treats control heights as heights", () => {
+    expect(cn("h-control-md", "h-control-sm")).toBe("h-control-sm");
+    expect(cn("h-control-md", "w-full")).toBe("h-control-md w-full");
+  });
+  it("keeps role colours apart from each other by property", () => {
+    expect(cn("bg-secondary", "text-secondary-foreground", "bg-primary")).toBe("text-secondary-foreground bg-primary");
+  });
+});
