@@ -1,6 +1,7 @@
 import type { Decorator, Preview } from "@storybook/react-vite";
 import { useEffect } from "react";
 import "@ways-means/tokens/tokens.css";
+import "@ways-means/tokens/fonts.css";
 import tokens from "@ways-means/tokens/tokens.json";
 import "../src/page.css";
 

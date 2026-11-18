@@ -64,6 +64,7 @@ server.registerTool(
       rules,
       imports: {
         css: "@ways-means/tokens/tokens.css",
+        fonts: "@ways-means/tokens/fonts.css",
         tailwindV4: "@ways-means/tokens/theme.css",
         tailwindV3: "@ways-means/tokens/tailwind-preset",
         swift: "@ways-means/tokens/WMTokens.swift",

@@ -1,6 +1,6 @@
 {
   "name": "@ways-means/tokens",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "type": "module",
   "description": "Ways & Means design tokens: the one source for CSS variables, Tailwind, Swift, Figma and Storybook.",
   "repository": {
@@ -21,6 +21,8 @@
     "./tailwind-preset": "./dist/tailwind-preset.cjs",
     "./tokens.json": "./dist/tokens.json",
     "./WMTokens.swift": "./dist/WMTokens.swift",
+    "./fonts.css": "./dist/fonts.css",
+    "./fonts/*": "./dist/fonts/*",
     "./package.json": "./package.json"
   },
   "scripts": {

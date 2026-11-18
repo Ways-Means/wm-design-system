@@ -43,6 +43,7 @@ test("get_system lists the themes, with means as default", async () => {
     { means: ["light", "dark"], board: ["dark"], site: ["light"] },
   );
   assert.equal(system.imports.css, "@ways-means/tokens/tokens.css");
+  assert.equal(system.imports.fonts, "@ways-means/tokens/fonts.css");
   assert.ok(system.rules.length > 0);
 });
 
