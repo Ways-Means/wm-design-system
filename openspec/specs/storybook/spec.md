@@ -21,11 +21,15 @@ The toolbar SHALL offer every theme in `tokens.json` and light/dark, applied to 
 - **THEN** the pages show the site theme's light values
 
 ### Requirement: Pages
-Storybook SHALL have an Introduction (tiers, direction of truth, how to propose a change) and token pages: Colour roles (excluding stage, brand and category roles), Stage colours, Brand palette, Cost categories (pills and swatches), Type, Space/radius/shadow, and Token mapping (every role with its path, CSS, Tailwind v4, shadcn, Swift and old The Means name, and its value now).
+Storybook SHALL have an Introduction (tiers, direction of truth, how to propose a change) and token pages: Colour roles (excluding stage, event, brand and category roles), Stage and calendar colours, Brand palette, Cost categories (pills and swatches), Type, Space/radius/shadow (with control heights, layers and motion), and Token mapping (every role with its path, CSS, Tailwind v4, shadcn, Swift and old The Means name, and its value now).
 
 #### Scenario: Mapping table
 - **WHEN** Token mapping is opened
-- **THEN** it lists all roles, with "—" where a role has no shadcn, Swift or old name
+- **THEN** it lists all roles, with "—" where a role has no Tailwind, shadcn, Swift or old name
+
+#### Scenario: Calendar colours
+- **WHEN** Stage and calendar colours is opened
+- **THEN** it shows the four stage colours and the eleven `color.event.*` colours
 
 ### Requirement: Public deployment
 Storybook SHALL be deployed as a public static site on Vercel (team DB13 for now, project `wm-design-system`) by a workflow in this repo. The deploy SHALL be production on a push to `main` that changes `packages/tokens`, `apps/storybook` or the workflow, and only after `npm test` passes. Every pull request SHALL get a preview deploy with its URL in the job summary. Deploys SHALL use the Vercel CLI with credentials from the repo's secrets, not Vercel's Git integration.

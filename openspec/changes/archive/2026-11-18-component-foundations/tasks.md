@@ -36,8 +36,8 @@
 ## 4. Release
 
 - [x] 4.1 Bump `packages/tokens/package.json` to `0.4.0` (and the lockfile). Verify `npm test`, the Storybook build and `openspec validate component-foundations --strict` pass.
-- [ ] 4.2 Open a pull request (with the user's go-ahead). After merge, confirm `@ways-means/tokens@0.4.0` is published.
-- [ ] 4.3 Pull Figma, then push from `dist/tokens.json`:
+- [x] 4.2 Open a pull request (with the user's go-ahead). After merge, confirm `@ways-means/tokens@0.4.0` is published.
+- [x] 4.3 Pull Figma, then push from `dist/tokens.json`:
   - the new variables with the scopes in the figma spec
   - `Means/Light|Dark/Popover|Dialog` effect styles
   - a 0.4.0 Changelog line
