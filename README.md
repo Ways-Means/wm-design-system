@@ -1,8 +1,9 @@
 # Ways & Means design system
 
-Design tokens shared by Ways & Means apps, with a Storybook reference. The
-tokens are the system: DTCG JSON in `packages/tokens/src`, built by Style
-Dictionary into everything else.
+Design tokens and components shared by Ways & Means apps, documented in
+Storybook. The tokens are the system: DTCG JSON in `packages/tokens/src`, built
+by Style Dictionary into everything else. The components (`@ways-means/ui`) are
+shadcn/ui on Radix and Tailwind v4, taking every value from the tokens.
 
 **Storybook:** https://wm-design-system.vercel.app (public, not indexed by
 search engines). It is deployed by `.github/workflows/storybook.yml` from
@@ -17,13 +18,14 @@ repo secret (a DB13-scoped Vercel token with an expiry).
 | `packages/tokens/src/themes.json` | The themes and the files each is built from |
 | `packages/tokens/src/themes` | Each theme's values for the roles: `means` (light, dark), `board` (dark), `site` (light, from ways-means.co) |
 | `packages/tokens/dist` | Built: `tokens.css`, `theme.css` (Tailwind v4), `tailwind-preset.cjs` (v3), `WMTokens.swift`, `tokens.json`, `fonts.css` with `fonts/` (Inter) |
-| `apps/storybook` | Token pages, all drawn from `tokens.json` |
+| `packages/ui` | `@ways-means/ui`: the components (TypeScript, built with `tsup`) and `styles.css` |
+| `apps/storybook` | Token pages drawn from `tokens.json`, and a page per component |
 | `packages/mcp` | Read-only MCP server that answers questions about the tokens |
 
 ```
 npm install
-npm run build        # the tokens
-npm test             # build, check the tokens, then test the MCP server
+npm run build        # the tokens, then the components
+npm test             # tokens, components (typecheck, build, rules), then the MCP server
 npm run storybook    # http://localhost:6006
 npm run mcp          # the MCP server, on stdio
 ```
@@ -92,6 +94,29 @@ falls back to the system font. `tokens.css` doesn't load any font.
   `npm install --no-save ../../wm-design-system/packages/tokens` (after
   `npm run build` here) uses your local build until the next `npm ci`.
 
+## Using the components in an app
+
+`@ways-means/ui` installs the same way as the tokens (same `.npmrc`, pinned
+exactly, Actions access granted once per repo) and needs React 19 and
+Tailwind v4: `npm install --save-exact @ways-means/ui@0.1.0 @ways-means/tokens@0.5.0`.
+The app's stylesheet imports, in this order:
+
+```css
+@import "tailwindcss";
+@import "@ways-means/tokens/tokens.css";
+@import "@ways-means/tokens/fonts.css";   /* if the theme uses Inter or Areal */
+@import "@ways-means/ui/styles.css";
+```
+
+`styles.css` brings the tokens' Tailwind theme and points Tailwind at the
+components' classes, so nothing else needs configuring. Then
+`import { Button, Field, Input } from "@ways-means/ui"`. Every component and
+variant is on its Storybook page, with its props.
+
+Components only use the tokens: no literal colours, no Tailwind default
+palette, no `dark:` (light and dark come from the variables), each variant a
+typed prop. `npm test` enforces this.
+
 ## MCP server
 
 `packages/mcp` is a read-only MCP server so agents can use the tokens without
@@ -115,12 +140,14 @@ claude mcp add --scope user wm-design-system -- node /path/to/wm-design-system/p
 ## Releasing
 
 Publishing is automatic: `.github/workflows/publish.yml` runs on every push to
-`main` that touches `packages/tokens`, runs the tests and the Storybook build,
-and publishes if `packages/tokens/package.json` has a version that isn't
-published yet. A token change without a version bump publishes nothing (the
-job says so).
+`main` that touches `packages/tokens` or `packages/ui`, runs the tests and the
+Storybook build, and publishes each package whose `package.json` has a version
+that isn't published yet. A change without a version bump publishes nothing
+(the job says so).
 
 Versions follow semver. Before 1.0: a changed value or a new role is a minor
 bump; a renamed or removed role is a minor bump, marked breaking in the Figma
-changelog; a fix that keeps the specs true is a patch. Apps take a new version
-by changing their pinned version.
+changelog; a fix that keeps the specs true is a patch. For the components, a new
+component, variant or prop is a minor bump; renaming or removing one, or
+visibly changing an existing variant, is a minor bump marked breaking. Apps take
+a new version by changing their pinned version.

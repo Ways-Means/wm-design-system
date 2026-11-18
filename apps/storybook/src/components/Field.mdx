@@ -1,0 +1,32 @@
+import { ArgTypes, Canvas, Meta, Primary } from "@storybook/addon-docs/blocks";
+import * as Stories from "./Field.stories";
+
+<Meta of={Stories} />
+
+# Field
+
+A label, one control, and optionally a hint and an error, stacked. Field does the wiring: the control gets the label as its name and the hint and error as its description, and an error marks it invalid. Use it for every Input, NativeSelect and Checkbox in a form.
+
+<Primary />
+
+## Hint and error
+
+<Canvas of={Stories.WithHint} />
+
+<Canvas of={Stories.WithError} />
+
+The error replaces nothing: the hint stays, and the error says what's wrong and how to fix it, in a sentence.
+
+## Writing
+
+- **Label**: what the value is, in a few words. "Vendor", "Variance against". No colon.
+- **Hint**: what helps fill it in. "As it appears on the invoice."
+- **Error**: what's wrong and what to do. "Add the vendor so the purchase order can be sent." Not "Required" or "Invalid input".
+
+## Checkboxes
+
+`orientation="horizontal"` puts the control first and the label after it. See [Checkbox](?path=/docs/components-checkbox--docs).
+
+## Props
+
+<ArgTypes of={Stories} />

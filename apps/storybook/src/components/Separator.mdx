@@ -1,0 +1,20 @@
+import { ArgTypes, Canvas, Meta, Primary } from "@storybook/addon-docs/blocks";
+import * as Stories from "./Separator.stories";
+
+<Meta of={Stories} />
+
+# Separator
+
+A hairline rule in the `border` colour, across or down.
+
+<Primary />
+
+<Canvas of={Stories.Vertical} />
+
+## Accessibility
+
+It's decorative by default, so assistive technology skips it. Set `decorative={false}` when it really divides content into separate parts, and it's announced as a separator.
+
+## Props
+
+<ArgTypes of={Stories} />

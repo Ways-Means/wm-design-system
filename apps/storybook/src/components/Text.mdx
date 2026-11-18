@@ -1,0 +1,22 @@
+import { ArgTypes, Canvas, Meta, Primary } from "@storybook/addon-docs/blocks";
+import * as Stories from "./Text.stories";
+
+<Meta of={Stories} />
+
+# Text
+
+Running text in the interface's three styles. It's a `span` by default; use `asChild` to give a paragraph or other element the style.
+
+<Primary />
+
+- **`body`**: the default, at `text.base`.
+- **`hint`**: small and quiet (`muted-foreground`), for notes beside or under something. It replaces The Means' `.hint`, its most-used class.
+- **`label`**: body size at medium weight, for names of things that aren't form labels.
+
+<Canvas of={Stories.Hint} />
+
+<Canvas of={Stories.AsAParagraph} />
+
+## Props
+
+<ArgTypes of={Stories} />

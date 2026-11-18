@@ -1,4 +1,5 @@
 node_modules/
 packages/tokens/dist/
+packages/ui/dist/
 apps/*/storybook-static/
 .DS_Store

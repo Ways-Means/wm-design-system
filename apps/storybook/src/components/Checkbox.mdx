@@ -1,0 +1,28 @@
+import { ArgTypes, Canvas, Meta, Primary } from "@storybook/addon-docs/blocks";
+import * as Stories from "./Checkbox.stories";
+
+<Meta of={Stories} />
+
+# Checkbox
+
+An on/off choice that takes effect when the form is saved, or a filter that applies at once ("Hide empty lines"). Built on Radix, checked in the `primary` colour.
+
+<Primary />
+
+## With a label
+
+Put it in a [Field](?path=/docs/components-field--docs) with `orientation="horizontal"`: the box comes first, then its label, and pressing the label toggles it.
+
+<Canvas of={Stories.WithLabel} />
+
+## Writing
+
+Label the *on* state, positively: "Hide empty lines", "Send a copy to me". Not "Don't show empty lines".
+
+## Accessibility
+
+Space toggles it; the label toggles it too. Its state is announced as checked or not checked.
+
+## Props
+
+<ArgTypes of={Stories} />

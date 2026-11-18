@@ -1,0 +1,20 @@
+import { ArgTypes, Canvas, Meta, Primary } from "@storybook/addon-docs/blocks";
+import * as Stories from "./Label.stories";
+
+<Meta of={Stories} />
+
+# Label
+
+The name of a control, in the body size at medium weight. Pressing it focuses (or toggles) its control.
+
+<Primary />
+
+## Usually, use Field
+
+[Field](?path=/docs/components-field--docs) renders the Label for you and connects it to the control. Use Label directly only for layouts Field doesn't cover, and connect it with `htmlFor` and the control's `id`.
+
+<Canvas of={Stories.ForAControl} />
+
+## Props
+
+<ArgTypes of={Stories} />

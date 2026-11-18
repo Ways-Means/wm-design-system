@@ -1,0 +1,20 @@
+import { ArgTypes, Canvas, Meta, Primary } from "@storybook/addon-docs/blocks";
+import * as Stories from "./Kbd.stories";
+
+<Meta of={Stories} />
+
+# Kbd
+
+A key or shortcut, as shown in menus and hints. It replaces The Means' `.menu-keys`.
+
+<Primary />
+
+<Canvas of={Stories.InAMenuItem} />
+
+## Writing
+
+Use the symbols the platform uses: ⌘ ⇧ ⌥ ⌃ on the Mac. Group a chord's keys with `KbdGroup`.
+
+## Props
+
+<ArgTypes of={Stories} />

@@ -7,9 +7,9 @@ name: Storybook
 on:
   push:
     branches: [main]
-    paths: ["packages/tokens/**", "apps/storybook/**", ".github/workflows/storybook.yml"]
+    paths: ["packages/tokens/**", "packages/ui/**", "apps/storybook/**", ".github/workflows/storybook.yml"]
   pull_request:
-    paths: ["packages/tokens/**", "apps/storybook/**", ".github/workflows/storybook.yml"]
+    paths: ["packages/tokens/**", "packages/ui/**", "apps/storybook/**", ".github/workflows/storybook.yml"]
   workflow_dispatch:
 
 permissions:

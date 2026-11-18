@@ -8,13 +8,25 @@ body {
   max-width: 1100px;
   padding: 32px 24px 64px;
 }
+/* Tailwind's preflight resets box sizing, headings and paragraphs; the token
+   pages keep the browser's defaults for them. Component stories don't use
+   .page, so they get Tailwind's. */
+.page,
+.page * {
+  box-sizing: content-box;
+}
 .page h1 {
   margin: 0 0 4px;
   font-size: 28px;
+  font-weight: 700;
 }
 .page h3 {
   margin: 32px 0 12px;
   font-size: 15px;
+  font-weight: 700;
+}
+.page p {
+  margin: 1em 0;
 }
 .intro,
 .note {
@@ -116,4 +128,24 @@ code {
 .table.mapping {
   display: block;
   overflow-x: auto;
+}
+
+/* MDX docs pages lean on the browser's heading weights and list markers,
+   which preflight removes. Only direct children of the docs content, so
+   component previews inside docs keep Tailwind's reset. */
+.sbdocs-content > :is(h1, h2, h3, h4) {
+  font-weight: 700;
+}
+.sbdocs-content > ol {
+  list-style: decimal;
+}
+.sbdocs-content > ul {
+  list-style: disc;
+}
+
+/* Component previews in docs pages sit on the theme's background, as they
+   would in an app; the docs text around them stays Storybook's. */
+.docs-story {
+  background: var(--wm-background);
+  color: var(--wm-foreground);
 }

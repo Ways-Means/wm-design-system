@@ -1,0 +1,31 @@
+import { ArgTypes, Canvas, Meta, Primary } from "@storybook/addon-docs/blocks";
+import * as Stories from "./Input.stories";
+
+<Meta of={Stories} />
+
+# Input
+
+A single line of text. Bordered with `border-strong`, on the `card` colour, at the standard control height (`control.md`, 28px).
+
+<Primary />
+
+## In a form, use Field
+
+Put an Input inside a [Field](?path=/docs/components-field--docs) so it gets a label, a hint and an error, all wired up for assistive technology. On its own, an Input needs an `aria-label`.
+
+## States
+
+<Canvas of={Stories.Invalid} />
+
+`aria-invalid` (set for you by a Field with an `error`) draws the destructive border. Say what's wrong in the Field's error, not just by colour.
+
+<Canvas of={Stories.Disabled} />
+
+## Not for
+
+- Figures in a budget grid: The Means' cell is its own component.
+- Long text: use a textarea (coming with forms).
+
+## Props
+
+<ArgTypes of={Stories} />
