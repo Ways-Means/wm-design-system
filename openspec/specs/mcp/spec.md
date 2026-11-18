@@ -13,11 +13,15 @@ A read-only MCP server that lets agents find and use the Ways & Means tokens by 
 - **THEN** it lists the tools `get_system`, `find_tokens`, `get_token`, `get_theme`, `compare_themes` and the resource `wm://tokens/tokens.json`
 
 ### Requirement: System overview
-`get_system` SHALL return the default theme, each theme with its description and appearances, the import paths for CSS, Tailwind v4, Tailwind v3, Swift and JSON, the role and primitive counts, and rules for using the tokens (use roles, how to choose a theme and appearance, fill/text pairs, never edit built files, do not invent names).
+`get_system` SHALL return the default theme, each theme with its description and appearances, the import paths for CSS, fonts, Tailwind v4, Tailwind v3, Swift and JSON, the role and primitive counts, and rules for using the tokens (use roles, how to choose a theme and appearance, fill/text pairs, never edit built files, do not invent names).
 
 #### Scenario: Themes listed
 - **WHEN** `get_system` is called
 - **THEN** it lists `means` (light, dark), `board` (dark) and `site` (light), with `means` as default
+
+#### Scenario: Font import
+- **WHEN** `get_system` is called
+- **THEN** its imports include `fonts` as `@ways-means/tokens/fonts.css`
 
 ### Requirement: Look up a role by any name
 `get_token` SHALL accept a role's path, CSS variable (with or without `var()`), Tailwind name, shadcn name, Swift name or The Means' old variable, ignoring case, and return the role with all its names and its value and alias in every theme appearance. For a primitive it SHALL return the primitive and the roles that use it. For an unknown name it SHALL return an error with near matches and no invented token.

@@ -24,5 +24,5 @@
 
 ## 5. Release and The Means
 
-- [ ] 5.1 PR to `main`; after merge, confirm 0.2.0 is published
-- [ ] 5.2 The Means, on `design-tokens` (PR #5): pin `@ways-means/tokens` 0.2.0 and import `fonts.css`; check the budget tables, top sheet and dialogs in light and dark for truncation or wrapping; confirm the 25 old variables are unchanged apart from fonts
+- [x] 5.1 PR to `main`; after merge, confirm 0.2.0 is published (published 2026-11-17)
+- [x] 5.2 The Means, on `design-tokens` (PR #5): pin `@ways-means/tokens` 0.2.0 and import `fonts.css`; check the budget tables, top sheet and dialogs in light and dark for truncation or wrapping; confirm the 25 old variables are unchanged apart from fonts (Ways-Means/the-means#5, 0d44a63: only --sans changed; the build keeps the fonts as their own files, npm run page embeds them)
