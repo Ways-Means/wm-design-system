@@ -7,7 +7,7 @@ The named roles apps use, what each is for, and what it is called in every place
 ## Requirements
 
 ### Requirement: Role registry
-`src/roles.json` SHALL list every role with its path and a description of what it is for. A role MAY name its shadcn/ui variable (`shadcn`) and the variable The Means used before the tokens (`means`). There SHALL be 93 roles.
+`src/roles.json` SHALL list every role with its path and a description of what it is for. A role MAY name its shadcn/ui variable (`shadcn`) and the variable The Means used before the tokens (`means`). There SHALL be 94 roles.
 
 #### Scenario: Looking up a role
 - **WHEN** `color.primary` is read from `tokens.json`
@@ -16,7 +16,7 @@ The named roles apps use, what each is for, and what it is called in every place
 ### Requirement: Role groups
 The roles SHALL be:
 - the shadcn colour roles `background`, `foreground`, `card`, `card-foreground`, `popover`, `popover-foreground`, `primary`, `primary-foreground`, `secondary`, `secondary-foreground`, `muted`, `muted-foreground`, `accent`, `accent-foreground`, `destructive`, `border`, `input`, `ring`
-- the additional colour roles `secondary-hover`, `destructive-wash`, `warn`, `warn-wash`, `good`, `border-strong` and `bar`
+- the additional colour roles `secondary-hover`, `destructive-wash`, `warn`, `warn-wash`, `good`, `good-wash`, `border-strong` and `bar`
 - the job stages `color.stage.bidding|production|post|wrapped`
 - the calendar event kinds `color.event.<kind>` for bid-due, award, prep, scout, shoot, wrap, post, delivery, payment, payroll and creative-dev
 - the Ways & Means palette `color.brand.<name>` with a text colour `color.brand.<name>-ink` for each of green, blue, orange, yellow, purple and red
@@ -67,3 +67,25 @@ Each of the 25 variables The Means used before the tokens (`--paper`, `--surface
 #### Scenario: Shoot days
 - **WHEN** `color.event.shoot` is read in means.light, means.dark, board.dark or site.light
 - **THEN** it is `#d1453b`
+
+### Requirement: Readable text in The Means and the board
+In `means.light`, `means.dark` and `board.dark`, each text-on-fill pair the components use SHALL have a contrast ratio of at least 4.5:1 (WCAG AA for normal text):
+- `primary-foreground` on `primary`
+- `secondary-foreground` on `secondary` and on `secondary-hover`
+- `foreground` on `background` and on `card`
+- `muted-foreground` on `background`, `card` and `muted`
+- `accent-foreground` on `accent` and on `background`
+- `destructive` on `destructive-wash` and on `background`
+- `warn` on `warn-wash`
+- `good` on `good-wash`, `background` and `card`
+- each `color.category.<name>.fg` on its `.bg`
+
+The site theme keeps ways-means.co's own values and is not held to this.
+
+#### Scenario: Primary button in dark
+- **WHEN** `color.primary-foreground` and `color.primary` are read in `means.dark`
+- **THEN** their contrast ratio is at least 4.5:1
+
+#### Scenario: Good badge
+- **WHEN** `color.good` and `color.good-wash` are read in `means.light`
+- **THEN** their contrast ratio is at least 4.5:1
