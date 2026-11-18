@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import type { ReactNode } from "react";
-import { Categories, Mapping, Shape, Swatches, TypeScale } from "./tokens";
+import { Categories, Mapping, Shape, Swatches, TypeScale, Typefaces } from "./tokens";
 
 function Page({ title, intro, children }: { title: string; intro: string; children: ReactNode }) {
   return (
@@ -63,8 +63,9 @@ export const CostCategories: Story = {
 
 export const Type: Story = {
   render: () => (
-    <Page title="Type" intro="The type steps, in the theme's text face and its figure face.">
+    <Page title="Type" intro="The type steps, in the theme's text face and its figure face; then every typeface the tokens offer, including ones to try with the dials.">
       <TypeScale />
+      <Typefaces />
     </Page>
   ),
 };

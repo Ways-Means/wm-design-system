@@ -82,6 +82,41 @@ export function TypeScale() {
   );
 }
 
+// Every typeface the tokens offer, including ones no theme uses yet (they can
+// be tried with The Means' dials), drawn in its own face from fonts.css.
+const weights = [400, 500, 700];
+
+export function Typefaces() {
+  const faces = tokens.primitives.filter((p) => p.path.startsWith("typeface."));
+  return (
+    <table className="table" style={{ marginTop: 24 }}>
+      <tbody>
+        {faces.map((face) => (
+          <tr key={face.path}>
+            <td>
+              <strong>{face.path.replace("typeface.", "")}</strong>
+              <br />
+              <code>{face.css}</code>
+            </td>
+            <td>
+              {["normal", "italic"].map((style) => (
+                <div key={style} style={{ fontFamily: `var(${face.css})`, fontStyle: style, fontSize: 18 }}>
+                  {weights.map((weight) => (
+                    <span key={weight} style={{ fontWeight: weight, marginRight: "1em" }}>
+                      Northbound {weight}
+                    </span>
+                  ))}
+                </div>
+              ))}
+              <span className="note">{String(face.value)}</span>
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  );
+}
+
 export function Shape() {
   const radii = tokens.primitives.filter((p) => p.path.startsWith("size.radius."));
   const space = tokens.primitives.filter((p) => p.path.startsWith("space."));
