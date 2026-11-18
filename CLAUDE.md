@@ -1,24 +1,77 @@
 # CLAUDE.md
 
-Ways & Means design tokens. Read `README.md` for layout and commands.
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+Ways & Means design tokens. `README.md` covers consuming the package, the MCP
+server's tools and releasing; `openspec/config.yaml` has the project context
+(consumers, Figma file key, Storybook deploy).
 
 ## Spec first
 
 This repo uses OpenSpec (`openspec/`, schema `spec-driven`). The specs in
 `openspec/specs/` describe the system as it is; `openspec/config.yaml` has the
-project context and rules.
+project context and per-artifact rules (consumers touched, version bump,
+Figma re-push).
 
 - Any new feature or change of behaviour starts as a change proposal
   (`/opsx:propose`, or `openspec new change <name>`), is reviewed, then built
   (`/opsx:apply`) and archived (`/opsx:archive`), which updates the specs.
 - Don't implement ahead of an approved proposal. Fixes that keep the specs
   true don't need one.
-- `openspec validate --specs` and `openspec validate <change>` must pass.
+- `openspec validate --specs` and `openspec validate <change>` must pass. CI
+  runs `npx --yes @fission-ai/openspec@1.13.1 validate --all --no-interactive`.
+
+## Commands
+
+npm workspaces, Node 22+, plain ESM (`.mjs`), no TypeScript outside Storybook.
+
+```
+npm run build                         # tokens: packages/tokens/build.mjs → dist/
+npm test                              # build, token tests, then MCP protocol tests
+npm run build -w @ways-means/storybook  # Storybook build (CI runs this too)
+npm run storybook                     # dev server on :6006
+npm run mcp                           # MCP server on stdio
+```
+
+Single test (node:test): `cd packages/tokens && node build.mjs && node --test --test-name-pattern "alias" test.mjs`
+(same pattern in `packages/mcp`). Both test files read the built
+`dist/tokens.json`, so build first. `dist/` is gitignored.
+
+CI (`check.yml` on PRs) = `npm test` + Storybook build + openspec validate.
+
+## Architecture
+
+One direction of truth: `packages/tokens/src` (DTCG JSON) → `build.mjs`
+(Style Dictionary 5) → `dist/`. Everything else reads `dist/tokens.json`:
+Storybook pages, the MCP server (via the installed `@ways-means/tokens`
+workspace package), the Figma push, and The Means' DialKit dials. Don't add a
+parallel catalog; extend `tokens.json` instead.
+
+Three tiers:
+- **Primitives** (`src/primitives/`): palette, sizes, typefaces. Emitted once
+  on `:root`.
+- **Roles** (`src/roles.json`): the public names apps use (shadcn names plus
+  `warn`, `good`, `stage.*`, `category.*` …), each with its purpose and The
+  Means' old variable name. Name tokens by role, never by primitive or value.
+- **Themes** (`src/themes.json` + `src/themes/<theme>/<appearance>.json`):
+  each appearance is a list of files merged in order, so `board` and `site`
+  layer over `means` files. The first theme is the default (`:root`).
+
+`build.mjs` fails if any theme appearance leaves a role unset, or sets a path
+that is neither a primitive nor in `roles.json`. Every role gets a name per
+output (`cssName` → `--wm-*`, `tailwindName` → `--color-*` etc., `swiftName`);
+renaming a role changes all of them and is a breaking (minor) bump.
+`test.mjs` also pins The Means' 25 old variables to exactly one role each;
+when a change shouldn't alter The Means, those must still resolve the same in
+light and dark.
 
 ## Rules
 
-- `packages/tokens/src` (DTCG JSON) is the only source. Never edit `dist/`.
+- `packages/tokens/src` is the only source. Never edit `dist/`.
 - `npm test` (repo root) must pass. Rebuild Storybook when tokens or outputs change.
+- Publishing is by version: `publish.yml` publishes on push to `main` only if
+  `packages/tokens/package.json` has an unpublished version. A token change
+  without a bump ships nothing. Semver rules are in `README.md` → Releasing.
 - Figma (https://www.figma.com/design/b7iGYLKt8osuuMeRIVizvM) is pushed from
   `dist/tokens.json` through the Figma MCP. Pull its edits into `src/` before
   pushing (see `openspec/specs/figma` and `change-intake`).
