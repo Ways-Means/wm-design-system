@@ -16,7 +16,7 @@ repo secret (a DB13-scoped Vercel token with an expiry).
 | `packages/tokens/src/roles.json` | Every role (shadcn names plus `warn`, `good`, `stage.*`, `category.*`), what it is for, and The Means' old name for it |
 | `packages/tokens/src/themes.json` | The themes and the files each is built from |
 | `packages/tokens/src/themes` | Each theme's values for the roles: `means` (light, dark), `board` (dark), `site` (light, from ways-means.co) |
-| `packages/tokens/dist` | Built: `tokens.css`, `theme.css` (Tailwind v4), `tailwind-preset.cjs` (v3), `WMTokens.swift`, `tokens.json` |
+| `packages/tokens/dist` | Built: `tokens.css`, `theme.css` (Tailwind v4), `tailwind-preset.cjs` (v3), `WMTokens.swift`, `tokens.json`, `fonts.css` with `fonts/` (Inter) |
 | `apps/storybook` | Token pages, all drawn from `tokens.json` |
 | `packages/mcp` | Read-only MCP server that answers questions about the tokens |
 
@@ -72,6 +72,12 @@ private npm registry on GitHub Packages. In the app (next to its
 and pin an exact version: `npm install --save-exact @ways-means/tokens@0.1.0`.
 Then `@import "@ways-means/tokens/tokens.css";` (and `theme.css` for
 Tailwind v4, or the `@ways-means/tokens/tailwind-preset` preset for v3).
+
+`means` and `site` set text in Inter, which most devices don't have. Add
+`@import "@ways-means/tokens/fonts.css";` to load it: Inter's variable fonts
+(every weight, normal and italic) from the package itself, with no request to
+Google or any other host. Your bundler copies the files. Without it, text
+falls back to the system font. `tokens.css` doesn't load any font.
 
 - **On your machine**, `NODE_AUTH_TOKEN` must be a GitHub token that can read
   packages. Once: `gh auth refresh -s read:packages`; then

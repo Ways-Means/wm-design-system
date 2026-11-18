@@ -255,7 +255,7 @@
   "font": {
     "$type": "fontFamily",
     "sans": {
-      "$value": "{typeface.system}"
+      "$value": "{typeface.inter}"
     },
     "mono": {
       "$value": "{typeface.system-mono}"

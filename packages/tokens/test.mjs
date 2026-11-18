@@ -49,3 +49,20 @@ test("names are unique in each place", () => {
 test("tokens.css declares every role", () => {
   for (const role of tokens.roles) assert.ok(css.includes(`${role.css}:`), role.css);
 });
+
+test("The Means uses Inter, with the system monospace", () => {
+  const role = (path) => tokens.roles.find((r) => r.path === path);
+  for (const key of ["means.light", "means.dark"]) {
+    assert.match(String(role("font.sans").values[key].value), /^Inter,/, key);
+    assert.match(String(role("font.mono").values[key].value), /^ui-monospace,/, key);
+  }
+});
+
+test("fonts.css loads Inter from the package only, and tokens.css doesn't load it", async () => {
+  const fonts = await readFile(new URL("dist/fonts.css", import.meta.url), "utf8");
+  const urls = [...fonts.matchAll(/url\("([^"]+)"\)/g)].map((m) => m[1]);
+  assert.deepEqual(urls, ["./fonts/InterVariable.woff2", "./fonts/InterVariable-Italic.woff2"]);
+  for (const url of urls) await readFile(new URL(`dist/${url.slice(2)}`, import.meta.url));
+  assert.match(fonts, /font-weight: 100 900/);
+  assert.doesNotMatch(css, /fonts\.css|@font-face/);
+});
