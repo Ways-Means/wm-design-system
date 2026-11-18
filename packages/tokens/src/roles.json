@@ -113,6 +113,10 @@
       "description": "Saved, matched, under budget."
     },
     {
+      "path": "color.good-wash",
+      "description": "A pale fill behind good text: a settled status, a figure under budget."
+    },
+    {
       "path": "color.border",
       "shadcn": "border",
       "means": "--rule",
