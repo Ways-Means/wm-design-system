@@ -81,3 +81,40 @@ test("Areal is a typeface to try, which no theme uses yet", () => {
     for (const key of appearances) assert.notEqual(role.values[key].alias, "typeface.areal", `${key} ${path}`);
   }
 });
+
+test("theme.css only points at --wm-* variables", async () => {
+  const theme = await readFile(new URL("dist/theme.css", import.meta.url), "utf8");
+  const declarations = theme.split("\n").filter((line) => line.trim().startsWith("--"));
+  for (const line of declarations) assert.match(line, /^ {2}--[a-z0-9-]+: var\(--wm-[a-z0-9-]+\);$/, line);
+  for (const name of ["--radius-md", "--radius-xl", "--shadow-xs", "--shadow-sm", "--shadow-md", "--shadow-lg"]) {
+    assert.ok(declarations.some((line) => line.trim().startsWith(`${name}:`)), name);
+  }
+});
+
+test("event colours are the same in every theme and appearance", () => {
+  for (const role of tokens.roles.filter((r) => r.path.startsWith("color.event."))) {
+    const values = new Set(appearances.map((key) => role.values[key].value));
+    assert.equal(values.size, 1, role.path);
+  }
+});
+
+test("radius steps and layers increase in every theme", () => {
+  const value = (path, key) => parseFloat(tokens.roles.find((r) => r.path === path).values[key].value);
+  const increasing = (paths, key, strict) => {
+    for (let i = 1; i < paths.length; i++) {
+      const [a, b] = [value(paths[i - 1], key), value(paths[i], key)];
+      assert.ok(strict ? a < b : a <= b, `${key}: ${paths[i - 1]} ${a} → ${paths[i]} ${b}`);
+    }
+  };
+  for (const key of appearances) {
+    increasing(["radius.xs", "radius.sm", "radius.default", "radius.lg", "radius.panel"], key, false);
+    increasing(["z.sticky", "z.dock", "z.popover", "z.modal", "z.toast"], key, true);
+  }
+});
+
+test("only layers and durations have no Tailwind name, and Swift has no motion", () => {
+  const unnamed = tokens.roles.filter((r) => !r.tailwind).map((r) => r.path);
+  assert.ok(unnamed.length > 0);
+  for (const path of unnamed) assert.match(path, /^(z\.|motion\.duration\.)/, path);
+  for (const role of tokens.roles.filter((r) => r.path.startsWith("motion."))) assert.equal(role.swift, null, role.path);
+});

@@ -90,6 +90,41 @@
         "$value": "{palette.stage.pewter}"
       }
     },
+    "event": {
+      "bid-due": {
+        "$value": "#8e5bd6"
+      },
+      "award": {
+        "$value": "#c2880a"
+      },
+      "prep": {
+        "$value": "#2a9d8f"
+      },
+      "scout": {
+        "$value": "#5a8f29"
+      },
+      "shoot": {
+        "$value": "#d1453b"
+      },
+      "wrap": {
+        "$value": "#b0603a"
+      },
+      "post": {
+        "$value": "#2f7fd1"
+      },
+      "delivery": {
+        "$value": "#1d7a3a"
+      },
+      "payment": {
+        "$value": "#7a6f52"
+      },
+      "payroll": {
+        "$value": "#946a9c"
+      },
+      "creative-dev": {
+        "$value": "#d9578c"
+      }
+    },
     "brand": {
       "$description": "The Ways & Means palette, the same in every theme. -ink is the text colour for that fill, by the site's own rule.",
       "green": {
@@ -242,12 +277,43 @@
           "spread": "0.5px"
         }
       ]
+    },
+    "popover": {
+      "$value": [
+        {
+          "color": "rgba(0, 0, 0, 0.16)",
+          "offsetX": "0",
+          "offsetY": "8px",
+          "blur": "24px",
+          "spread": "0"
+        }
+      ]
+    },
+    "dialog": {
+      "$value": [
+        {
+          "color": "rgba(0, 0, 0, 0.25)",
+          "offsetX": "0",
+          "offsetY": "12px",
+          "blur": "40px",
+          "spread": "0"
+        }
+      ]
     }
   },
   "radius": {
     "$type": "dimension",
+    "xs": {
+      "$value": "{size.radius.4}"
+    },
+    "sm": {
+      "$value": "{size.radius.6}"
+    },
     "default": {
       "$value": "{size.radius.8}"
+    },
+    "lg": {
+      "$value": "{size.radius.10}"
     },
     "panel": {
       "$value": "{size.radius.12}"
@@ -272,6 +338,53 @@
     "base": {
       "$type": "number",
       "$value": "{size.leading.normal}"
+    }
+  },
+  "control": {
+    "$type": "dimension",
+    "xs": {
+      "$value": "20px"
+    },
+    "sm": {
+      "$value": "22px"
+    },
+    "md": {
+      "$value": "28px"
+    }
+  },
+  "z": {
+    "$type": "number",
+    "sticky": {
+      "$value": 10
+    },
+    "dock": {
+      "$value": 20
+    },
+    "popover": {
+      "$value": 40
+    },
+    "modal": {
+      "$value": 50
+    },
+    "toast": {
+      "$value": 60
+    }
+  },
+  "motion": {
+    "duration": {
+      "fast": {
+        "$type": "duration",
+        "$value": "120ms"
+      }
+    },
+    "ease": {
+      "$type": "cubicBezier",
+      "$value": [
+        0.25,
+        0.1,
+        0.25,
+        1
+      ]
     }
   }
 }

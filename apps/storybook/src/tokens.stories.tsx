@@ -25,16 +25,22 @@ export const ColourRoles: Story = {
       title="Colour roles"
       intro="What each colour is for. Use the toolbar to see each theme in light and dark."
     >
-      <Swatches filter={(r) => isColour(r.path) && !r.path.startsWith("color.stage.") && !r.path.startsWith("color.category.") && !r.path.startsWith("color.brand.")} />
+      <Swatches filter={(r) => isColour(r.path) && !r.path.startsWith("color.stage.") && !r.path.startsWith("color.event.") && !r.path.startsWith("color.category.") && !r.path.startsWith("color.brand.")} />
     </Page>
   ),
 };
 
 export const StageColours: Story = {
-  name: "Stage colours",
+  name: "Stage and calendar colours",
   render: () => (
-    <Page title="Stage colours" intro="A job's stage, the same in every app: bidding, production, post, wrapped.">
+    <Page
+      title="Stage and calendar colours"
+      intro="A job's stage, and the kind of each calendar entry. Both are the same in every theme and app."
+    >
+      <h3>Stages</h3>
       <Swatches filter={(r) => r.path.startsWith("color.stage.")} />
+      <h3>Calendar</h3>
+      <Swatches filter={(r) => r.path.startsWith("color.event.")} />
     </Page>
   ),
 };
@@ -73,7 +79,10 @@ export const Type: Story = {
 export const SpaceRadiusShadow: Story = {
   name: "Space, radius and shadow",
   render: () => (
-    <Page title="Space, radius and shadow" intro="The roles in use first, then the steps they are drawn from.">
+    <Page
+      title="Space, radius and shadow"
+      intro="The roles in use first, then control heights, layers and motion, then the steps they are drawn from."
+    >
       <Shape />
     </Page>
   ),
