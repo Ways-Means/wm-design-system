@@ -58,11 +58,26 @@ test("The Means uses Inter, with the system monospace", () => {
   }
 });
 
-test("fonts.css loads Inter from the package only, and tokens.css doesn't load it", async () => {
+test("fonts.css loads every face from the package only, and tokens.css doesn't load it", async () => {
   const fonts = await readFile(new URL("dist/fonts.css", import.meta.url), "utf8");
   const urls = [...fonts.matchAll(/url\("([^"]+)"\)/g)].map((m) => m[1]);
-  assert.deepEqual(urls, ["./fonts/InterVariable.woff2", "./fonts/InterVariable-Italic.woff2"]);
+  assert.deepEqual(urls, [
+    "./fonts/InterVariable.woff2",
+    "./fonts/InterVariable-Italic.woff2",
+    "./fonts/ABCArealVariable.woff2",
+    "./fonts/ABCArealVariable.woff2",
+  ]);
   for (const url of urls) await readFile(new URL(`dist/${url.slice(2)}`, import.meta.url));
-  assert.match(fonts, /font-weight: 100 900/);
+  assert.match(fonts, /font-family: "Inter";[^}]*font-weight: 100 900;/);
+  assert.match(fonts, /font-family: "ABC Areal";[^}]*font-weight: 400 700;/);
   assert.doesNotMatch(css, /fonts\.css|@font-face/);
+});
+
+test("Areal is a typeface to try, which no theme uses yet", () => {
+  const areal = tokens.primitives.find((p) => p.path === "typeface.areal");
+  assert.match(String(areal.value), /^'ABC Areal',.* sans-serif$/);
+  for (const path of ["font.sans", "font.mono"]) {
+    const role = tokens.roles.find((r) => r.path === path);
+    for (const key of appearances) assert.notEqual(role.values[key].alias, "typeface.areal", `${key} ${path}`);
+  }
 });
