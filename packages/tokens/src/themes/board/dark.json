@@ -21,7 +21,10 @@
   },
   "radius": {
     "$type": "dimension",
+    "xs": { "$value": "{size.radius.2}" },
+    "sm": { "$value": "{size.radius.4}" },
     "default": { "$value": "{size.radius.6}" },
+    "lg": { "$value": "{size.radius.8}" },
     "panel": { "$value": "{size.radius.8}" }
   },
   "font": {

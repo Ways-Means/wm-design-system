@@ -155,6 +155,50 @@
       "description": "A job delivered and wrapped (statusboard: delivered)."
     },
     {
+      "path": "color.event.bid-due",
+      "description": "Calendar entries of this kind: bid due dates. The same in every theme."
+    },
+    {
+      "path": "color.event.award",
+      "description": "Calendar entries of this kind: award dates. The same in every theme."
+    },
+    {
+      "path": "color.event.prep",
+      "description": "Calendar entries of this kind: prep days. The same in every theme."
+    },
+    {
+      "path": "color.event.scout",
+      "description": "Calendar entries of this kind: scout days. The same in every theme."
+    },
+    {
+      "path": "color.event.shoot",
+      "description": "Calendar entries of this kind: shoot days. The same in every theme."
+    },
+    {
+      "path": "color.event.wrap",
+      "description": "Calendar entries of this kind: wrap days. The same in every theme."
+    },
+    {
+      "path": "color.event.post",
+      "description": "Calendar entries of this kind: post-production days. The same in every theme."
+    },
+    {
+      "path": "color.event.delivery",
+      "description": "Calendar entries of this kind: delivery dates. The same in every theme."
+    },
+    {
+      "path": "color.event.payment",
+      "description": "Calendar entries of this kind: payment dates. The same in every theme."
+    },
+    {
+      "path": "color.event.payroll",
+      "description": "Calendar entries of this kind: payroll dates. The same in every theme."
+    },
+    {
+      "path": "color.event.creative-dev",
+      "description": "Calendar entries of this kind: creative development days. The same in every theme."
+    },
+    {
       "path": "color.brand.green",
       "description": "Green from the Ways & Means palette."
     },
@@ -285,10 +329,30 @@
       "description": "A control or popover lifted off the page."
     },
     {
+      "path": "shadow.popover",
+      "description": "Menus, popovers and lists that float over the page."
+    },
+    {
+      "path": "shadow.dialog",
+      "description": "Modal windows."
+    },
+    {
+      "path": "radius.xs",
+      "description": "The smallest rounding: checkboxes, tags inside text."
+    },
+    {
+      "path": "radius.sm",
+      "description": "Small controls and chips."
+    },
+    {
       "path": "radius.default",
       "shadcn": "radius",
       "means": "--radius",
       "description": "Controls and small cards."
+    },
+    {
+      "path": "radius.lg",
+      "description": "Cards and popovers."
     },
     {
       "path": "radius.panel",
@@ -312,6 +376,46 @@
     {
       "path": "leading.base",
       "description": "Body line height."
+    },
+    {
+      "path": "control.xs",
+      "description": "Height of the smallest controls, such as row tools."
+    },
+    {
+      "path": "control.sm",
+      "description": "Height of compact controls in dense views."
+    },
+    {
+      "path": "control.md",
+      "description": "Height of standard controls and table rows."
+    },
+    {
+      "path": "z.sticky",
+      "description": "Sticky headers and columns."
+    },
+    {
+      "path": "z.dock",
+      "description": "Docked panels over the page."
+    },
+    {
+      "path": "z.popover",
+      "description": "Menus, popovers and tooltips."
+    },
+    {
+      "path": "z.modal",
+      "description": "Modal windows and their backdrop."
+    },
+    {
+      "path": "z.toast",
+      "description": "Notices above everything."
+    },
+    {
+      "path": "motion.duration.fast",
+      "description": "Hover and small state changes."
+    },
+    {
+      "path": "motion.ease",
+      "description": "The easing for interface motion."
     }
   ]
 }

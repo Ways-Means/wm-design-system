@@ -142,6 +142,20 @@ export function Shape() {
           </figure>
         ))}
       </div>
+      <h3>Control heights, layers and motion</h3>
+      <table className="table">
+        <tbody>
+          {roles
+            .filter((r) => /^(control|z|motion)\./.test(r.path))
+            .map((role) => (
+              <LiveRow key={role.path} role={role}>
+                {role.path.startsWith("control.") && (
+                  <div className="box" style={{ height: `var(${role.css})`, width: 120, borderRadius: "var(--wm-radius)", background: "var(--wm-secondary)" }} />
+                )}
+              </LiveRow>
+            ))}
+        </tbody>
+      </table>
       <h3>Radius steps</h3>
       <div className="shapes">
         {radii.map((r) => (
@@ -167,13 +181,26 @@ export function Shape() {
   );
 }
 
+// A role's CSS variable, what it is for, and its value now, with an optional sample.
+function LiveRow({ role, children }: { role: Role; children?: React.ReactNode }) {
+  const value = useLive(role.css);
+  return (
+    <tr>
+      <td><code>{role.css}</code></td>
+      <td>{value}</td>
+      <td><span className="note">{role.description}</span></td>
+      <td>{children}</td>
+    </tr>
+  );
+}
+
 function MappingRow({ role }: { role: Role }) {
   const value = useLive(role.css);
   return (
     <tr>
       <td><code>{role.path}</code></td>
       <td><code>{role.css}</code></td>
-      <td><code>{role.tailwind}</code></td>
+      <td>{role.tailwind ? <code>{role.tailwind}</code> : "—"}</td>
       <td>{role.shadcn ? <code>{role.shadcn}</code> : "—"}</td>
       <td>{role.swift ? <code>{role.swift}</code> : "—"}</td>
       <td>{role.means ? <code>{role.means}</code> : "—"}</td>
