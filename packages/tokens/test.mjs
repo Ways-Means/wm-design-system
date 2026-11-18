@@ -118,3 +118,45 @@ test("only layers and durations have no Tailwind name, and Swift has no motion",
   for (const path of unnamed) assert.match(path, /^(z\.|motion\.duration\.)/, path);
   for (const role of tokens.roles.filter((r) => r.path.startsWith("motion."))) assert.equal(role.swift, null, role.path);
 });
+
+test("text reads at 4.5:1 in The Means and the board", () => {
+  const value = (path, key) => tokens.roles.find((r) => r.path === path).values[key].value;
+  const luminance = (hex) => {
+    const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255);
+    const linear = (c) => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4);
+    return 0.2126 * linear(r) + 0.7152 * linear(g) + 0.0722 * linear(b);
+  };
+  const contrast = (a, b) => {
+    const [high, low] = [luminance(a), luminance(b)].sort((x, y) => y - x);
+    return (high + 0.05) / (low + 0.05);
+  };
+  const pairs = [
+    ["primary-foreground", "primary"],
+    ["secondary-foreground", "secondary"],
+    ["secondary-foreground", "secondary-hover"],
+    ["foreground", "background"],
+    ["foreground", "card"],
+    ["muted-foreground", "background"],
+    ["muted-foreground", "card"],
+    ["muted-foreground", "muted"],
+    ["accent-foreground", "accent"],
+    ["accent-foreground", "background"],
+    ["destructive", "destructive-wash"],
+    ["destructive", "background"],
+    ["warn", "warn-wash"],
+    ["good", "good-wash"],
+    ["good", "background"],
+    ["good", "card"],
+  ].map(([fg, bg]) => [`color.${fg}`, `color.${bg}`]);
+  for (const role of tokens.roles.filter((r) => /^color\.category\..+\.fg$/.test(r.path))) {
+    pairs.push([role.path, role.path.replace(/\.fg$/, ".bg")]);
+  }
+  const low = [];
+  for (const key of ["means.light", "means.dark", "board.dark"]) {
+    for (const [fg, bg] of pairs) {
+      const ratio = contrast(value(fg, key), value(bg, key));
+      if (ratio < 4.5) low.push(`${key}: ${fg} on ${bg} is ${ratio.toFixed(2)}`);
+    }
+  }
+  assert.deepEqual(low, []);
+});

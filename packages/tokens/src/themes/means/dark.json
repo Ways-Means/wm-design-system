@@ -20,7 +20,7 @@
       "$value": "{palette.gray.50}"
     },
     "primary": {
-      "$value": "{palette.blue.500}"
+      "$value": "{palette.blue.600}"
     },
     "primary-foreground": {
       "$value": "{palette.white}"
@@ -60,6 +60,9 @@
     },
     "good": {
       "$value": "{palette.green.400}"
+    },
+    "good-wash": {
+      "$value": "{palette.green.950}"
     },
     "border": {
       "$value": "{palette.gray.750}"
