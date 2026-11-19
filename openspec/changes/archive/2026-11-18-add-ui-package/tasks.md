@@ -51,4 +51,4 @@
 ## 5. Release
 
 - [x] 5.1 Verify `openspec validate add-ui-package --strict`, `npm test`, the Storybook build and the story tests all pass.
-- [ ] 5.2 Open a pull request (with the user's go-ahead) and confirm the Check workflow and the Storybook preview pass. After merge, confirm `@ways-means/ui@0.1.0` is published, and grant the package Actions access for `Ways-Means/the-means` (or note it for the user if that needs the org settings UI).
+- [x] 5.2 Open a pull request (with the user's go-ahead) and confirm the Check workflow and the Storybook preview pass. After merge, confirm `@ways-means/ui@0.1.0` is published, and grant the package Actions access for `Ways-Means/the-means` (or note it for the user if that needs the org settings UI).

@@ -1,0 +1,72 @@
+# components Specification
+
+## Purpose
+
+The `@ways-means/ui` component library: React components built on the tokens that Ways & Means apps use instead of hand-written controls, typed and documented in one place.
+
+## Requirements
+
+### Requirement: The package
+`packages/ui` SHALL be published as `@ways-means/ui`. It SHALL export every component and its props type from the package root, and SHALL export `@ways-means/ui/styles.css`. Each published version SHALL contain built ESM JavaScript and TypeScript declarations, so apps never build it. `react` and `react-dom` 19 and `@ways-means/tokens` SHALL be peer dependencies.
+
+#### Scenario: Importing a component
+- **WHEN** a TypeScript app imports `{ Button, type ButtonProps } from "@ways-means/ui"`
+- **THEN** it compiles, and `ButtonProps["variant"]` is the union of the button's variants
+
+### Requirement: Styles reach the app
+`@ways-means/ui/styles.css` SHALL import `@ways-means/tokens/theme.css` and declare the package's built files as a Tailwind source. An app SHALL get every class the components use by importing `tailwindcss`, `@ways-means/tokens/tokens.css` and `@ways-means/ui/styles.css`, with no other configuration.
+
+#### Scenario: A component in an app
+- **WHEN** a Vite app with Tailwind v4 imports those three stylesheets and renders `<Button variant="primary">`
+- **THEN** the button's background is `var(--wm-primary)`
+
+### Requirement: Components use only the tokens
+Every colour, radius, shadow, control height, layer and duration in a component SHALL come from a utility or variable that resolves to a `--wm-*` variable. Components SHALL NOT contain literal colours (hex, `rgb`, `hsl`, `oklch`), Tailwind's default palette (`bg-blue-500`, `text-neutral-400`, …), variables other than `--wm-*` and Tailwind theme variables, or `dark:` variants. Appearance and theme SHALL come only from the variables, so a component follows `data-theme`, `data-wm-theme` and the dev dials with no re-render.
+
+#### Scenario: Switching theme
+- **WHEN** a page with a `primary` Button switches from `data-wm-theme="means"` to `"site"`
+- **THEN** the button's background changes from The Means' blue to `#ff5f1f` with no change to the component
+
+#### Scenario: A literal colour sneaks in
+- **WHEN** a component's source or built output contains `#0071e3`, `bg-blue-600` or `dark:bg-muted`
+- **THEN** `npm test` fails naming the component
+
+### Requirement: Typed variants
+Every visual variant SHALL be a typed prop defined with `class-variance-authority`, with a default. Components SHALL accept `className` for layout only (margin, width, placement) and pass other props to their root element. Unions that mirror token groups (Badge `category`) SHALL match the roles in `tokens.json`.
+
+#### Scenario: A wrong variant
+- **WHEN** an app writes `<Button variant="blue">`
+- **THEN** TypeScript reports an error
+
+#### Scenario: Categories follow the tokens
+- **WHEN** the cost category roles in `tokens.json` are compared with Badge's `category` union
+- **THEN** they name the same nine categories
+
+### Requirement: Components in this version
+The package SHALL contain:
+- **Button:** `variant` `default` (quiet fill, `secondary` → `secondary-hover` on hover), `primary`, `destructive`, `ghost` and `link`. `size` `md` (`control.md`), `sm` (`control.sm`), `xs` (`control.xs`), `icon` and `icon-sm`. Supports `asChild`.
+- **Badge:** `tone` `neutral`, `warn`, `good`, `destructive` and `accent`, or `category` set to a cost category (that category's `bg`/`fg` roles).
+- **Input** and **NativeSelect:** bordered with `border-strong`, `card` background and `control.md` height, with an invalid state from `aria-invalid`.
+- **Checkbox** (Radix), **Label**, **Separator** and **Kbd**.
+- **Field:** a label, one control, an optional hint and an optional error. The control is described by the hint and error.
+- **Text:** `variant` `body`, `hint` (11px, `muted-foreground`) and `label`.
+- **Num:** right-aligned tabular figures in `font.mono`, with `tone` `over` (`destructive`) or `under` (`good`). It renders the value it is given and SHALL NOT format or compute numbers.
+
+#### Scenario: The quiet default button
+- **WHEN** `<Button>Save draft</Button>` is rendered in means light
+- **THEN** its background is `var(--wm-secondary)`, and on hover `var(--wm-secondary-hover)`
+
+#### Scenario: A figure over budget
+- **WHEN** `<Num tone="over">12,500.00</Num>` is rendered
+- **THEN** the text is `12,500.00`, in the mono face with tabular figures, coloured `var(--wm-destructive)`
+
+### Requirement: Accessible by default
+Interactive components SHALL be keyboard operable and show a visible focus ring on `color.ring`. Field SHALL connect its label, hint and error to its control. Icon-only buttons SHALL require an accessible name (`aria-label`) in their props type. Every story SHALL pass the axe accessibility checks Storybook runs, in The Means' light and dark appearances. (Other themes keep values their sources chose, such as the site's faint link grey, and are not held to contrast here.)
+
+#### Scenario: Field wiring
+- **WHEN** a Field with label "Vendor", hint "As it appears on the invoice" and an error is rendered
+- **THEN** the input's accessible name is "Vendor" and its description includes the hint and the error
+
+#### Scenario: Icon button without a name
+- **WHEN** an app renders `<Button size="icon">` with no `aria-label`
+- **THEN** TypeScript reports an error
