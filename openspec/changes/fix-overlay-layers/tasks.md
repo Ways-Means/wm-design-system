@@ -12,4 +12,4 @@
 
 ## 3. Release
 
-- [x] 3.1 Verify `openspec validate fix-overlay-layers --strict`, `npm test`, the Storybook build and the story tests pass. Open a pull request (with the user's go-ahead); after merge, confirm tokens 0.7.0 is published.
+- [ ] 3.1 Verify `openspec validate fix-overlay-layers --strict`, `npm test`, the Storybook build and the story tests pass. Open a pull request (with the user's go-ahead); after merge, confirm tokens 0.7.0 is published.
