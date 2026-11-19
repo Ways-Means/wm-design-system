@@ -2,7 +2,7 @@
 
 ## Purpose
 
-A browsable reference of the tokens in every theme, drawn from the build so it cannot drift.
+A browsable reference of the design system: the tokens in every theme, drawn from the build so they cannot drift, and the `@ways-means/ui` components, each with its variants, typed props and usage guidelines, rendered from source and checked for accessibility.
 
 ## Requirements
 
