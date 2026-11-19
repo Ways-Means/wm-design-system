@@ -136,7 +136,7 @@ export const MenuInside: Story = {
     // Escape closes the menu only.
     await userEvent.keyboard("{Escape}");
     await waitFor(() => expect(screen.queryByRole("menu")).toBeNull());
-    await expect(dialog).toBeVisible();
+    await expect(dialog).toHaveAttribute("data-state", "open");
     // A second Escape closes the dialog.
     await userEvent.keyboard("{Escape}");
     await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());

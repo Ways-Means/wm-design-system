@@ -47,7 +47,7 @@ export const Default: Story = {
     await waitFor(() => expect(screen.getByRole("button", { name: "Cancel" })).toHaveFocus());
     // A click on the backdrop does nothing.
     await userEvent.click(document.querySelector("[data-slot=alert-dialog-overlay]") as HTMLElement);
-    await expect(alert).toBeVisible();
+    await expect(alert).toHaveAttribute("data-state", "open");
     await userEvent.click(screen.getByRole("button", { name: "Cancel" }));
     await waitFor(() => expect(screen.queryByRole("alertdialog")).toBeNull());
     await expect(args.onClick).not.toHaveBeenCalled();
