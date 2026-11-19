@@ -1,0 +1,41 @@
+import { ArgTypes, Canvas, Meta, Primary } from "@storybook/addon-docs/blocks";
+import * as Stories from "./RadioGroup.stories";
+
+<Meta of={Stories} />
+
+# RadioGroup
+
+One choice of a few, all shown at once: how to bring in a file, what to do with a vendor conflict. Each choice is a **RadioGroupItem** with a [Label](?path=/docs/components-label--docs).
+
+<Primary />
+
+## Use
+
+- For two to five choices that need to be read side by side. For a long list, use a [NativeSelect](?path=/docs/components-nativeselect--docs) or [Combobox](?path=/docs/components-combobox--docs). For one thing on or off, use a [Checkbox](?path=/docs/components-checkbox--docs).
+- Always have one chosen. Pick a sensible default, or the safest choice.
+- Name the group: `aria-label`, or a heading through `aria-labelledby`.
+- Label each item: wrap the item and its text in one Label, or give the item an `id` and the Label `htmlFor`. A Label can hold another control, such as the name of a separate vendor.
+
+## Disabled
+
+A disabled choice and its label are dimmed. Say why nearby if it isn't obvious.
+
+<Canvas of={Stories.WithADisabledChoice} />
+
+## Orientation
+
+`vertical` (the default) stacks the items. `horizontal` sets them in a row, for two or three short choices. The arrow keys follow the orientation.
+
+<Canvas of={Stories.Horizontal} />
+
+## Writing
+
+Choices are parallel and say what will happen: "Open as a new budget", "Bring into "Tandem Bikes"". Not "Yes" or "Option 1".
+
+## Keyboard
+
+Tab enters the group at the chosen item and leaves it in one step. The arrow keys move to the next choice and choose it, skipping disabled ones.
+
+## Props
+
+<ArgTypes of={Stories} />

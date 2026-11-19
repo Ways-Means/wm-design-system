@@ -1,0 +1,30 @@
+import { ArgTypes, Canvas, Meta, Primary } from "@storybook/addon-docs/blocks";
+import * as Stories from "./Textarea.stories";
+
+<Meta of={Stories} />
+
+# Textarea
+
+[Input](?path=/docs/components-input--docs) over several lines, for text that has line breaks of its own: an address, a note, the deliverables. It looks and behaves like Input (the border, the focus ring, the invalid state) and resizes up and down, not across.
+
+<Primary />
+
+## Use
+
+- Put it in a [Field](?path=/docs/components-field--docs) for its label, hint and error, as with Input.
+- Set `rows` to the lines it usually takes; it can be dragged taller.
+- For one line, use Input.
+
+<Canvas of={Stories.InAField} />
+
+## Writing
+
+The hint says how lines are used: "A line to a line." The placeholder can show the shape: "Street / City, State ZIP" on two lines.
+
+## Keyboard
+
+Enter starts a new line. If the form should save on a key, use ⌘Enter, and say so in the hint.
+
+## Props
+
+<ArgTypes of={Stories} />

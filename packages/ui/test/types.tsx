@@ -1,6 +1,6 @@
 // Compile-time checks, run by `tsc --noEmit`: each @ts-expect-error must be an
 // error, or the build fails.
-import { AlertDialogAction, Badge, Button, Combobox, DialogContent, DropdownMenuItem, Num } from "../src";
+import { AlertDialogAction, Badge, Button, Combobox, DialogContent, DropdownMenuItem, Num, RadioGroup } from "../src";
 
 export function typeChecks() {
   return (
@@ -20,6 +20,9 @@ export function typeChecks() {
       {/* @ts-expect-error not a tone */}
       <Num tone="red">12,500.00</Num>
       <DialogContent size="lg" />
+      <RadioGroup orientation="horizontal" aria-label="Open as" />
+      {/* @ts-expect-error not an orientation */}
+      <RadioGroup orientation="diagonal" aria-label="Open as" />
       {/* @ts-expect-error not a dialog size */}
       <DialogContent size="xl" />
       <AlertDialogAction variant="primary">Send</AlertDialogAction>
