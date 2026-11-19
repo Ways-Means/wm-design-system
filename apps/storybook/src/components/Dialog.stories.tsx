@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { useState } from "react";
 import { expect, screen, userEvent, waitFor } from "storybook/test";
 import {
   Button,
@@ -141,5 +142,52 @@ export const MenuInside: Story = {
     await userEvent.keyboard("{Escape}");
     await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
     await expect(trigger).toHaveFocus();
+  },
+};
+
+// Opened from state, with no DialogTrigger, and removed when it closes: the
+// way an app shows a dialog for something it is doing (a preview, an import).
+function OpenedFromState() {
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <Button variant="primary" onClick={() => setOpen(true)}>
+        Save as PDF
+      </Button>
+      {open && (
+        <Dialog open onOpenChange={setOpen}>
+          <DialogContent>
+            <DialogHeader>
+              <DialogTitle>PO 2609-01 Northstar Casting.pdf</DialogTitle>
+              <DialogDescription>1 page. This is what will be saved.</DialogDescription>
+            </DialogHeader>
+            <DialogFooter>
+              <DialogClose asChild>
+                <Button>Cancel</Button>
+              </DialogClose>
+              <Button variant="primary">Save PDF</Button>
+            </DialogFooter>
+          </DialogContent>
+        </Dialog>
+      )}
+    </>
+  );
+}
+
+export const FromState: Story = {
+  name: "Opened from state",
+  render: () => <OpenedFromState />,
+  play: async ({ canvas }) => {
+    const opener = canvas.getByRole("button", { name: "Save as PDF" });
+    await userEvent.click(opener);
+    await screen.findByRole("dialog");
+    // Escape, then Cancel: either way focus goes back to what opened it.
+    await userEvent.keyboard("{Escape}");
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+    await waitFor(() => expect(opener).toHaveFocus());
+    await userEvent.click(opener);
+    await userEvent.click(await screen.findByRole("button", { name: "Cancel" }));
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+    await waitFor(() => expect(opener).toHaveFocus());
   },
 };

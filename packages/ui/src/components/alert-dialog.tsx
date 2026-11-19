@@ -1,6 +1,7 @@
 import * as React from "react";
 import { AlertDialog as AlertDialogPrimitive } from "radix-ui";
 import { cn } from "../lib/cn";
+import { useReturnFocus } from "../lib/focus";
 import { Button } from "./button";
 import { modalClasses, overlayClasses } from "./dialog";
 
@@ -23,13 +24,15 @@ function AlertDialogTrigger(props: AlertDialogTriggerProps) {
 export type AlertDialogContentProps = React.ComponentProps<typeof AlertDialogPrimitive.Content>;
 
 /** The window: a title, a description and a footer with Cancel and the action. */
-function AlertDialogContent({ className, ...props }: AlertDialogContentProps) {
+function AlertDialogContent({ className, onOpenAutoFocus, onCloseAutoFocus, ...props }: AlertDialogContentProps) {
+  const focus = useReturnFocus(onOpenAutoFocus, onCloseAutoFocus);
   return (
     <AlertDialogPrimitive.Portal>
       <AlertDialogPrimitive.Overlay data-slot="alert-dialog-overlay" className={overlayClasses} />
       <AlertDialogPrimitive.Content
         data-slot="alert-dialog-content"
         className={cn(modalClasses, "max-w-sm gap-2 px-5 pt-4 pb-3", className)}
+        {...focus}
         {...props}
       />
     </AlertDialogPrimitive.Portal>
