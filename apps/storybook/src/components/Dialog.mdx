@@ -36,9 +36,11 @@ A modal window for a task that needs the person's attention before they go on: s
 
 - Focus moves into the dialog when it opens and stays inside it: Tab cycles through its controls only.
 - Escape closes the topmost layer only. A menu open inside a dialog closes first; a second Escape closes the dialog.
-- When it closes, focus returns to the button that opened it.
+- When it closes, focus returns to what had it when it opened: its DialogTrigger, or the button that set it open when the app opens it from state.
 
 <Canvas of={Stories.MenuInside} />
+
+<Canvas of={Stories.FromState} />
 
 ## Props
 

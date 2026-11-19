@@ -3,6 +3,7 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { Dialog as DialogPrimitive } from "radix-ui";
 import { XIcon } from "lucide-react";
 import { cn } from "../lib/cn";
+import { useReturnFocus } from "../lib/focus";
 import { Button } from "./button";
 
 // Shared by Dialog and AlertDialog: the backdrop, and the window's place,
@@ -52,8 +53,21 @@ export type DialogContentProps = React.ComponentProps<typeof DialogPrimitive.Con
   showCloseButton?: boolean;
 };
 
-/** The window, over a backdrop, in a portal at the end of the page. */
-function DialogContent({ className, children, size, showCloseButton = false, ...props }: DialogContentProps) {
+/**
+ * The window, over a backdrop, in a portal at the end of the page. When it
+ * closes, focus goes back to whatever had it when it opened, with or without a
+ * DialogTrigger.
+ */
+function DialogContent({
+  className,
+  children,
+  size,
+  showCloseButton = false,
+  onOpenAutoFocus,
+  onCloseAutoFocus,
+  ...props
+}: DialogContentProps) {
+  const focus = useReturnFocus(onOpenAutoFocus, onCloseAutoFocus);
   return (
     <DialogPrimitive.Portal>
       <DialogPrimitive.Overlay data-slot="dialog-overlay" className={overlayClasses} />
@@ -61,6 +75,7 @@ function DialogContent({ className, children, size, showCloseButton = false, ...
         data-slot="dialog-content"
         data-size={size ?? "md"}
         className={cn(dialogContentVariants({ size }), className)}
+        {...focus}
         {...props}
       >
         {children}
