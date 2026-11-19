@@ -63,6 +63,14 @@ export {
 } from "./components/native-select";
 export { Num, numVariants, type NumProps, type NumTone } from "./components/num";
 export * from "./components/popover";
+export {
+  RadioGroup,
+  RadioGroupItem,
+  radioGroupVariants,
+  type RadioGroupItemProps,
+  type RadioGroupProps,
+} from "./components/radio-group";
 export { Separator, type SeparatorProps } from "./components/separator";
 export { Text, textVariants, type TextProps, type TextVariant } from "./components/text";
+export { Textarea, type TextareaProps } from "./components/textarea";
 export * from "./components/tooltip";
