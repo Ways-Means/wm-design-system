@@ -20,8 +20,8 @@
 ## 4. Release
 
 - [x] 4.1 Bump `packages/ui` to 0.2.0; update the README's install line. Run the distribution check (packed tarballs in a scratch Vite app: a Dialog opens, its backdrop computes to `color.overlay`). Verify `openspec validate add-overlays --strict`, `npm test`, the Storybook build and the story tests pass.
-- [ ] 4.2 Open a pull request (with the user's go-ahead); confirm Check and the Storybook preview pass. After merge, confirm tokens 0.6.0 and ui 0.2.0 are published.
+- [x] 4.2 Open a pull request (with the user's go-ahead); confirm Check and the Storybook preview pass. After merge, confirm tokens 0.6.0 and ui 0.2.0 are published.
 
 ## 5. Handover to The Means
 
-- [ ] 5.1 Open a QA issue in the-means for the overlay migration, listing the risks from design.md (legacy element rules reaching components, window-level grid shortcuts behind dialogs, Radix scroll lock and the one-screen layout, portals outside `.app`) and, for each, what to check in each migration PR. Link it from the-means#3.
+- [x] 5.1 Open a QA issue in the-means for the overlay migration, listing the risks from design.md (legacy element rules reaching components, window-level grid shortcuts behind dialogs, Radix scroll lock and the one-screen layout, portals outside `.app`) and, for each, what to check in each migration PR. Link it from the-means#3.

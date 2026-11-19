@@ -16,7 +16,7 @@ The named roles apps use, what each is for, and what it is called in every place
 ### Requirement: Role groups
 The roles SHALL be:
 - the shadcn colour roles `background`, `foreground`, `card`, `card-foreground`, `popover`, `popover-foreground`, `primary`, `primary-foreground`, `secondary`, `secondary-foreground`, `muted`, `muted-foreground`, `accent`, `accent-foreground`, `destructive`, `border`, `input`, `ring`
-- the additional colour roles `secondary-hover`, `destructive-wash`, `warn`, `warn-wash`, `good`, `good-wash`, `border-strong` and `bar`
+- the additional colour roles `secondary-hover`, `destructive-wash`, `warn`, `warn-wash`, `good`, `good-wash`, `border-strong`, `bar` and `overlay` (the backdrop behind a modal)
 - the job stages `color.stage.bidding|production|post|wrapped`
 - the calendar event kinds `color.event.<kind>` for bid-due, award, prep, scout, shoot, wrap, post, delivery, payment, payroll and creative-dev
 - the Ways & Means palette `color.brand.<name>` with a text colour `color.brand.<name>-ink` for each of green, blue, orange, yellow, purple and red
@@ -39,6 +39,10 @@ The roles SHALL be:
 #### Scenario: Layers stack in order
 - **WHEN** the `z.*` roles are read in any theme appearance
 - **THEN** `z.sticky` < `z.dock` < `z.popover` < `z.modal` < `z.toast`
+
+#### Scenario: A modal's backdrop
+- **WHEN** `color.overlay` is read in `means.light` and `means.dark`
+- **THEN** it is black at 30% and black at 50%
 
 ### Requirement: Brand palette is the same everywhere
 `color.brand.*` and `color.brand.*-ink` SHALL have the same value in every theme and appearance. Each `-ink` SHALL be black when its fill's relative luminance is above 0.179 and white otherwise, the rule ways-means.co uses.
