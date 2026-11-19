@@ -115,7 +115,8 @@ test("radius steps and layers increase in every theme", () => {
   };
   for (const key of appearances) {
     increasing(["radius.xs", "radius.sm", "radius.default", "radius.lg", "radius.panel"], key, false);
-    increasing(["z.sticky", "z.dock", "z.popover", "z.modal", "z.toast"], key, true);
+    // Menus and popovers open from inside modals too, so they sit above them.
+    increasing(["z.sticky", "z.dock", "z.modal", "z.popover", "z.toast"], key, true);
   }
 });
 

@@ -134,6 +134,12 @@ export const MenuInside: Story = {
     const dialog = await screen.findByRole("dialog");
     await userEvent.click(screen.getByRole("button", { name: "More" }));
     await screen.findByRole("menu");
+    // The menu draws above the dialog and its backdrop: each item is the
+    // topmost thing at its own position.
+    for (const item of screen.getAllByRole("menuitem")) {
+      const box = item.getBoundingClientRect();
+      await expect(item.contains(document.elementFromPoint(box.left + 8, box.top + box.height / 2))).toBe(true);
+    }
     // Escape closes the menu only.
     await userEvent.keyboard("{Escape}");
     await waitFor(() => expect(screen.queryByRole("menu")).toBeNull());
