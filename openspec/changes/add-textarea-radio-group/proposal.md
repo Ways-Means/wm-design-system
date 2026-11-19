@@ -18,6 +18,9 @@ the-means#3) found two controls the package doesn't have yet:
   - The group is `vertical` (default) or `horizontal`. It is named with `aria-label`, or by a heading through `aria-labelledby`.
   - Each item is labelled by a Label beside it.
 - **Label** dims when the control it wraps is disabled, as it already does when the control is beside it. This is a radio item wrapped in its Label.
+- **Without Tailwind's preflight** (as in The Means today), Checkbox and RadioGroupItem got the app's `button` padding and stretched into ovals, and a Textarea took the browser's monospace. Now:
+  - Checkbox and RadioGroupItem set their padding to zero.
+  - The shared control styles set the typeface to `font.sans`, for Input and Textarea alike.
 - **Storybook:** a page for each, with play tests:
   - Textarea takes several lines and is described by its Field's hint.
   - RadioGroup chooses with a click and with the arrow keys, and Tab treats it as one stop.
