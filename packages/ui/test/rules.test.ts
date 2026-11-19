@@ -5,6 +5,8 @@ import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import tokens from "@ways-means/tokens/tokens.json";
+import tokensPackage from "../../tokens/package.json";
+import uiPackage from "../package.json";
 import { badgeCategories } from "../src/components/badge";
 
 const root = new URL("..", import.meta.url).pathname;
@@ -49,6 +51,24 @@ describe("the package", () => {
       for (const ext of [".stories.tsx", ".mdx"]) {
         expect(readdirSync(stories), `${name}${ext}`).toContain(`${name}${ext}`);
       }
+    }
+  });
+  // A caret on a 0.x version (^0.6.0) leaves out the next minor, so a tokens
+  // release broke installs. The range is plain comparators (">=0.6.0 <1.0.0"),
+  // all of which this repo's tokens must meet.
+  it("accepts this repo's tokens as its peer", () => {
+    const parts = (v: string) => v.split(".").map(Number);
+    const compare = (a: number[], b: number[]) => {
+      const i = a.findIndex((x, n) => x !== b[n]);
+      return i < 0 ? 0 : Math.sign(a[i] - b[i]);
+    };
+    const version = parts(tokensPackage.version);
+    for (const term of uiPackage.peerDependencies["@ways-means/tokens"].split(" ")) {
+      const m = term.match(/^(>=|<=|>|<|=)?(\d+\.\d+\.\d+)$/);
+      expect(m, `a range of plain comparators, not ${term}`).not.toBeNull();
+      const c = compare(version, parts(m![2]));
+      const holds = { ">=": c >= 0, "<=": c <= 0, ">": c > 0, "<": c < 0, "=": c === 0 }[m![1] ?? "="];
+      expect(holds, `tokens ${tokensPackage.version} against ${term}`).toBe(true);
     }
   });
   it("names the same cost categories as the tokens", () => {

@@ -1,6 +1,6 @@
 {
   "name": "@ways-means/ui",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "type": "module",
   "description": "Ways & Means components: shadcn/ui on Radix, typed, taking every value from @ways-means/tokens.",
   "repository": {
@@ -33,7 +33,7 @@
     "prepack": "tsup"
   },
   "peerDependencies": {
-    "@ways-means/tokens": "^0.6.0",
+    "@ways-means/tokens": ">=0.6.0 <1.0.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
   },
