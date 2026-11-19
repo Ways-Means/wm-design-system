@@ -143,6 +143,10 @@
       "description": "The frosted top bar."
     },
     {
+      "path": "color.overlay",
+      "description": "The backdrop behind a modal window."
+    },
+    {
       "path": "color.stage.bidding",
       "description": "A job being bid (statusboard: creative)."
     },

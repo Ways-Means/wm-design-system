@@ -172,6 +172,15 @@
         "$value": "rgba(28, 28, 30, 0.78)"
       }
     },
+    "scrim": {
+      "$description": "The backdrop behind a modal window.",
+      "light": {
+        "$value": "rgba(0, 0, 0, 0.3)"
+      },
+      "dark": {
+        "$value": "rgba(0, 0, 0, 0.5)"
+      }
+    },
     "neutral": {
       "$description": "ways-means.co's greys: the page field (#e4e4e4), pill outline (#bbb), tag fill (#aaa), links (#999) and body copy (#666).",
       "100": {
