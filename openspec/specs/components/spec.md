@@ -52,6 +52,8 @@ The package SHALL contain:
 - **Badge:** `tone` `neutral`, `warn`, `good`, `destructive` and `accent`, or `category` set to a cost category (that category's `bg`/`fg` roles).
 - **Input** and **NativeSelect:** bordered with `border-strong`, `card` background and `control.md` height, with an invalid state from `aria-invalid`.
 - **Checkbox** (Radix), **Label**, **Separator** and **Kbd**.
+- **Textarea:** Input's look and invalid state over several lines, resizing vertically only, wired to a Field like Input.
+- **RadioGroup** and **RadioGroupItem** (Radix): one choice of several, `orientation` `vertical` (default) or `horizontal`. The arrow keys move and choose, and the group is a single Tab stop. An item is a circle on `border-strong`, with a `primary` dot when chosen. Each item is labelled by a Label, which dims with a disabled control whether it wraps it or sits beside it.
 - **Field:** a label, one control, an optional hint and an optional error. The control is described by the hint and error.
 - **Text:** `variant` `body`, `hint` (11px, `muted-foreground`) and `label`.
 - **Num:** right-aligned tabular figures in `font.mono`, with `tone` `over` (`destructive`) or `under` (`good`). It renders the value it is given and SHALL NOT format or compute numbers.
@@ -75,6 +77,14 @@ The package SHALL contain:
 #### Scenario: A figure over budget
 - **WHEN** `<Num tone="over">12,500.00</Num>` is rendered
 - **THEN** the text is `12,500.00`, in the mono face with tabular figures, coloured `var(--wm-destructive)`
+
+#### Scenario: Choosing with the keyboard
+- **WHEN** focus is on the first item of a RadioGroup of three and the down arrow is pressed
+- **THEN** the second item is chosen and has focus, and one Tab from it leaves the group
+
+#### Scenario: An address over several lines
+- **WHEN** a Textarea in a Field with the hint "A line to a line" is given two lines
+- **THEN** its value keeps both lines and its description is the hint
 
 ### Requirement: Accessible by default
 Interactive components SHALL be keyboard operable and show a visible focus ring on `color.ring`. Field SHALL connect its label, hint and error to its control. Icon-only buttons SHALL require an accessible name (`aria-label`) in their props type. Every story SHALL pass the axe accessibility checks Storybook runs, in The Means' light and dark appearances. (Other themes keep values their sources chose, such as the site's faint link grey, and are not held to contrast here.)

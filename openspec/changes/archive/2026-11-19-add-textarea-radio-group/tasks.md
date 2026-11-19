@@ -11,4 +11,4 @@
 
 ## 3. Release
 
-- [ ] 3.1 Bump `packages/ui` to 0.3.0 and the README's install line. Verify `openspec validate add-textarea-radio-group --strict`, `npm test`, the Storybook build and the story tests pass. Open a pull request (with the user's go-ahead); after merge, confirm 0.3.0 is published.
+- [x] 3.1 Bump `packages/ui` to 0.3.0 and the README's install line. Verify `openspec validate add-textarea-radio-group --strict`, `npm test`, the Storybook build and the story tests pass. Open a pull request (with the user's go-ahead); after merge, confirm 0.3.0 is published.
