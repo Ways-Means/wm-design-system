@@ -1,0 +1,37 @@
+import { ArgTypes, Canvas, Meta, Primary } from "@storybook/addon-docs/blocks";
+import * as Stories from "./AlertDialog.stories";
+
+<Meta of={Stories} />
+
+# AlertDialog
+
+Asks before something that can't be undone, or is hard to undo: deleting a budget for everyone, removing a person, sending a purchase order.
+
+<Primary />
+
+## How it differs from Dialog
+
+- A click on the backdrop does nothing. Only Cancel, Escape or the action close it.
+- Cancel has focus when it opens, so a stray Enter does no harm.
+- It has no body: a title, a sentence and two buttons.
+
+## Writing
+
+- **Title**: the question, naming the thing. "Delete Harbor Coffee "First Light"?" Not "Are you sure?".
+- **Description**: what will happen, and whether it can be undone. "It is deleted for everyone it is shared with. Admins can restore it for 30 days."
+- **Action**: the verb from the title. "Delete", "Remove", "Send". Not "OK" or "Yes".
+
+## Variants
+
+The action is `destructive` by default. Use `primary` when nothing is lost, only committed.
+
+<Canvas of={Stories.NotDestructive} />
+
+## Don't
+
+- Don't use it for every delete. If the change can be undone in place, do it and offer Undo.
+- Don't put fields in it. That is a [Dialog](?path=/docs/components-dialog--docs).
+
+## Props
+
+<ArgTypes of={Stories} />

@@ -53,11 +53,15 @@ same separation on a dark page. `board` and `site` inherit The Means' values
 through the theme layering. Alternative: a `backdrop-blur` like the bar.
 Rejected because it is slow on large budget grids.
 
-**Animations use the motion tokens and respect reduced motion.** Open and
-close fade and zoom with `duration-(--wm-motion-duration-fast)` and
-`ease-standard`, using `tw-animate-css` classes as shadcn does, and none under
-`prefers-reduced-motion`. If `tw-animate-css` cannot be limited to tokens,
-the classes are written as plain keyframes in `styles.css` instead.
+**Animations use the motion tokens and respect reduced motion.** Four
+keyframe utilities in `styles.css` (`animate-wm-fade-in|out`,
+`animate-wm-pop-in|out`) run at `motion.duration.fast` with `motion.ease`,
+and only under `prefers-reduced-motion: no-preference`. That replaces
+shadcn's `tw-animate-css` classes, whose `data-open:`/`data-closed:` variants
+never match Radix's `data-state` anyway. Dialogs fade and scale both ways.
+Menus, popovers and tooltips only animate opening: an exit animation keeps a
+closing menu mounted, and Radix's Menubar then fails to move from one open
+menu to the next with the arrow keys (found in the Menubar story).
 
 **Combobox is generic over its value.** `Combobox<T>` takes `options:
 { value: T; label: string }[]`, `value`, `onValueChange`, and an optional
@@ -68,12 +72,21 @@ are styled Radix parts.
 `MenuBar`'s data (it drives the native Tauri menu) and renders it in the
 browser with `Menubar`, `MenubarMenu`, `MenubarItem` and the rest.
 
+**Radix's measurement variables are allowed.** Menus and popovers size
+and place themselves with `--radix-*` variables (available height, trigger
+width, transform origin). They never colour anything, so the components spec
+names them as the one exception to "only `--wm-*`", and the rules test
+checks Tailwind's `-(--x)` shorthand for any other variable.
+
+**Command's separator is drawn, not announced.** cmdk renders its separator
+as `role="separator"` inside the listbox, which axe rejects; ours is an
+`aria-hidden` line that hides while searching, as cmdk's does.
+
 **Tests.** Each component gets stories with `play` functions: open by
 keyboard, Tab stays inside a modal, Escape closes one layer, focus returns to
 the trigger. One story nests a DropdownMenu in a Dialog for the layering
 case, and one puts a menu in an `overflow: hidden` box. `rules.test.ts`
-already covers literal colours and exports; it needs no change except
-allowing `tw-animate-css`'s classes if used.
+already covers literal colours and exports; it gains the shorthand check above.
 
 ## Risks / Trade-offs
 

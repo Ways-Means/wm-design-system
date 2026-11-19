@@ -8,18 +8,18 @@
 
 ## 2. Components
 
-- [ ] 2.1 In `packages/ui`: raise the tokens peer to `^0.6.0`, add `cmdk`, and run `npx shadcn@4 add dialog alert-dialog dropdown-menu context-menu popover tooltip command menubar` (CSS to a scratch file, deleted afterwards). Rewrite `cn` imports to `../lib/cn`. Verify the files exist and the package type-checks.
-- [ ] 2.2 Make Dialog and AlertDialog match the spec: `color.overlay` backdrop, `bg-popover`, `shadow-dialog`, `rounded-panel`, `z-(--wm-z-modal)`, header/body/footer parts, `size` `sm|md|lg`, AlertDialog action `destructive|primary`, motion from the tokens and none under reduced motion. Strip `dark:` and other variables. Verify the rules tests pass.
-- [ ] 2.3 Make DropdownMenu, ContextMenu, Menubar, Popover and Tooltip match the spec: `bg-popover`, `shadow-popover`, `z-(--wm-z-popover)`, `destructive` items, Kbd shortcuts, checkbox and radio items, submenus. Verify the rules tests pass.
-- [ ] 2.4 Make Command match the spec and write Combobox (`Combobox<T>` over `{ value, label }` options, `value`, `onValueChange`, `placeholder`, `emptyText`). Export everything from `src/index.ts`; add type tests (a Combobox's `onValueChange` gets `T`). Verify type check, build and tests.
+- [x] 2.1 In `packages/ui`: raise the tokens peer to `^0.6.0`, add `cmdk`, and run `npx shadcn@4 add dialog alert-dialog dropdown-menu context-menu popover tooltip command menubar` (CSS to a scratch file, deleted afterwards). Rewrite `cn` imports to `../lib/cn`. Verify the files exist and the package type-checks.
+- [x] 2.2 Make Dialog and AlertDialog match the spec: `color.overlay` backdrop, `bg-popover`, `shadow-dialog`, `rounded-panel`, `z-(--wm-z-modal)`, header/body/footer parts, `size` `sm|md|lg`, AlertDialog action `destructive|primary`, motion from the tokens and none under reduced motion. Strip `dark:` and other variables. Verify the rules tests pass.
+- [x] 2.3 Make DropdownMenu, ContextMenu, Menubar, Popover and Tooltip match the spec: `bg-popover`, `shadow-popover`, `z-(--wm-z-popover)`, `destructive` items, Kbd shortcuts, checkbox and radio items, submenus. Verify the rules tests pass.
+- [x] 2.4 Make Command match the spec and write Combobox (`Combobox<T>` over `{ value, label }` options, `value`, `onValueChange`, `placeholder`, `emptyText`). Export everything from `src/index.ts`; add type tests (a Combobox's `onValueChange` gets `T`). Verify type check, build and tests.
 
 ## 3. Storybook
 
-- [ ] 3.1 A story file and an MDX page per component (use, don'ts, accessibility), with `play` tests: open by keyboard, Tab stays in a modal, Escape closes the top layer only (a DropdownMenu inside a Dialog), focus returns to the trigger, AlertDialog ignores backdrop clicks, a menu in an `overflow: hidden` box is not clipped, Combobox filters and selects. Verify the story tests and a11y checks pass in means light and dark, and check the pages in the browser in all four theme appearances.
+- [x] 3.1 A story file and an MDX page per component (use, don'ts, accessibility), with `play` tests: open by keyboard, Tab stays in a modal, Escape closes the top layer only (a DropdownMenu inside a Dialog), focus returns to the trigger, AlertDialog ignores backdrop clicks, a menu in an `overflow: hidden` box is not clipped, Combobox filters and selects. Verify the story tests and a11y checks pass in means light and dark, and check the pages in the browser in all four theme appearances.
 
 ## 4. Release
 
-- [ ] 4.1 Bump `packages/ui` to 0.2.0; update the README's install line. Run the distribution check (packed tarballs in a scratch Vite app: a Dialog opens, its backdrop computes to `color.overlay`). Verify `openspec validate add-overlays --strict`, `npm test`, the Storybook build and the story tests pass.
+- [x] 4.1 Bump `packages/ui` to 0.2.0; update the README's install line. Run the distribution check (packed tarballs in a scratch Vite app: a Dialog opens, its backdrop computes to `color.overlay`). Verify `openspec validate add-overlays --strict`, `npm test`, the Storybook build and the story tests pass.
 - [ ] 4.2 Open a pull request (with the user's go-ahead); confirm Check and the Storybook preview pass. After merge, confirm tokens 0.6.0 and ui 0.2.0 are published.
 
 ## 5. Handover to The Means

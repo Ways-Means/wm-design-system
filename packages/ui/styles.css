@@ -3,3 +3,50 @@
    tells Tailwind where the components' classes are. */
 @import "@ways-means/tokens/theme.css";
 @source "./dist";
+
+/* Overlays opening and closing, at the tokens' speed, and not at all under
+   reduced motion. Menus, popovers and tooltips only animate opening: an exit
+   animation keeps a closing menu mounted, which stops a menubar moving from
+   one open menu to the next. */
+@keyframes wm-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes wm-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes wm-pop-in {
+  from {
+    opacity: 0;
+    scale: 0.97;
+  }
+}
+@keyframes wm-pop-out {
+  to {
+    opacity: 0;
+    scale: 0.97;
+  }
+}
+@utility animate-wm-fade-in {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: wm-fade-in var(--wm-motion-duration-fast) var(--wm-motion-ease);
+  }
+}
+@utility animate-wm-fade-out {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: wm-fade-out var(--wm-motion-duration-fast) var(--wm-motion-ease);
+  }
+}
+@utility animate-wm-pop-in {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: wm-pop-in var(--wm-motion-duration-fast) var(--wm-motion-ease);
+  }
+}
+@utility animate-wm-pop-out {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: wm-pop-out var(--wm-motion-duration-fast) var(--wm-motion-ease);
+  }
+}

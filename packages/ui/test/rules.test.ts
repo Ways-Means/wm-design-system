@@ -23,6 +23,8 @@ const forbidden: [string, RegExp][] = [
   ["Tailwind default palette classes", new RegExp(`\\b(?:bg|text|border|ring|fill|stroke|outline|from|to|via|shadow|accent|caret|decoration|divide|placeholder)-(?:${palette})(?:-\\d{2,3})?\\b`)],
   ["dark: variants", /\bdark:/],
   ["variables other than --wm-*", /var\(--(?!wm-)/],
+  // Tailwind's -(--x) shorthand; Radix's own measurements (--radix-*) only size and place overlays.
+  ["shorthand variables other than --wm-* and --radix-*", /-\(--(?!wm-|radix-)/],
 ];
 
 describe("components use only the tokens", () => {

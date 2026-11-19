@@ -1,0 +1,24 @@
+import { ArgTypes, Canvas, Meta, Primary } from "@storybook/addon-docs/blocks";
+import * as Stories from "./Command.stories";
+
+<Meta of={Stories} />
+
+# Command
+
+A list filtered by typing, chosen from with the arrows and Enter. It is the inside of [Combobox](?path=/docs/components-combobox--docs), and on its own makes a "go to" list or a command palette.
+
+<Primary />
+
+## Parts
+
+- **CommandInput**, with a placeholder saying what is searched: "Go to a page or budget".
+- **CommandList** holding **CommandGroup**s with a `heading`, and **CommandItem**s. An item's `value` is what is searched and what `onSelect` receives.
+- **CommandEmpty**, shown when nothing matches: "Nothing called that."
+
+## Keyboard
+
+Typing filters. The up and down arrows move, Home and End jump, and Enter chooses. Focus stays in the search field throughout.
+
+## Props
+
+<ArgTypes of={Stories} />

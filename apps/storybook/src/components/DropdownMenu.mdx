@@ -1,0 +1,38 @@
+import { ArgTypes, Canvas, Meta, Primary } from "@storybook/addon-docs/blocks";
+import * as Stories from "./DropdownMenu.stories";
+
+<Meta of={Stories} />
+
+# DropdownMenu
+
+A list of commands opened from a button, such as the actions for a line or a budget.
+
+<Primary />
+
+## Items
+
+- **DropdownMenuItem**: a command, named with a verb. `variant="destructive"` for deletes, last and after a separator.
+- **DropdownMenuShortcut**: the keys for the same command elsewhere. It only shows them; the app handles the keys.
+- **DropdownMenuSub**: a submenu, for a choice of where ("Move to section").
+- **DropdownMenuCheckboxItem** and **DropdownMenuRadioGroup**: settings shown in the menu, with **DropdownMenuLabel** as a heading.
+
+<Canvas of={Stories.ChecksAndChoicesStory} />
+
+## Keyboard
+
+Enter, Space or the down arrow on the button opens it. The arrows move, the right arrow opens a submenu and the left arrow closes it, Enter chooses, and Escape closes and returns focus to the button. Typing a letter jumps to the item that starts with it.
+
+## Never clipped
+
+The menu is drawn at the end of the page, above everything, so a scrolling pane or a table cell doesn't cut it off.
+
+<Canvas of={Stories.InAClippedBox} />
+
+## Don't
+
+- Don't put fields or long text in a menu. Use a [Popover](?path=/docs/components-popover--docs).
+- Don't hide the only way to do something common in a menu. Put it on the page.
+
+## Props
+
+<ArgTypes of={Stories} />

@@ -1,0 +1,24 @@
+import { ArgTypes, Canvas, Meta, Primary } from "@storybook/addon-docs/blocks";
+import * as Stories from "./Tooltip.stories";
+
+<Meta of={Stories} />
+
+# Tooltip
+
+A short label that appears after half a second on hover, and at once on keyboard focus. Mostly for icon buttons, to say what they do.
+
+<Primary />
+
+## Use
+
+- A few words, no full stop: "Lock this scenario".
+- Never the only way to learn something. Touch screens never show it, so an icon button still needs its `aria-label`, and important text goes on the page.
+- Nothing interactive inside it. Use a [Popover](?path=/docs/components-popover--docs).
+
+## Wiring
+
+Each Tooltip works on its own. Wrap the app in **TooltipProvider** so that once one tooltip has shown, moving to the next shows it at once.
+
+## Props
+
+<ArgTypes of={Stories} />

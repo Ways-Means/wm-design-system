@@ -1,0 +1,45 @@
+import { ArgTypes, Canvas, Meta, Primary } from "@storybook/addon-docs/blocks";
+import * as Stories from "./Dialog.stories";
+
+<Meta of={Stories} />
+
+# Dialog
+
+A modal window for a task that needs the person's attention before they go on: sharing a budget, editing a vendor, previewing a PDF. The page behind is dimmed with `color.overlay` and can't be used until the dialog closes.
+
+<Primary />
+
+## Parts
+
+- **DialogHeader**, with a **DialogTitle** (required: it names the dialog for screen readers) and an optional **DialogDescription**, a sentence of help.
+- **DialogBody**: the content. It scrolls when the window is taller than the screen.
+- **DialogFooter**: the actions at the end. Cancel first, then the one primary action, last.
+
+## Sizes
+
+`sm` for a short question, `md` (the default) for a form, `lg` for a preview or a table.
+
+<Canvas of={Stories.Small} />
+
+<Canvas of={Stories.Large} />
+
+## Use
+
+- One primary action, named with a verb: "Share", "Save vendor". Not "OK".
+- Cancel closes without changes. Escape and a click on the backdrop do the same.
+- Use `showCloseButton` only when there is no Cancel, as in a preview.
+- For "are you sure?" use [AlertDialog](?path=/docs/components-alertdialog--docs). For a few fields next to what they change, use [Popover](?path=/docs/components-popover--docs).
+
+<Canvas of={Stories.WithCloseButton} />
+
+## Keyboard and focus
+
+- Focus moves into the dialog when it opens and stays inside it: Tab cycles through its controls only.
+- Escape closes the topmost layer only. A menu open inside a dialog closes first; a second Escape closes the dialog.
+- When it closes, focus returns to the button that opened it.
+
+<Canvas of={Stories.MenuInside} />
+
+## Props
+
+<ArgTypes of={Stories} />
