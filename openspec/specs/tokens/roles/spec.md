@@ -24,7 +24,7 @@ The roles SHALL be:
 - `shadow.panel`, `shadow.raised`, `shadow.popover` (menus and popovers) and `shadow.dialog` (modal windows)
 - `radius.xs`, `radius.sm`, `radius.default` (controls), `radius.lg` and `radius.panel`, in increasing order in every theme
 - `control.xs`, `control.sm` and `control.md`: the heights of small, compact and standard controls
-- `z.sticky`, `z.dock`, `z.popover`, `z.modal` and `z.toast`: stacking layers, in increasing order
+- `z.sticky`, `z.dock`, `z.modal`, `z.popover` and `z.toast`: stacking layers, in increasing order. Menus and popovers are above modals because they also open from inside them.
 - `motion.duration.fast` and `motion.ease`
 - `font.sans` and `font.mono`; `text.base` and `leading.base`
 
@@ -38,7 +38,7 @@ The roles SHALL be:
 
 #### Scenario: Layers stack in order
 - **WHEN** the `z.*` roles are read in any theme appearance
-- **THEN** `z.sticky` < `z.dock` < `z.popover` < `z.modal` < `z.toast`
+- **THEN** `z.sticky` < `z.dock` < `z.modal` < `z.popover` < `z.toast`
 
 #### Scenario: A modal's backdrop
 - **WHEN** `color.overlay` is read in `means.light` and `means.dark`
