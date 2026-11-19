@@ -1,13 +1,58 @@
 // @ways-means/ui: every component and its props type. Styles come from
 // @ways-means/ui/styles.css (see the README).
 export { cn } from "./lib/cn";
+export {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+  type AlertDialogActionProps,
+  type AlertDialogCancelProps,
+  type AlertDialogContentProps,
+  type AlertDialogDescriptionProps,
+  type AlertDialogFooterProps,
+  type AlertDialogProps,
+  type AlertDialogTitleProps,
+  type AlertDialogTriggerProps,
+} from "./components/alert-dialog";
 export { Badge, badgeCategories, badgeVariants, type BadgeCategory, type BadgeProps, type BadgeTone } from "./components/badge";
 export { Button, buttonVariants, type ButtonProps } from "./components/button";
 export { Checkbox, type CheckboxProps } from "./components/checkbox";
+export { Combobox, type ComboboxOption, type ComboboxProps } from "./components/combobox";
+export * from "./components/command";
+export * from "./components/context-menu";
+export {
+  Dialog,
+  DialogBody,
+  DialogClose,
+  DialogContent,
+  dialogContentVariants,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+  type DialogBodyProps,
+  type DialogCloseProps,
+  type DialogContentProps,
+  type DialogDescriptionProps,
+  type DialogFooterProps,
+  type DialogHeaderProps,
+  type DialogProps,
+  type DialogSize,
+  type DialogTitleProps,
+  type DialogTriggerProps,
+} from "./components/dialog";
+export * from "./components/dropdown-menu";
 export { Field, useFieldControl, type FieldProps } from "./components/field";
 export { Input, type InputProps } from "./components/input";
 export { Kbd, KbdGroup, type KbdGroupProps, type KbdProps } from "./components/kbd";
 export { Label, type LabelProps } from "./components/label";
+export * from "./components/menubar";
 export {
   NativeSelect,
   NativeSelectOptGroup,
@@ -17,5 +62,7 @@ export {
   type NativeSelectProps,
 } from "./components/native-select";
 export { Num, numVariants, type NumProps, type NumTone } from "./components/num";
+export * from "./components/popover";
 export { Separator, type SeparatorProps } from "./components/separator";
 export { Text, textVariants, type TextProps, type TextVariant } from "./components/text";
+export * from "./components/tooltip";

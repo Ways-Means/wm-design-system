@@ -91,6 +91,13 @@ test("theme.css only points at --wm-* variables", async () => {
   }
 });
 
+test("the modal backdrop is a translucent black in every appearance", () => {
+  const role = tokens.roles.find((r) => r.path === "color.overlay");
+  for (const key of appearances) assert.match(String(role.values[key].value), /^rgba\(0, 0, 0, 0\.\d+\)$/, key);
+  assert.equal(role.values["means.light"].value, "rgba(0, 0, 0, 0.3)");
+  assert.equal(role.values["means.dark"].value, "rgba(0, 0, 0, 0.5)");
+});
+
 test("event colours are the same in every theme and appearance", () => {
   for (const role of tokens.roles.filter((r) => r.path.startsWith("color.event."))) {
     const values = new Set(appearances.map((key) => role.values[key].value));

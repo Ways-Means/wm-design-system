@@ -1,0 +1,24 @@
+import { ArgTypes, Canvas, Meta, Primary } from "@storybook/addon-docs/blocks";
+import * as Stories from "./Popover.stories";
+
+<Meta of={Stories} />
+
+# Popover
+
+A small panel next to its trigger that doesn't block the page: a couple of fields for a rate, a note on a figure, a filter.
+
+<Primary />
+
+## Use
+
+- For a few controls that belong to one thing on the page. More than that, or anything that needs Cancel and Save, is a [Dialog](?path=/docs/components-dialog--docs).
+- Name it: give PopoverContent an `aria-label`, or a heading it points to with `aria-labelledby`.
+- Changes apply as they are made; there is no Save.
+
+## Keyboard and focus
+
+Focus moves into the panel when it opens. Escape or a click outside closes it, and focus returns to the trigger.
+
+## Props
+
+<ArgTypes of={Stories} />

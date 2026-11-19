@@ -98,7 +98,7 @@ falls back to the system font. `tokens.css` doesn't load any font.
 
 `@ways-means/ui` installs the same way as the tokens (same `.npmrc`, pinned
 exactly, Actions access granted once per repo) and needs React 19 and
-Tailwind v4: `npm install --save-exact @ways-means/ui@0.1.0 @ways-means/tokens@0.5.0`.
+Tailwind v4: `npm install --save-exact @ways-means/ui@0.2.0 @ways-means/tokens@0.6.0`.
 The app's stylesheet imports, in this order:
 
 ```css
@@ -112,6 +112,10 @@ The app's stylesheet imports, in this order:
 components' classes, so nothing else needs configuring. Then
 `import { Button, Field, Input } from "@ways-means/ui"`. Every component and
 variant is on its Storybook page, with its props.
+
+Dialogs, menus, popovers and tooltips are drawn in a portal at the end of
+`<body>`, so put `data-wm-theme` and `data-theme` on `<html>` (or `<body>`),
+not on an inner element, or the overlays fall back to the default theme.
 
 Components only use the tokens: no literal colours, no Tailwind default
 palette, no `dark:` (light and dark come from the variables), each variant a

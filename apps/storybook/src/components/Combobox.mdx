@@ -1,0 +1,27 @@
+import { ArgTypes, Canvas, Meta, Primary } from "@storybook/addon-docs/blocks";
+import * as Stories from "./Combobox.stories";
+
+<Meta of={Stories} />
+
+# Combobox
+
+Picks one value from a long list by typing: a vendor, a contact, an account. The trigger looks like an [Input](?path=/docs/components-input--docs); it opens a search field and the list.
+
+<Primary />
+
+## Use
+
+- For long lists, or lists people search by name. For a handful of plain options, a [NativeSelect](?path=/docs/components-nativeselect--docs) is quicker.
+- Put it in a [Field](?path=/docs/components-field--docs) for its label, hint and error, like any control.
+- `options` are `{ value, label }`. `value` can be any type, such as a whole vendor record; `onValueChange` gets that type back. Give `isEqual` when values are objects.
+- `keywords` lets an option be found by more than its label, such as a vendor number.
+
+<Canvas of={Stories.WithError} />
+
+## Writing
+
+- **placeholder**: "Choose a vendor". **searchPlaceholder**: "Find a vendor". **emptyText**: "No vendor called that."
+
+## Props
+
+<ArgTypes of={Stories} />

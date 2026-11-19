@@ -79,6 +79,9 @@
     "bar": {
       "$value": "{palette.glass.light}"
     },
+    "overlay": {
+      "$value": "{palette.scrim.light}"
+    },
     "stage": {
       "bidding": {
         "$value": "{palette.stage.lilac}"

@@ -1,0 +1,26 @@
+import { ArgTypes, Canvas, Meta, Primary } from "@storybook/addon-docs/blocks";
+import * as Stories from "./Menubar.stories";
+
+<Meta of={Stories} />
+
+# Menubar
+
+A bar of menus across the top of an app in the browser: File, Edit, View. In The Means' Mac app the same commands go in the system menu bar instead, so the browser bar and the native menu are drawn from one list of commands.
+
+<Primary />
+
+## Parts
+
+**MenubarMenu** holds a **MenubarTrigger** (the menu's name) and a **MenubarContent**, which takes the same items as DropdownMenu: **MenubarItem**, **MenubarShortcut**, **MenubarCheckboxItem**, **MenubarRadioGroup**, **MenubarSub** and the rest.
+
+## Keyboard
+
+The left and right arrows move along the bar. The down arrow or Enter opens a menu; with a menu open, the left and right arrows open the neighbouring menu. Escape closes it.
+
+## Writing
+
+Menu names are one word. Items are verbs or settings, in the app's words, with "…" when they open a dialog ("Export PDF…").
+
+## Props
+
+<ArgTypes of={Stories} />

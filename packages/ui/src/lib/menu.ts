@@ -1,0 +1,23 @@
+// The look shared by DropdownMenu, ContextMenu, Menubar and Popover. Each
+// passes Radix's own measurement variables (available height, transform
+// origin) for its primitive.
+
+const surface =
+  "z-(--wm-z-popover) rounded-lg bg-popover text-body text-popover-foreground shadow-popover outline-none data-[state=open]:animate-wm-pop-in";
+
+export const menuContentClasses = `${surface} min-w-40 overflow-x-hidden overflow-y-auto p-1`;
+export const popoverContentClasses = `${surface} w-72 p-3`;
+
+// Radix marks a disabled item with an empty data-disabled; cmdk writes
+// data-disabled="false" on every item, so Command matches the value instead.
+export const menuRowClasses =
+  "relative flex min-h-control-sm cursor-default items-center gap-2 rounded-sm px-2 outline-none select-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4";
+const row = `${menuRowClasses} data-[disabled]:pointer-events-none data-[disabled]:opacity-50`;
+
+export const menuItemClasses = `${row} focus:bg-accent focus:text-accent-foreground data-[inset]:pl-7 data-[variant=destructive]:text-destructive data-[variant=destructive]:focus:bg-destructive-wash data-[variant=destructive]:focus:text-destructive`;
+export const menuCheckItemClasses = `${row} pl-7 focus:bg-accent focus:text-accent-foreground`;
+export const menuSubTriggerClasses = `${row} focus:bg-accent focus:text-accent-foreground data-[inset]:pl-7 data-[state=open]:bg-accent data-[state=open]:text-accent-foreground`;
+export const menuIndicatorClasses = "pointer-events-none absolute left-2 flex size-4 items-center justify-center";
+export const menuLabelClasses = "px-2 py-1 text-[length:var(--wm-size-text-xs)] font-medium text-muted-foreground data-[inset]:pl-7";
+export const menuSeparatorClasses = "-mx-1 my-1 h-px bg-border";
+export const menuShortcutClasses = "ml-auto pl-4 text-[length:var(--wm-size-text-xs)] text-muted-foreground";

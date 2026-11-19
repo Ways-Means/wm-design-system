@@ -1,0 +1,23 @@
+import { ArgTypes, Canvas, Meta, Primary } from "@storybook/addon-docs/blocks";
+import * as Stories from "./ContextMenu.stories";
+
+<Meta of={Stories} />
+
+# ContextMenu
+
+The same menu as [DropdownMenu](?path=/docs/components-dropdownmenu--docs), opened by a right click (or Control-click) on an area such as a budget line. It has the same items, shortcuts, checks and submenus.
+
+<Primary />
+
+## Use
+
+- It is a shortcut, never the only way. Every command in it must also be reachable another way, such as a "…" button on the row or the app menu, because a right click can't be discovered.
+- Put the commands for the thing clicked, most used first, deletes last.
+
+## Keyboard
+
+The trigger area must be focusable (`tabIndex={0}`). With it focused, the menu key or Shift+F10 opens the menu; from there it works like DropdownMenu.
+
+## Props
+
+<ArgTypes of={Stories} />

@@ -1,6 +1,6 @@
 // Compile-time checks, run by `tsc --noEmit`: each @ts-expect-error must be an
 // error, or the build fails.
-import { Badge, Button, Num } from "../src";
+import { AlertDialogAction, Badge, Button, Combobox, DialogContent, DropdownMenuItem, Num } from "../src";
 
 export function typeChecks() {
   return (
@@ -19,6 +19,24 @@ export function typeChecks() {
       <Num tone="over">12,500.00</Num>
       {/* @ts-expect-error not a tone */}
       <Num tone="red">12,500.00</Num>
+      <DialogContent size="lg" />
+      {/* @ts-expect-error not a dialog size */}
+      <DialogContent size="xl" />
+      <AlertDialogAction variant="primary">Send</AlertDialogAction>
+      {/* @ts-expect-error an alert's action is destructive or primary */}
+      <AlertDialogAction variant="ghost">Delete</AlertDialogAction>
+      <DropdownMenuItem variant="destructive">Delete line</DropdownMenuItem>
+      <Combobox
+        options={[{ value: 7, label: "Seven" }]}
+        value={null}
+        onValueChange={(n) => n.toFixed(0)}
+      />
+      <Combobox<number>
+        options={[{ value: 7, label: "Seven" }]}
+        value={null}
+        // @ts-expect-error the value is the options' type, a number
+        onValueChange={(s: string) => s}
+      />
     </>
   );
 }
