@@ -23,6 +23,8 @@ const buttonVariants = cva(
         "icon-sm": "size-control-sm",
       },
     },
+    // A link reads as text: no control height or padding, whatever the size.
+    compoundVariants: [{ variant: "link", size: ["md", "sm", "xs"], className: "h-auto px-0" }],
     defaultVariants: {
       variant: "default",
       size: "md",
