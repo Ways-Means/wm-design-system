@@ -24,14 +24,14 @@ const meta = {
   component: DropdownMenuItem,
   parameters: { layout: "padded" },
   args: { onSelect: fn() },
-  render: (args) => (
+  render: (args, { parameters }) => (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
         <Button size="icon-sm" variant="ghost" aria-label="Line 11 actions">
           <EllipsisIcon />
         </Button>
       </DropdownMenuTrigger>
-      <DropdownMenuContent>
+      <DropdownMenuContent bordered={parameters.bordered}>
         <DropdownMenuItem {...args}>
           Duplicate line<DropdownMenuShortcut>⌘D</DropdownMenuShortcut>
         </DropdownMenuItem>
@@ -39,7 +39,7 @@ const meta = {
         <DropdownMenuItem>Insert line below</DropdownMenuItem>
         <DropdownMenuSub>
           <DropdownMenuSubTrigger>Move to section</DropdownMenuSubTrigger>
-          <DropdownMenuSubContent>
+          <DropdownMenuSubContent bordered={parameters.bordered}>
             <DropdownMenuItem>A Pre-Pro & Wrap Crew</DropdownMenuItem>
             <DropdownMenuItem>B Shooting Crew</DropdownMenuItem>
             <DropdownMenuItem>D Location Expenses</DropdownMenuItem>
@@ -56,12 +56,27 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
+/** The content's edge: a 1px border in the border role, or none. */
+const edgeOf = (el: Element) => {
+  const style = getComputedStyle(el);
+  return { width: style.borderTopWidth, color: style.borderTopColor };
+};
+const borderRole = () => {
+  const probe = document.createElement("div");
+  probe.style.color = "var(--wm-border)";
+  document.body.append(probe);
+  const color = getComputedStyle(probe).color;
+  probe.remove();
+  return color;
+};
+
 export const Default: Story = {
   play: async ({ canvas, args }) => {
     const trigger = canvas.getByRole("button", { name: "Line 11 actions" });
     trigger.focus();
     await userEvent.keyboard("{Enter}");
     const menu = await screen.findByRole("menu");
+    await expect(edgeOf(menu).width).toBe("0px");
     await waitFor(() => expect(screen.getByRole("menuitem", { name: /Duplicate line/ })).toHaveFocus());
     // Arrow keys move; the submenu opens with the right arrow.
     await userEvent.keyboard("{ArrowDown}{ArrowDown}{ArrowDown}{ArrowRight}");
@@ -121,9 +136,9 @@ export const ChecksAndChoicesStory: Story = {
 
 export const InAClippedBox: Story = {
   name: "Inside a box that clips",
-  render: (args) => (
+  render: (args, context) => (
     <div className="h-16 w-64 overflow-hidden rounded-control border border-border p-2">
-      {meta.render(args)}
+      {meta.render(args, context)}
     </div>
   ),
   play: async ({ canvas, canvasElement }) => {
@@ -137,5 +152,16 @@ export const InAClippedBox: Story = {
     await expect(last.contains(document.elementFromPoint(box.left + 8, box.top + box.height / 2))).toBe(true);
     await userEvent.keyboard("{Escape}");
     await waitFor(() => expect(screen.queryByRole("menu")).toBeNull());
+  },
+};
+
+export const Bordered: Story = {
+  name: "Bordered",
+  parameters: { bordered: true },
+  play: async ({ canvas }) => {
+    await userEvent.click(canvas.getByRole("button", { name: "Line 11 actions" }));
+    const content = await screen.findByRole("menu");
+    await expect(edgeOf(content)).toEqual({ width: "1px", color: borderRole() });
+    await userEvent.keyboard("{Escape}");
   },
 };

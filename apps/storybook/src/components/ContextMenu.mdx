@@ -18,6 +18,12 @@ The same menu as [DropdownMenu](?path=/docs/components-dropdownmenu--docs), open
 
 The trigger area must be focusable (`tabIndex={0}`). With it focused, the menu key or Shift+F10 opens the menu; from there it works like DropdownMenu.
 
+## Edge
+
+`bordered` on ContextMenuContent adds a 1px edge in the border role. Use it when the menu opens over a table or a card of the same tone, where the shadow alone doesn't set it apart (most of all in dark). Set it on ContextMenuSubContent too, so a submenu matches.
+
+<Canvas of={Stories.Bordered} />
+
 ## Props
 
 <ArgTypes of={Stories} />

@@ -1,9 +1,23 @@
+import { cva } from "class-variance-authority";
+
 // The look shared by DropdownMenu, ContextMenu, Menubar and Popover. Each
 // passes Radix's own measurement variables (available height, transform
 // origin) for its primitive.
 
 const surface =
   "z-(--wm-z-popover) rounded-lg bg-popover text-body text-popover-foreground shadow-popover outline-none data-[state=open]:animate-wm-pop-in";
+
+/** The optional 1px edge on a menu or popover: `bordered`, for one that
+ *  opens over a table or a card of the same tone. */
+export const edgeVariants = cva("", {
+  variants: { bordered: { true: "border border-border", false: "" } },
+  defaultVariants: { bordered: false },
+});
+
+export type EdgeProps = {
+  /** A 1px `border` edge, for a menu over a surface of the same tone. */
+  bordered?: boolean;
+};
 
 export const menuContentClasses = `${surface} min-w-40 overflow-x-hidden overflow-y-auto p-1`;
 export const popoverContentClasses = `${surface} w-72 p-3`;

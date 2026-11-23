@@ -1,7 +1,7 @@
 import * as React from "react";
 import { Popover as PopoverPrimitive } from "radix-ui";
 import { cn } from "../lib/cn";
-import { popoverContentClasses } from "../lib/menu";
+import { type EdgeProps, edgeVariants, popoverContentClasses } from "../lib/menu";
 
 export type PopoverProps = React.ComponentProps<typeof PopoverPrimitive.Root>;
 
@@ -27,17 +27,17 @@ function PopoverAnchor(props: PopoverAnchorProps) {
   return <PopoverPrimitive.Anchor data-slot="popover-anchor" {...props} />;
 }
 
-export type PopoverContentProps = React.ComponentProps<typeof PopoverPrimitive.Content>;
+export type PopoverContentProps = React.ComponentProps<typeof PopoverPrimitive.Content> & EdgeProps;
 
 /** The floating panel, in a portal at the end of the page so nothing clips it. 288px wide unless `className` sets a width. */
-function PopoverContent({ className, align = "center", sideOffset = 4, ...props }: PopoverContentProps) {
+function PopoverContent({ className, bordered, align = "center", sideOffset = 4, ...props }: PopoverContentProps) {
   return (
     <PopoverPrimitive.Portal>
       <PopoverPrimitive.Content
         data-slot="popover-content"
         align={align}
         sideOffset={sideOffset}
-        className={cn(popoverContentClasses, "origin-(--radix-popover-content-transform-origin)", className)}
+        className={cn(popoverContentClasses, edgeVariants({ bordered }), "origin-(--radix-popover-content-transform-origin)", className)}
         {...props}
       />
     </PopoverPrimitive.Portal>

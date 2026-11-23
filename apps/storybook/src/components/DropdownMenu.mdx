@@ -33,6 +33,12 @@ The menu is drawn at the end of the page, above everything, so a scrolling pane 
 - Don't put fields or long text in a menu. Use a [Popover](?path=/docs/components-popover--docs).
 - Don't hide the only way to do something common in a menu. Put it on the page.
 
+## Edge
+
+`bordered` on DropdownMenuContent adds a 1px edge in the border role. Use it when the menu opens over a table or a card of the same tone, where the shadow alone doesn't set it apart (most of all in dark). Set it on DropdownMenuSubContent too, so a submenu matches.
+
+<Canvas of={Stories.Bordered} />
+
 ## Props
 
 <ArgTypes of={Stories} />

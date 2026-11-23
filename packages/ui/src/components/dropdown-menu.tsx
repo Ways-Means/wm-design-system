@@ -3,6 +3,8 @@ import { DropdownMenu as DropdownMenuPrimitive } from "radix-ui";
 import { CheckIcon, ChevronRightIcon, DotIcon } from "lucide-react";
 import { cn } from "../lib/cn";
 import {
+  type EdgeProps,
+  edgeVariants,
   menuCheckItemClasses,
   menuContentClasses,
   menuIndicatorClasses,
@@ -28,10 +30,10 @@ function DropdownMenuTrigger(props: DropdownMenuTriggerProps) {
   return <DropdownMenuPrimitive.Trigger data-slot="dropdown-menu-trigger" {...props} />;
 }
 
-export type DropdownMenuContentProps = React.ComponentProps<typeof DropdownMenuPrimitive.Content>;
+export type DropdownMenuContentProps = React.ComponentProps<typeof DropdownMenuPrimitive.Content> & EdgeProps;
 
 /** The menu, in a portal at the end of the page so nothing clips it. */
-function DropdownMenuContent({ className, align = "start", sideOffset = 4, ...props }: DropdownMenuContentProps) {
+function DropdownMenuContent({ className, bordered, align = "start", sideOffset = 4, ...props }: DropdownMenuContentProps) {
   return (
     <DropdownMenuPrimitive.Portal>
       <DropdownMenuPrimitive.Content
@@ -40,6 +42,7 @@ function DropdownMenuContent({ className, align = "start", sideOffset = 4, ...pr
         sideOffset={sideOffset}
         className={cn(
           menuContentClasses,
+          edgeVariants({ bordered }),
           "max-h-(--radix-dropdown-menu-content-available-height) origin-(--radix-dropdown-menu-content-transform-origin)",
           className,
         )}
@@ -163,14 +166,14 @@ function DropdownMenuSubTrigger({ className, inset, children, ...props }: Dropdo
   );
 }
 
-export type DropdownMenuSubContentProps = React.ComponentProps<typeof DropdownMenuPrimitive.SubContent>;
+export type DropdownMenuSubContentProps = React.ComponentProps<typeof DropdownMenuPrimitive.SubContent> & EdgeProps;
 
-function DropdownMenuSubContent({ className, ...props }: DropdownMenuSubContentProps) {
+function DropdownMenuSubContent({ className, bordered, ...props }: DropdownMenuSubContentProps) {
   return (
     <DropdownMenuPrimitive.Portal>
       <DropdownMenuPrimitive.SubContent
         data-slot="dropdown-menu-sub-content"
-        className={cn(menuContentClasses, "origin-(--radix-dropdown-menu-content-transform-origin)", className)}
+        className={cn(menuContentClasses, edgeVariants({ bordered }), "origin-(--radix-dropdown-menu-content-transform-origin)", className)}
         {...props}
       />
     </DropdownMenuPrimitive.Portal>
