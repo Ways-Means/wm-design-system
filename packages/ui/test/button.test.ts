@@ -15,6 +15,11 @@ describe("Button", () => {
       expect(link.some((c) => c.startsWith("h-control-") || /^px-[1-9]/.test(c))).toBe(false);
     }
   });
+  it("sets no vertical padding, so an app's button padding can't reach it", () => {
+    for (const variant of ["default", "link"] as const) {
+      expect(classes(variant, "md")).toContain("py-0");
+    }
+  });
   it("keeps the size's height and padding on other variants", () => {
     expect(classes("default", "md")).toEqual(expect.arrayContaining(["h-control-md", "px-3"]));
   });
