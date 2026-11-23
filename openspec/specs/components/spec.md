@@ -59,12 +59,12 @@ The package SHALL contain:
 - **Num:** right-aligned tabular figures in `font.mono`, with `tone` `over` (`destructive`) or `under` (`good`). It renders the value it is given and SHALL NOT format or compute numbers.
 - **Dialog:** a modal window on `color.popover` with `shadow.dialog`, over a `color.overlay` backdrop. A header with a title and an optional hint, a body, and a footer whose buttons sit at the end with the primary action last. `size` `sm`, `md` (default) and `lg`.
 - **AlertDialog:** a modal confirm for destructive or irreversible actions: a title, a sentence saying what will happen, a Cancel button and an action button (`destructive` by default, `primary` when the action is not destructive). Clicking the backdrop SHALL NOT close it.
-- **DropdownMenu** (opened from a trigger) and **ContextMenu** (opened by right click or the context-menu key): items, `destructive` items, separators, labels, checkbox and radio items, a shortcut shown as Kbd, and submenus. On `color.popover` with `shadow.popover`.
-- **Popover:** non-modal floating content anchored to a trigger.
+- **DropdownMenu** (opened from a trigger) and **ContextMenu** (opened by right click or the context-menu key): items, `destructive` items, separators, labels, checkbox and radio items, a shortcut shown as Kbd, and submenus. On `color.popover` with `shadow.popover`. The content and submenu content take `bordered` (default false) to add a 1px `color.border` edge.
+- **Popover:** non-modal floating content anchored to a trigger, on the same surface as the menus, with the same optional `bordered` edge.
 - **Tooltip:** a short label shown on hover and on keyboard focus after a delay, never holding interactive content.
 - **Command:** a list filtered by typing, with groups, an empty state and keyboard selection.
-- **Combobox:** picks one value from a long list: a trigger showing the current value, opening a Popover that holds a Command. Typed over its options' value type.
-- **Menubar:** a horizontal bar of menus with the same item kinds as DropdownMenu, moving between menus with the arrow keys.
+- **Combobox:** picks one value from a long list: a trigger showing the current value, opening a Popover that holds a Command. Typed over its options' value type. Takes `bordered` for its Popover.
+- **Menubar:** a horizontal bar of menus with the same item kinds as DropdownMenu, and the same optional `bordered` edge, moving between menus with the arrow keys.
 
 #### Scenario: The quiet default button
 - **WHEN** `<Button>Save draft</Button>` is rendered in means light
@@ -85,6 +85,14 @@ The package SHALL contain:
 #### Scenario: An address over several lines
 - **WHEN** a Textarea in a Field with the hint "A line to a line" is given two lines
 - **THEN** its value keeps both lines and its description is the hint
+
+#### Scenario: A menu with an edge
+- **WHEN** `<ContextMenuContent bordered>` is open in means dark
+- **THEN** its content has a 1px border in `var(--wm-border)`
+
+#### Scenario: A menu without one
+- **WHEN** a DropdownMenuContent or PopoverContent is rendered without `bordered`
+- **THEN** it has no border, as before
 
 ### Requirement: Accessible by default
 Interactive components SHALL be keyboard operable and show a visible focus ring on `color.ring`. Field SHALL connect its label, hint and error to its control. Icon-only buttons SHALL require an accessible name (`aria-label`) in their props type. Every story SHALL pass the axe accessibility checks Storybook runs, in The Means' light and dark appearances. (Other themes keep values their sources chose, such as the site's faint link grey, and are not held to contrast here.)

@@ -19,7 +19,7 @@
 
 ## 4. The Means
 
-- [ ] 4.1 In a the-means PR against `staging`:
+- [x] 4.1 In a the-means PR against `staging` (the-means#31, stacked on #30):
   - pin `@ways-means/ui` 0.4.0
   - set `bordered` on `RowMenu`'s menus and the formula cell's menu
   - drop the now-unneeded `h-auto px-0` from its link Buttons (0.3.1)
