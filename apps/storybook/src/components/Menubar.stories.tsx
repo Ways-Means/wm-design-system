@@ -15,11 +15,11 @@ const meta = {
   title: "Components/Menubar",
   component: Menubar,
   parameters: { layout: "padded" },
-  render: (args) => (
+  render: (args, { parameters }) => (
     <Menubar {...args}>
       <MenubarMenu>
         <MenubarTrigger>File</MenubarTrigger>
-        <MenubarContent>
+        <MenubarContent bordered={parameters.bordered}>
           <MenubarItem>
             New budget<MenubarShortcut>⌘N</MenubarShortcut>
           </MenubarItem>
@@ -35,7 +35,7 @@ const meta = {
       </MenubarMenu>
       <MenubarMenu>
         <MenubarTrigger>Edit</MenubarTrigger>
-        <MenubarContent>
+        <MenubarContent bordered={parameters.bordered}>
           <MenubarItem>
             Undo<MenubarShortcut>⌘Z</MenubarShortcut>
           </MenubarItem>
@@ -46,7 +46,7 @@ const meta = {
       </MenubarMenu>
       <MenubarMenu>
         <MenubarTrigger>View</MenubarTrigger>
-        <MenubarContent>
+        <MenubarContent bordered={parameters.bordered}>
           <MenubarCheckboxItem checked>Hide empty lines</MenubarCheckboxItem>
           <MenubarCheckboxItem>Side by side</MenubarCheckboxItem>
         </MenubarContent>
@@ -56,6 +56,20 @@ const meta = {
 } satisfies Meta<typeof Menubar>;
 export default meta;
 type Story = StoryObj<typeof meta>;
+
+/** The content's edge: a 1px border in the border role, or none. */
+const edgeOf = (el: Element) => {
+  const style = getComputedStyle(el);
+  return { width: style.borderTopWidth, color: style.borderTopColor };
+};
+const borderRole = () => {
+  const probe = document.createElement("div");
+  probe.style.color = "var(--wm-border)";
+  document.body.append(probe);
+  const color = getComputedStyle(probe).color;
+  probe.remove();
+  return color;
+};
 
 export const Default: Story = {
   play: async ({ canvas }) => {
@@ -77,5 +91,16 @@ export const Default: Story = {
     await expect(await screen.findByRole("menuitemcheckbox", { name: "Hide empty lines" })).toBeChecked();
     await userEvent.keyboard("{Escape}");
     await waitFor(() => expect(screen.queryByRole("menu")).toBeNull());
+  },
+};
+
+export const Bordered: Story = {
+  name: "Bordered",
+  parameters: { bordered: true },
+  play: async ({ canvas }) => {
+    await userEvent.click(canvas.getByRole("menuitem", { name: "File" }));
+    const content = await screen.findByRole("menu");
+    await expect(edgeOf(content)).toEqual({ width: "1px", color: borderRole() });
+    await userEvent.keyboard("{Escape}");
   },
 };

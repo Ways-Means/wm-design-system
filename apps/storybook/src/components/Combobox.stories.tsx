@@ -13,7 +13,7 @@ const vendors: ComboboxOption<Vendor>[] = [
   { id: 6, name: "Fieldhouse Studios" },
 ].map((v) => ({ value: v, label: v.name, keywords: [`V-${v.id}`] }));
 
-function VendorPicker(props: { error?: string }) {
+function VendorPicker(props: { error?: string; bordered?: boolean }) {
   const [vendor, setVendor] = useState<Vendor | null>(null);
   return (
     <div className="max-w-80">
@@ -26,6 +26,7 @@ function VendorPicker(props: { error?: string }) {
           placeholder="Choose a vendor"
           searchPlaceholder="Find a vendor"
           emptyText="No vendor called that."
+          bordered={props.bordered}
         />
       </Field>
     </div>
@@ -68,5 +69,16 @@ export const WithError: Story = {
   render: () => <VendorPicker error="Choose the vendor so the purchase order can be sent." />,
   play: async ({ canvas }) => {
     await expect(canvas.getByRole("combobox", { name: "Vendor" })).toBeInvalid();
+  },
+};
+
+export const Bordered: Story = {
+  args: { options: vendors, value: null, onValueChange: () => {} },
+  render: () => <VendorPicker bordered />,
+  play: async ({ canvas }) => {
+    await userEvent.click(canvas.getByRole("combobox", { name: "Vendor" }));
+    const list = (await screen.findByPlaceholderText("Find a vendor")).closest("[data-slot=popover-content]");
+    await expect(list && getComputedStyle(list).borderTopWidth).toBe("1px");
+    await userEvent.keyboard("{Escape}");
   },
 };

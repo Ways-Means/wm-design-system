@@ -3,6 +3,8 @@ import { ContextMenu as ContextMenuPrimitive } from "radix-ui";
 import { CheckIcon, ChevronRightIcon, DotIcon } from "lucide-react";
 import { cn } from "../lib/cn";
 import {
+  type EdgeProps,
+  edgeVariants,
   menuCheckItemClasses,
   menuContentClasses,
   menuIndicatorClasses,
@@ -31,16 +33,17 @@ function ContextMenuTrigger(props: ContextMenuTriggerProps) {
   return <ContextMenuPrimitive.Trigger data-slot="context-menu-trigger" {...props} />;
 }
 
-export type ContextMenuContentProps = React.ComponentProps<typeof ContextMenuPrimitive.Content>;
+export type ContextMenuContentProps = React.ComponentProps<typeof ContextMenuPrimitive.Content> & EdgeProps;
 
 /** The menu, in a portal at the end of the page so nothing clips it. */
-function ContextMenuContent({ className, ...props }: ContextMenuContentProps) {
+function ContextMenuContent({ className, bordered, ...props }: ContextMenuContentProps) {
   return (
     <ContextMenuPrimitive.Portal>
       <ContextMenuPrimitive.Content
         data-slot="context-menu-content"
         className={cn(
           menuContentClasses,
+          edgeVariants({ bordered }),
           "max-h-(--radix-context-menu-content-available-height) origin-(--radix-context-menu-content-transform-origin)",
           className,
         )}
@@ -164,14 +167,14 @@ function ContextMenuSubTrigger({ className, inset, children, ...props }: Context
   );
 }
 
-export type ContextMenuSubContentProps = React.ComponentProps<typeof ContextMenuPrimitive.SubContent>;
+export type ContextMenuSubContentProps = React.ComponentProps<typeof ContextMenuPrimitive.SubContent> & EdgeProps;
 
-function ContextMenuSubContent({ className, ...props }: ContextMenuSubContentProps) {
+function ContextMenuSubContent({ className, bordered, ...props }: ContextMenuSubContentProps) {
   return (
     <ContextMenuPrimitive.Portal>
       <ContextMenuPrimitive.SubContent
         data-slot="context-menu-sub-content"
-        className={cn(menuContentClasses, "origin-(--radix-context-menu-content-transform-origin)", className)}
+        className={cn(menuContentClasses, edgeVariants({ bordered }), "origin-(--radix-context-menu-content-transform-origin)", className)}
         {...props}
       />
     </ContextMenuPrimitive.Portal>

@@ -31,6 +31,8 @@ export type ComboboxProps<T> = {
   /** Whether two values are the same option. Defaults to `Object.is`. */
   isEqual?: (a: T, b: T) => boolean;
   disabled?: boolean;
+  /** A 1px `border` edge on the list, as on PopoverContent. */
+  bordered?: boolean;
   id?: string;
   className?: string;
   "aria-label"?: string;
@@ -60,6 +62,7 @@ function Combobox<T>({
   renderOption,
   isEqual = Object.is,
   disabled,
+  bordered,
   id,
   className,
   "aria-label": ariaLabel,
@@ -86,7 +89,7 @@ function Combobox<T>({
           <ChevronsUpDownIcon aria-hidden="true" className="size-3.5 shrink-0 text-muted-foreground" />
         </button>
       </PopoverTrigger>
-      <PopoverContent align="start" className="w-(--radix-popover-trigger-width) min-w-56 p-0">
+      <PopoverContent align="start" bordered={bordered} className="w-(--radix-popover-trigger-width) min-w-56 p-0">
         <Command filter={matches}>
           <CommandInput placeholder={searchPlaceholder} />
           <CommandList>

@@ -3,6 +3,8 @@ import { Menubar as MenubarPrimitive } from "radix-ui";
 import { CheckIcon, ChevronRightIcon, DotIcon } from "lucide-react";
 import { cn } from "../lib/cn";
 import {
+  type EdgeProps,
+  edgeVariants,
   menuCheckItemClasses,
   menuContentClasses,
   menuIndicatorClasses,
@@ -50,10 +52,10 @@ function MenubarTrigger({ className, ...props }: MenubarTriggerProps) {
   );
 }
 
-export type MenubarContentProps = React.ComponentProps<typeof MenubarPrimitive.Content>;
+export type MenubarContentProps = React.ComponentProps<typeof MenubarPrimitive.Content> & EdgeProps;
 
 /** The menu, in a portal at the end of the page so nothing clips it. */
-function MenubarContent({ className, align = "start", sideOffset = 4, ...props }: MenubarContentProps) {
+function MenubarContent({ className, bordered, align = "start", sideOffset = 4, ...props }: MenubarContentProps) {
   return (
     <MenubarPrimitive.Portal>
       <MenubarPrimitive.Content
@@ -62,6 +64,7 @@ function MenubarContent({ className, align = "start", sideOffset = 4, ...props }
         sideOffset={sideOffset}
         className={cn(
           menuContentClasses,
+          edgeVariants({ bordered }),
           "max-h-(--radix-menubar-content-available-height) origin-(--radix-menubar-content-transform-origin)",
           className,
         )}
@@ -185,14 +188,14 @@ function MenubarSubTrigger({ className, inset, children, ...props }: MenubarSubT
   );
 }
 
-export type MenubarSubContentProps = React.ComponentProps<typeof MenubarPrimitive.SubContent>;
+export type MenubarSubContentProps = React.ComponentProps<typeof MenubarPrimitive.SubContent> & EdgeProps;
 
-function MenubarSubContent({ className, ...props }: MenubarSubContentProps) {
+function MenubarSubContent({ className, bordered, ...props }: MenubarSubContentProps) {
   return (
     <MenubarPrimitive.Portal>
       <MenubarPrimitive.SubContent
         data-slot="menubar-sub-content"
-        className={cn(menuContentClasses, "origin-(--radix-menubar-content-transform-origin)", className)}
+        className={cn(menuContentClasses, edgeVariants({ bordered }), "origin-(--radix-menubar-content-transform-origin)", className)}
         {...props}
       />
     </MenubarPrimitive.Portal>
