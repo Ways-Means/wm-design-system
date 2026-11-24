@@ -34,4 +34,9 @@ export const menuSubTriggerClasses = `${row} focus:bg-accent focus:text-accent-f
 export const menuIndicatorClasses = "pointer-events-none absolute left-2 flex size-4 items-center justify-center";
 export const menuLabelClasses = "px-2 py-1 text-[length:var(--wm-size-text-xs)] font-medium text-muted-foreground data-[inset]:pl-7";
 export const menuSeparatorClasses = "-mx-1 my-1 h-px bg-border";
+// The menu's name in a Menubar. It is a <button>, so it sets its own
+// background and vertical padding: without Tailwind's preflight an app's
+// button rule would fill it.
+export const menubarTriggerClasses =
+  "flex h-control-sm cursor-default items-center rounded-sm bg-transparent px-2 py-0 text-body font-medium outline-none select-none focus:bg-accent focus:text-accent-foreground data-[state=open]:bg-accent data-[state=open]:text-accent-foreground";
 export const menuShortcutClasses = "ml-auto pl-4 text-[length:var(--wm-size-text-xs)] text-muted-foreground";
