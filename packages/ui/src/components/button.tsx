@@ -3,9 +3,11 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { Slot } from "radix-ui";
 import { cn } from "../lib/cn";
 
-// Filled, borderless, quiet. One primary button per place.
+// Filled, borderless, quiet. One primary button per place. Vertical padding
+// is set to none, not left to the app: without Tailwind's preflight an app's
+// own button padding would push a link off its line of text.
 const buttonVariants = cva(
-  "inline-flex shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-control border border-transparent text-body font-medium whitespace-nowrap transition-[background-color,filter] duration-(--wm-motion-duration-fast) ease-standard outline-none select-none focus-visible:ring-3 focus-visible:ring-ring/50 active:not-disabled:brightness-95 disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  "inline-flex shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-control border border-transparent py-0 text-body font-medium whitespace-nowrap transition-[background-color,filter] duration-(--wm-motion-duration-fast) ease-standard outline-none select-none focus-visible:ring-3 focus-visible:ring-ring/50 active:not-disabled:brightness-95 disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   {
     variants: {
       variant: {
