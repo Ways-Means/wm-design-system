@@ -13,6 +13,7 @@ import {
   menuSeparatorClasses,
   menuShortcutClasses,
   menuSubTriggerClasses,
+  menubarTriggerClasses,
 } from "../lib/menu";
 import { Kbd } from "./kbd";
 
@@ -43,10 +44,7 @@ function MenubarTrigger({ className, ...props }: MenubarTriggerProps) {
   return (
     <MenubarPrimitive.Trigger
       data-slot="menubar-trigger"
-      className={cn(
-        "flex h-control-sm cursor-default items-center rounded-sm px-2 text-body font-medium outline-none select-none focus:bg-accent focus:text-accent-foreground data-[state=open]:bg-accent data-[state=open]:text-accent-foreground",
-        className,
-      )}
+      className={cn(menubarTriggerClasses, className)}
       {...props}
     />
   );
