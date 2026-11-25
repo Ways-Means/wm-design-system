@@ -1,0 +1,45 @@
+import { ArgTypes, Canvas, Meta, Primary } from "@storybook/addon-docs/blocks";
+import * as Stories from "./ToggleGroup.stories";
+
+<Meta of={Stories} />
+
+# ToggleGroup
+
+A row of toggles. With `type="single"` it is a choice of one mode, "By section / By line", in the same look as [Tabs](?path=/docs/components-tabs--docs). With `type="multiple"` each item turns on or off.
+
+<Primary />
+
+## Use
+
+- **Single:** two to five modes of the same content. One is always chosen: choosing it again keeps it, so the group can't be left empty. To show a different panel instead, use Tabs.
+- **Multiple:** related states that combine, such as Bold, Italic and Underline.
+- Name the group with `aria-label`: "Compare by", "Text style".
+
+## Several at once
+
+<Canvas of={Stories.Multiple} />
+
+## Variants
+
+- **`segmented`** (default): Tabs' track, the chosen item lifted onto `card`. For a mode beside a panel.
+- **`ghost`**: [Toggle](?path=/docs/components-toggle--docs)'s look, no track, chosen items on `accent`. For editor toolbars.
+
+<Canvas of={Stories.Ghost} />
+
+## Sizes
+
+`md` is the default; `sm` for small bars.
+
+<Canvas of={Stories.Small} />
+
+## Writing
+
+Items are short and parallel: "By section", "By line"; "Left", "Right". The group's name says what they choose between.
+
+## Keyboard
+
+The group is one Tab stop. The arrow keys move between items; Space or Enter chooses. A single group is read as a radio group with its chosen item checked; a multiple group's items are read as pressed.
+
+## Props
+
+<ArgTypes of={Stories} />
