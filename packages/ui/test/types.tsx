@@ -1,6 +1,18 @@
 // Compile-time checks, run by `tsc --noEmit`: each @ts-expect-error must be an
 // error, or the build fails.
-import { AlertDialogAction, Badge, Button, Combobox, DialogContent, DropdownMenuItem, Num, RadioGroup } from "../src";
+import {
+  AlertDialogAction,
+  Badge,
+  Button,
+  Combobox,
+  DialogContent,
+  DropdownMenuItem,
+  Num,
+  RadioGroup,
+  TabsList,
+  Toggle,
+  ToggleGroup,
+} from "../src";
 
 export function typeChecks() {
   return (
@@ -20,6 +32,16 @@ export function typeChecks() {
       {/* @ts-expect-error not a tone */}
       <Num tone="red">12,500.00</Num>
       <DialogContent size="lg" />
+      <Toggle size="icon" aria-label="Bold">B</Toggle>
+      {/* @ts-expect-error an icon-only toggle with no name */}
+      <Toggle size="icon">B</Toggle>
+      <ToggleGroup type="single" variant="ghost" size="sm" aria-label="Align" onValueChange={(v) => v.trim()} />
+      <ToggleGroup type="multiple" aria-label="Style" onValueChange={(v) => v.join()} />
+      {/* @ts-expect-error not a toggle group look */}
+      <ToggleGroup type="single" variant="outline" aria-label="Align" />
+      <TabsList size="sm" />
+      {/* @ts-expect-error not a tabs size */}
+      <TabsList size="lg" />
       <RadioGroup orientation="horizontal" aria-label="Open as" />
       {/* @ts-expect-error not an orientation */}
       <RadioGroup orientation="diagonal" aria-label="Open as" />

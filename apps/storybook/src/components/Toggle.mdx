@@ -1,0 +1,34 @@
+import { ArgTypes, Canvas, Meta, Primary } from "@storybook/addon-docs/blocks";
+import * as Stories from "./Toggle.stories";
+
+<Meta of={Stories} />
+
+# Toggle
+
+One thing on or off, kept on until it is pressed again: Bold, Italic, a lock. It looks like a `ghost` [Button](?path=/docs/components-button--docs), and on it sits on `accent`.
+
+<Primary />
+
+## Use
+
+- For a state, not an action. If pressing it does something once (Save, Delete), use a Button.
+- Several related toggles go in a [ToggleGroup](?path=/docs/components-togglegroup--docs) with `type="multiple"`. A choice of one goes in a single ToggleGroup.
+- For a setting in a form, use a [Checkbox](?path=/docs/components-checkbox--docs).
+
+## Sizes
+
+The same as Button: `md`, `sm`, `xs`, and `icon` or `icon-sm` for a glyph alone. An icon-only toggle must have `aria-label`; its type requires it.
+
+<Canvas of={Stories.Sizes} />
+
+## Writing
+
+The label names the state when on, and stays the same either way: "Bold", not "Make bold" or "Unbold".
+
+## Keyboard
+
+Space or Enter turns it on or off. Its state is read as pressed.
+
+## Props
+
+<ArgTypes of={Stories} />

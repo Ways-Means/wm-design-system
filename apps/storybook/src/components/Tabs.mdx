@@ -1,0 +1,56 @@
+import { ArgTypes, Canvas, Meta, Primary } from "@storybook/addon-docs/blocks";
+import * as Stories from "./Tabs.stories";
+
+<Meta of={Stories} />
+
+# Tabs
+
+Panels in one place, one shown at a time: History's past jobs, rates, and over and under; the proposal's side panel. Each **TabsTrigger** in the **TabsList** shows its own **TabsContent**.
+
+<Primary />
+
+## Tabs or a ToggleGroup
+
+They look the same on purpose. They do different things:
+
+- **Tabs** show a *different panel*: other content, other controls.
+- A **single [ToggleGroup](?path=/docs/components-togglegroup--docs)** changes *how one panel is shown*: "By section / By line", "Stacked / Side by side". The content stays; its arrangement changes.
+
+If a screen reader user would expect the content below to be replaced, it's Tabs.
+
+## Use
+
+- Two to about eight panels. More than that, or panels added by the user, want a list or a menu.
+- Name the list with `aria-label` when nothing on the page names it.
+- A count goes after the label as a [Num](?path=/docs/components-num--docs), as on Past jobs. Leave it in the trigger's colour: `muted-foreground` on the track misses 4.5:1 contrast.
+- Keep the triggers on one line. Don't put buttons or menus inside them.
+
+## Opening on Enter
+
+By default the arrow keys open each panel as they reach its trigger. Where a panel is slow to open, such as a whole view, set `activationMode="manual"`: the arrows move focus, and Enter or Space opens.
+
+<Canvas of={Stories.Manual} />
+
+## Sizes
+
+`md` is the default. `sm` is for small bars inside a panel.
+
+<Canvas of={Stories.Small} />
+
+## Full width
+
+Give the list `w-full` and the triggers share the width evenly, as in a side panel.
+
+<Canvas of={Stories.FullWidth} />
+
+## Writing
+
+Short nouns for what the panel holds: "Rates", "Bid details". Not verbs, and not "Tab 1".
+
+## Keyboard
+
+Tab reaches the list at the chosen trigger and the next Tab goes into the panel. Left and right move between triggers, Home and End go to the first and last. Each panel is named by its trigger.
+
+## Props
+
+<ArgTypes of={Stories} />

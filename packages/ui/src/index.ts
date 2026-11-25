@@ -71,6 +71,25 @@ export {
   type RadioGroupProps,
 } from "./components/radio-group";
 export { Separator, type SeparatorProps } from "./components/separator";
+export {
+  Tabs,
+  TabsContent,
+  TabsList,
+  TabsTrigger,
+  type TabsContentProps,
+  type TabsListProps,
+  type TabsProps,
+  type TabsTriggerProps,
+} from "./components/tabs";
 export { Text, textVariants, type TextProps, type TextVariant } from "./components/text";
 export { Textarea, type TextareaProps } from "./components/textarea";
+export { Toggle, toggleVariants, type ToggleProps } from "./components/toggle";
+export {
+  ToggleGroup,
+  ToggleGroupItem,
+  type ToggleGroupItemProps,
+  type ToggleGroupProps,
+  type ToggleGroupVariant,
+} from "./components/toggle-group";
 export * from "./components/tooltip";
+export { segmentedItemVariants, segmentedListVariants, type SegmentedSize } from "./lib/segmented";
