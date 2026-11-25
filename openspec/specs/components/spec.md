@@ -65,6 +65,9 @@ The package SHALL contain:
 - **Command:** a list filtered by typing, with groups, an empty state and keyboard selection.
 - **Combobox:** picks one value from a long list: a trigger showing the current value, opening a Popover that holds a Command. Typed over its options' value type. Takes `bordered` for its Popover.
 - **Menubar:** a horizontal bar of menus with the same item kinds as DropdownMenu, and the same optional `bordered` edge, moving between menus with the arrow keys.
+- **Tabs**, **TabsList**, **TabsTrigger** and **TabsContent** (Radix): each trigger shows its own panel. The list is a track on `secondary` with `radius.lg`. The chosen trigger is on `card` with `shadow.raised`, and the others are transparent and `foreground`. A chosen trigger keeps the same weight as the others. `size` is `md` (default) or `sm`. `activationMode` is `automatic` (default), which opens a panel as the arrow keys reach its trigger, or `manual`, which waits for Enter or Space. A list given full width spreads its triggers evenly.
+- **Toggle** (Radix): one on/off button with Button's `ghost` look and sizes, on `accent` with `accent-foreground` when on.
+- **ToggleGroup** and **ToggleGroupItem** (Radix): `type` is `single` (one item chosen, and choosing it again keeps it chosen) or `multiple` (each item on or off). `variant` is `segmented` (default), which uses Tabs' track and chosen look, or `ghost`, which uses Toggle's look. `size` is `md` (default) or `sm`.
 
 #### Scenario: The quiet default button
 - **WHEN** `<Button>Save draft</Button>` is rendered in means light
@@ -94,8 +97,28 @@ The package SHALL contain:
 - **WHEN** a DropdownMenuContent or PopoverContent is rendered without `bordered`
 - **THEN** it has no border, as before
 
+#### Scenario: Tabs with the arrow keys
+- **WHEN** focus is on the first of three TabsTriggers with automatic activation and the right arrow is pressed
+- **THEN** the second trigger has focus and its panel is shown, and one Tab moves focus into that panel
+
+#### Scenario: Tabs that wait
+- **WHEN** a Tabs has `activationMode="manual"`, focus is on its first trigger and the right arrow is pressed
+- **THEN** the second trigger has focus and the first panel is still shown, until Enter or Space is pressed
+
+#### Scenario: A segmented choice beside tabs
+- **WHEN** a ToggleGroup with the default variant has "By line" chosen, in means light
+- **THEN** that item's background is `var(--wm-card)` with the `shadow.raised` shadow, on a track of `var(--wm-secondary)`, as a chosen TabsTrigger is
+
+#### Scenario: A single choice can't be emptied
+- **WHEN** the chosen item of a `type="single"` ToggleGroup is clicked
+- **THEN** it stays chosen, reported as checked, and the group's value is unchanged
+
+#### Scenario: Several toggles at once
+- **WHEN** Bold and Italic are clicked in a `type="multiple"` ToggleGroup
+- **THEN** both report `aria-pressed="true"`, and clicking Bold again turns only Bold off
+
 ### Requirement: Accessible by default
-Interactive components SHALL be keyboard operable and show a visible focus ring on `color.ring`. Field SHALL connect its label, hint and error to its control. Icon-only buttons SHALL require an accessible name (`aria-label`) in their props type. Every story SHALL pass the axe accessibility checks Storybook runs, in The Means' light and dark appearances. (Other themes keep values their sources chose, such as the site's faint link grey, and are not held to contrast here.)
+Interactive components SHALL be keyboard operable and show a visible focus ring on `color.ring`. Field SHALL connect its label, hint and error to its control. Tabs SHALL connect each panel to its trigger, so the panel is labelled by the trigger. The list and a ToggleGroup SHALL each be one Tab stop, with the arrow keys moving within them. A ToggleGroup SHALL take an accessible name (`aria-label` or `aria-labelledby`). A Toggle and the items of a `multiple` ToggleGroup SHALL expose their state as pressed. A `single` ToggleGroup SHALL be exposed as a radio group whose chosen item is checked. Icon-only buttons and icon-only Toggles SHALL require an accessible name (`aria-label`) in their props type. Every story SHALL pass the axe accessibility checks Storybook runs, in The Means' light and dark appearances. (Other themes keep values their sources chose, such as the site's faint link grey, and are not held to contrast here.)
 
 #### Scenario: Field wiring
 - **WHEN** a Field with label "Vendor", hint "As it appears on the invoice" and an error is rendered
@@ -104,6 +127,10 @@ Interactive components SHALL be keyboard operable and show a visible focus ring 
 #### Scenario: Icon button without a name
 - **WHEN** an app renders `<Button size="icon">` with no `aria-label`
 - **THEN** TypeScript reports an error
+
+#### Scenario: A panel named by its tab
+- **WHEN** a Tabs with a "Rates" trigger is showing that trigger's panel
+- **THEN** the panel's role is `tabpanel` and its accessible name is "Rates"
 
 ### Requirement: Overlay behaviour
 Every overlay component SHALL render in a portal at the end of the document, so no ancestor's overflow or stacking clips it. Menus, popovers, tooltips and comboboxes SHALL stack on `z.popover` and dialogs on `z.modal`, so an overlay opened inside a dialog draws above it. When an overlay opens, focus SHALL move into it; a modal SHALL keep focus inside itself, set `aria-modal`, and stop the page behind it from scrolling. Escape SHALL close only the topmost open overlay. On close, focus SHALL return to the element that opened it. Every overlay SHALL be openable and usable from the keyboard alone, and each component's stories SHALL check this with interaction tests.

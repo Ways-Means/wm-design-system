@@ -22,7 +22,7 @@
 
 ## 3. Release
 
-- [ ] 3.1 Bump `packages/ui` to 0.5.0 and the README's install line.
+- [x] 3.1 Bump `packages/ui` to 0.5.0 and the README's install line.
   - Verify these pass: `openspec validate add-tabs-toggle-group --strict`, `npm test`, the Storybook build and the story tests.
   - Open a pull request, with the user's go-ahead.
   - After the merge, confirm that 0.5.0 is published.
