@@ -92,4 +92,4 @@ export {
   type ToggleGroupVariant,
 } from "./components/toggle-group";
 export * from "./components/tooltip";
-export { segmentedItemVariants, segmentedListVariants, type SegmentedSize } from "./lib/segmented";
+export { segmentedItemVariants, segmentedLabel, segmentedListVariants, type SegmentedSize } from "./lib/segmented";

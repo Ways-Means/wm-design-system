@@ -1,7 +1,12 @@
 import * as React from "react";
 import { Tabs as TabsPrimitive } from "radix-ui";
 import { cn } from "../lib/cn";
-import { segmentedItemVariants, segmentedListVariants, type SegmentedSize } from "../lib/segmented";
+import {
+  segmentedItemVariants,
+  segmentedLabel,
+  segmentedListVariants,
+  type SegmentedSize,
+} from "../lib/segmented";
 
 export type TabsProps = React.ComponentProps<typeof TabsPrimitive.Root>;
 
@@ -38,14 +43,17 @@ function TabsList({ className, size = "md", ...props }: TabsListProps) {
 export type TabsTriggerProps = React.ComponentProps<typeof TabsPrimitive.Trigger>;
 
 /** Shows its panel. Its label names the panel. A count goes after the label as a `Num`. */
-function TabsTrigger({ className, ...props }: TabsTriggerProps) {
+function TabsTrigger({ className, asChild, children, ...props }: TabsTriggerProps) {
   const size = React.useContext(TabsSizeContext);
   return (
     <TabsPrimitive.Trigger
       data-slot="tabs-trigger"
       className={cn(segmentedItemVariants({ size }), className)}
+      asChild={asChild}
       {...props}
-    />
+    >
+      {asChild ? children : <span className={segmentedLabel}>{children}</span>}
+    </TabsPrimitive.Trigger>
   );
 }
 

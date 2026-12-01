@@ -1,7 +1,12 @@
 import * as React from "react";
 import { ToggleGroup as ToggleGroupPrimitive } from "radix-ui";
 import { cn } from "../lib/cn";
-import { segmentedItemVariants, segmentedListVariants, type SegmentedSize } from "../lib/segmented";
+import {
+  segmentedItemVariants,
+  segmentedLabel,
+  segmentedListVariants,
+  type SegmentedSize,
+} from "../lib/segmented";
 import { toggleVariants } from "./toggle";
 
 export type ToggleGroupVariant = "segmented" | "ghost";
@@ -77,14 +82,17 @@ function SingleToggleGroup({ value, defaultValue, onValueChange, ...props }: Sin
 export type ToggleGroupItemProps = React.ComponentProps<typeof ToggleGroupPrimitive.Item>;
 
 /** One toggle in the group. Its look and size come from the group. */
-function ToggleGroupItem({ className, ...props }: ToggleGroupItemProps) {
+function ToggleGroupItem({ className, asChild, children, ...props }: ToggleGroupItemProps) {
   const { variant, size } = React.useContext(ToggleGroupContext);
   return (
     <ToggleGroupPrimitive.Item
       data-slot="toggle-group-item"
       className={cn(variant === "segmented" ? segmentedItemVariants({ size }) : toggleVariants({ size }), className)}
+      asChild={asChild}
       {...props}
-    />
+    >
+      {asChild || variant === "ghost" ? children : <span className={segmentedLabel}>{children}</span>}
+    </ToggleGroupPrimitive.Item>
   );
 }
 
