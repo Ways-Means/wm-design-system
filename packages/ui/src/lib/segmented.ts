@@ -17,10 +17,12 @@ export const segmentedListVariants = cva("inline-flex w-fit items-center gap-0.5
   defaultVariants: { size: "md" },
 });
 
+// A count (a Num) takes the label's size, in its colour at 70%: at least
+// 5.6:1 on the track and on the chosen item, light and dark.
 // Border, padding and background are set here, not left to the app: without
 // Tailwind's preflight an app's own button rule would reach them.
 export const segmentedItemVariants = cva(
-  "inline-flex flex-1 shrink-0 cursor-pointer items-center justify-center gap-1.5 border-0 bg-transparent py-0 font-medium whitespace-nowrap text-foreground transition-[background-color,box-shadow] duration-(--wm-motion-duration-fast) ease-standard outline-none select-none focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 data-[state=active]:bg-card data-[state=active]:shadow-raised data-[state=on]:bg-card data-[state=on]:shadow-raised [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  "inline-flex flex-1 shrink-0 cursor-pointer items-center justify-center gap-1.5 border-0 bg-transparent py-0 font-medium whitespace-nowrap text-foreground transition-[background-color,box-shadow] duration-(--wm-motion-duration-fast) ease-standard outline-none select-none focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 data-[state=active]:bg-card data-[state=active]:shadow-raised data-[state=on]:bg-card data-[state=on]:shadow-raised [&_[data-slot=num]]:text-[length:inherit] [&_[data-slot=num]]:text-foreground/70 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   {
     variants: {
       size: {
@@ -31,3 +33,8 @@ export const segmentedItemVariants = cva(
     defaultVariants: { size: "md" },
   },
 );
+
+// An item lays out its label and count on one baseline: the item centres
+// boxes, and a count in the mono face would sit higher than the label's text.
+// Icons stay centred.
+export const segmentedLabel = "inline-flex items-baseline gap-1.5 [&_svg]:self-center";

@@ -98,7 +98,7 @@ falls back to the system font. `tokens.css` doesn't load any font.
 
 `@ways-means/ui` installs the same way as the tokens (same `.npmrc`, pinned
 exactly, Actions access granted once per repo) and needs React 19 and
-Tailwind v4: `npm install --save-exact @ways-means/ui@0.5.0 @ways-means/tokens@0.7.0`.
+Tailwind v4: `npm install --save-exact @ways-means/ui@0.5.1 @ways-means/tokens@0.7.0`.
 The app's stylesheet imports, in this order:
 
 ```css

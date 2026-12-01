@@ -61,6 +61,27 @@ export const Default: Story = {
   },
 };
 
+// A zero-height box sits with its top on the baseline of the line it's in.
+function baseline(el: HTMLElement) {
+  const mark = document.createElement("span");
+  mark.style.cssText = "display:inline-block;width:0;height:0";
+  el.append(mark);
+  const y = mark.getBoundingClientRect().top;
+  mark.remove();
+  return y;
+}
+
+export const Count: Story = {
+  name: "A count on a trigger",
+  play: async ({ canvas }) => {
+    const jobs = canvas.getByRole("tab", { name: /Past jobs/ });
+    const count = jobs.querySelector<HTMLElement>("[data-slot=num]")!;
+    // The count is the label's size, on the label's baseline.
+    await expect(getComputedStyle(count).fontSize).toBe(getComputedStyle(jobs).fontSize);
+    await expect(Math.abs(baseline(count) - baseline(count.parentElement!))).toBeLessThan(0.5);
+  },
+};
+
 export const Manual: Story = {
   name: "Opening on Enter",
   args: { activationMode: "manual" },

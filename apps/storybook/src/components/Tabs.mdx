@@ -22,7 +22,7 @@ If a screen reader user would expect the content below to be replaced, it's Tabs
 
 - Two to about eight panels. More than that, or panels added by the user, want a list or a menu.
 - Name the list with `aria-label` when nothing on the page names it.
-- A count goes after the label as a [Num](?path=/docs/components-num--docs), as on Past jobs. Leave it in the trigger's colour: `muted-foreground` on the track misses 4.5:1 contrast.
+- A count goes after the label as a [Num](?path=/docs/components-num--docs), as on Past jobs. The trigger sets it to the label's size and baseline, in the label's colour at 70%, so don't size or colour it yourself. (`muted-foreground` on the track misses 4.5:1 contrast; 70% clears it on the track and the chosen trigger, light and dark.)
 - Keep the triggers on one line. Don't put buttons or menus inside them.
 
 ## Opening on Enter
