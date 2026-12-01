@@ -62,21 +62,25 @@ function ToggleGroup({ className, variant = "segmented", size = "md", children, 
 
 // Radix empties a single group when its chosen item is clicked again. Every
 // such choice is a required mode, so the empty value is dropped, whether the
-// group is controlled or not.
-function SingleToggleGroup({ value, defaultValue, onValueChange, ...props }: SingleProps) {
+// group is controlled or not. Toolbar's single groups use it too.
+export function useRequiredValue(
+  value: string | undefined,
+  defaultValue: string | undefined,
+  onValueChange: ((value: string) => void) | undefined,
+) {
   const [inner, setInner] = React.useState(defaultValue ?? "");
-  const current = value ?? inner;
-  return (
-    <ToggleGroupPrimitive.Root
-      {...props}
-      value={current}
-      onValueChange={(next: string) => {
-        if (next === "") return;
-        if (value === undefined) setInner(next);
-        onValueChange?.(next);
-      }}
-    />
-  );
+  return {
+    value: value ?? inner,
+    onValueChange: (next: string) => {
+      if (next === "") return;
+      if (value === undefined) setInner(next);
+      onValueChange?.(next);
+    },
+  };
+}
+
+function SingleToggleGroup({ value, defaultValue, onValueChange, ...props }: SingleProps) {
+  return <ToggleGroupPrimitive.Root {...props} {...useRequiredValue(value, defaultValue, onValueChange)} />;
 }
 
 export type ToggleGroupItemProps = React.ComponentProps<typeof ToggleGroupPrimitive.Item>;

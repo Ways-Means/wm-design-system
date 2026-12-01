@@ -1,0 +1,32 @@
+import { ArgTypes, Canvas, Meta, Primary } from "@storybook/addon-docs/blocks";
+import * as Stories from "./Toolbar.stories";
+
+<Meta of={Stories} />
+
+# Toolbar
+
+A named row of tools that act on one thing, such as the Title page's type and alignment. Its buttons and [toggle groups](?path=/docs/components-togglegroup--docs) form one keyboard stop.
+
+<Primary />
+
+## Use
+
+- **ToolbarToggleGroup** with `type="multiple"` for styles that combine (Bold, Italic, Underline), and `type="single"` for a choice of one (alignment). A single group always keeps a choice. Its look is the `segmented` track by default, or `ghost`.
+- **ToolbarButton** for an action (A−, A+). It takes Button's `variant` and `size`; `ghost` suits most tools.
+- **ToolbarSeparator** where the gap alone doesn't show which tools belong together.
+- Name the toolbar with `aria-label`, for what its tools act on: "Title page tools".
+- **Not for a row of filters or actions.** A toolbar takes the arrow keys, which a select or text field needs. A row of Buttons is just a row.
+
+## Writing
+
+A tool shown as an icon or a letter is named by `aria-label` ("Bold", "Smaller type"), and shows that name in a [Tooltip](?path=/docs/components-tooltip--docs). The name says what the tool does or is, not how it looks. Visible text must be part of the name: "B" can be "Bold", but "A−" can't be "Smaller type", so use an icon there.
+
+## Keyboard
+
+Tab reaches the toolbar at its first tool, and the next Tab leaves it. Left and right move through every tool, across groups; Home and End go to the first and last. Space or Enter presses a button or turns a toggle on or off. Inside a toolbar, a toggle group is read as a group: B/I/U as pressed buttons, alignment as radios.
+
+<Canvas of={Stories.SingleKeepsItsChoice} />
+
+## Props
+
+<ArgTypes of={Stories} />

@@ -1,0 +1,45 @@
+import { ArgTypes, Canvas, Meta, Primary } from "@storybook/addon-docs/blocks";
+import * as Stories from "./Alert.stories";
+
+<Meta of={Stories} />
+
+# Alert
+
+A message about the place it sits in: a save that failed, a connection that dropped, a fact worth knowing before going on. It runs across a panel, with a way out at the end.
+
+<Primary />
+
+## Tones
+
+- **`destructive`:** something failed or will be lost. Say what, and what to do.
+- **`warn`:** something needs attention but nothing is lost yet.
+- **`info`** (default): a fact that explains what's shown.
+- **`neutral`:** a quiet note that needs no colour.
+
+<Canvas of={Stories.Tones} />
+
+## Use
+
+- Put the sentence in an **AlertDescription**. An **AlertTitle** goes at its start, for the few words that matter most.
+- Actions go in **AlertActions**, as `size="sm"` Buttons. A plain Button takes the Alert's colour, with an edge and no fill. One `primary` Button can lead when there's a clear next step.
+- `band` (default) runs edge to edge with a rule under it, across a panel. Inside a window or dialog, use `inset`.
+
+<Canvas of={Stories.Inset} />
+
+- For a choice that must be made before going on, use an [AlertDialog](?path=/docs/components-alertdialog--docs). For a note inside a form, use a Field's hint.
+
+## Writing
+
+Say what happened, then what to do: "This budget is not being saved on The Means. Save a copy to a file to keep your work." Name actions by what they do ("Try again", "Save a copy"), not "OK".
+
+## Accessibility
+
+An Alert is read as `alert` when its tone is `destructive` or `warn`, which interrupts a screen reader, and as `status` otherwise, which waits. A warning that's only a note should pass `role="status"`.
+
+<Canvas of={Stories.Note} />
+
+Either role is announced only when the Alert appears after the page has loaded. Render it when the news arrives, rather than showing and hiding one that's always there.
+
+## Props
+
+<ArgTypes of={Stories} />

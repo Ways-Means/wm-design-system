@@ -1,6 +1,7 @@
 // Compile-time checks, run by `tsc --noEmit`: each @ts-expect-error must be an
 // error, or the build fails.
 import {
+  Alert,
   AlertDialogAction,
   Badge,
   Button,
@@ -12,6 +13,9 @@ import {
   TabsList,
   Toggle,
   ToggleGroup,
+  Toolbar,
+  ToolbarButton,
+  ToolbarToggleGroup,
 } from "../src";
 
 export function typeChecks() {
@@ -51,6 +55,21 @@ export function typeChecks() {
       {/* @ts-expect-error an alert's action is destructive or primary */}
       <AlertDialogAction variant="ghost">Delete</AlertDialogAction>
       <DropdownMenuItem variant="destructive">Delete line</DropdownMenuItem>
+      <Alert tone="warn" variant="inset" role="status" />
+      {/* @ts-expect-error not an alert tone */}
+      <Alert tone="error" />
+      {/* @ts-expect-error not an alert variant */}
+      <Alert variant="toast" />
+      <Toolbar aria-label="Title page tools">
+        <ToolbarButton variant="ghost" size="icon-sm" aria-label="Smaller type">A−</ToolbarButton>
+        {/* @ts-expect-error an icon-only tool with no name */}
+        <ToolbarButton size="icon-sm">A−</ToolbarButton>
+        <ToolbarToggleGroup type="single" size="sm" aria-label="Align" onValueChange={(v) => v.trim()} />
+        {/* @ts-expect-error not a toggle group look */}
+        <ToolbarToggleGroup type="multiple" variant="outline" aria-label="Style" />
+      </Toolbar>
+      {/* @ts-expect-error a toolbar must be named */}
+      <Toolbar />
       <Combobox
         options={[{ value: 7, label: "Seven" }]}
         value={null}

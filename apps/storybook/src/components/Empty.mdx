@@ -1,0 +1,27 @@
+import { ArgTypes, Canvas, Meta, Primary } from "@storybook/addon-docs/blocks";
+import * as Stories from "./Empty.stories";
+
+<Meta of={Stories} />
+
+# Empty
+
+What a list or page shows when it has nothing yet: one quiet sentence in `muted-foreground`.
+
+<Primary />
+
+## Use
+
+- Where rows or cards would be. In a table, make the cell itself the Empty with `asChild`, spanning the row, so the table keeps its columns.
+- A link-style [Button](?path=/docs/components-button--docs) in the sentence can be the way to add the first one.
+- For a list that's empty because of a filter or search, say so ("No contact matches"), so it isn't read as no data at all.
+- Not for loading or errors: while reading, say "Reading the contacts…"; when reading fails, use an [Alert](?path=/docs/components-alert--docs).
+
+<Canvas of={Stories.InATable} />
+
+## Writing
+
+Say what will be here and how it gets here: "No purchase orders yet. Choose "New purchase order" to raise the first one." Not "No data" or "Nothing to show".
+
+## Props
+
+<ArgTypes of={Stories} />

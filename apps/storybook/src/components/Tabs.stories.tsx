@@ -82,6 +82,29 @@ export const Count: Story = {
   },
 };
 
+// A panel laid out with flex is still hidden while closed, even kept mounted.
+export const FlexPanels: Story = {
+  name: "Panels with a display",
+  render: () => (
+    <Tabs defaultValue="rates" className="w-96">
+      <TabsList aria-label="History">
+        <TabsTrigger value="rates">Rates</TabsTrigger>
+        <TabsTrigger value="savings">Over and under</TabsTrigger>
+      </TabsList>
+      <TabsContent value="rates" forceMount className="flex flex-col gap-2">
+        <Text variant="hint">What each line has cost, job by job.</Text>
+      </TabsContent>
+      <TabsContent value="savings" forceMount className="flex flex-col gap-2">
+        <Text variant="hint">Where jobs came in over or under their bid.</Text>
+      </TabsContent>
+    </Tabs>
+  ),
+  play: async ({ canvas }) => {
+    await expect(canvas.getByText("What each line has cost, job by job.")).toBeVisible();
+    await expect(canvas.getByText("Where jobs came in over or under their bid.")).not.toBeVisible();
+  },
+};
+
 export const Manual: Story = {
   name: "Opening on Enter",
   args: { activationMode: "manual" },

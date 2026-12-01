@@ -59,12 +59,15 @@ function TabsTrigger({ className, asChild, children, ...props }: TabsTriggerProp
 
 export type TabsContentProps = React.ComponentProps<typeof TabsPrimitive.Content>;
 
-/** A panel, labelled by its trigger. Closed panels are unmounted. */
+/**
+ * A panel, labelled by its trigger. Closed panels are unmounted, or hidden
+ * with `forceMount`, even when given a display class such as `flex`.
+ */
 function TabsContent({ className, ...props }: TabsContentProps) {
   return (
     <TabsPrimitive.Content
       data-slot="tabs-content"
-      className={cn("flex-1 rounded-control outline-none focus-visible:ring-3 focus-visible:ring-ring/50", className)}
+      className={cn("flex-1 rounded-control outline-none focus-visible:ring-3 focus-visible:ring-ring/50 data-[state=inactive]:hidden", className)}
       {...props}
     />
   );
