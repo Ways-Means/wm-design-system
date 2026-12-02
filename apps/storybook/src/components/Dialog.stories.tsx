@@ -197,3 +197,58 @@ export const FromState: Story = {
     await waitFor(() => expect(opener).toHaveFocus());
   },
 };
+
+// New budget: the form wraps the body and footer, so Enter in a field submits it.
+function NewBudget() {
+  const [open, setOpen] = useState(false);
+  const [created, setCreated] = useState("");
+  return (
+    <>
+      <Dialog open={open} onOpenChange={setOpen}>
+        <DialogTrigger asChild>
+          <Button variant="primary">New budget</Button>
+        </DialogTrigger>
+        <DialogContent aria-describedby={undefined}>
+          <DialogHeader>
+            <DialogTitle>New budget</DialogTitle>
+          </DialogHeader>
+          <form
+            className="flex min-h-0 flex-1 flex-col"
+            onSubmit={(e) => {
+              e.preventDefault();
+              setCreated(String(new FormData(e.currentTarget).get("name") || "Untitled budget"));
+              setOpen(false);
+            }}
+          >
+            <DialogBody>
+              <Field label="Budget name">
+                <Input name="name" placeholder="2701 Client, Project" />
+              </Field>
+            </DialogBody>
+            <DialogFooter>
+              <DialogClose asChild>
+                <Button type="button">Cancel</Button>
+              </DialogClose>
+              <Button variant="primary" type="submit">
+                Create budget
+              </Button>
+            </DialogFooter>
+          </form>
+        </DialogContent>
+      </Dialog>
+      {created && <p>Created {created}</p>}
+    </>
+  );
+}
+
+export const FormInside: Story = {
+  name: "Form in a dialog",
+  render: () => <NewBudget />,
+  play: async ({ canvas }) => {
+    await userEvent.click(canvas.getByRole("button", { name: "New budget" }));
+    const dialog = await screen.findByRole("dialog", { name: "New budget" });
+    await userEvent.type(screen.getByRole("textbox", { name: "Budget name" }), "2701 Harbor Coffee{Enter}");
+    await waitFor(() => expect(dialog).not.toBeInTheDocument());
+    await expect(canvas.getByText("Created 2701 Harbor Coffee")).toBeVisible();
+  },
+};

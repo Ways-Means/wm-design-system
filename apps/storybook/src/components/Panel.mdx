@@ -1,0 +1,28 @@
+import { ArgTypes, Canvas, Meta, Primary } from "@storybook/addon-docs/blocks";
+import * as Stories from "./Panel.stories";
+
+<Meta of={Stories} />
+
+# Panel
+
+A titled region beside the work: Fringes, Rates, Globals and Scenarios docked around a budget. A head with the title and its actions, and a body that scrolls.
+
+<Primary />
+
+## Parts
+
+- **Panel**: a `section`, named by its PanelTitle.
+- **PanelHeader**: `grip` shows a ⠿ and the move cursor, for a panel people can drag somewhere else. Where it can go and how it moves is the app's: pass your pointer handlers to the header.
+- **PanelTitle**: an `h2` (`asChild` for another level), in small capitals.
+- **PanelActions**: icon [Buttons](?path=/docs/components-button--docs) at the end of the head, each with an `aria-label`, such as "Hide Fringes".
+- **PanelBody**: the content, scrolling on its own.
+
+Panels side by side or stacked are sized with a [ResizeHandle](?path=/docs/components-resizehandle--docs).
+
+## Writing
+
+The title is a noun, in sentence case: "Fringes", "Scenarios". It shows in capitals; don't type them.
+
+## Props
+
+<ArgTypes of={Stories} />

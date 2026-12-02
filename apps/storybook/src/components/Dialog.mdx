@@ -32,6 +32,12 @@ A modal window for a task that needs the person's attention before they go on: s
 
 <Canvas of={Stories.WithCloseButton} />
 
+## A form in a dialog
+
+Put the `form` inside DialogContent, around DialogBody and DialogFooter, and make the primary action its `type="submit"` button. Enter in a field then submits, and Cancel is `type="button"` so it doesn't. There's no DialogForm component: a form is all it takes.
+
+<Canvas of={Stories.FormInside} />
+
 ## Keyboard and focus
 
 - Focus moves into the dialog when it opens and stays inside it: Tab cycles through its controls only.

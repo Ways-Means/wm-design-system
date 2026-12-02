@@ -29,8 +29,8 @@ Phase E of the-means#3 ends with its patterns: PageShell, DialogForm, SplitPanel
   - While it moves, the whole page shows the resize cursor and text isn't selected. The app sets no class.
 - **useResizeDrag:** the pointer part of ResizeHandle on its own (`onDelta`, `onEnd`), exported for a handle that isn't a separator, such as a table's column edges driven by a shared width store.
 - **Panel, PanelHeader, PanelTitle, PanelActions, PanelBody:** a titled region (`section`, named by its title) with a head and a scrolling body. PanelTitle is 12px, semibold, uppercase, tracked. PanelHeader takes an optional `grip` (shows ⠿ and the move cursor, for a panel that can be dragged); the dragging itself is the app's. PanelActions holds icon Buttons at the end of the head.
-- **Page, PageHeader, PageTitle, PageDescription, PageActions, PageBody:** a page of its own inside the app.
-  - PageHeader sticks to the top on `card` with a `border` rule under it, and wraps: a leading slot (for the app's back button), the title and description, and the actions at the end.
+- **Page, PageHeader, PageHeading, PageTitle, PageDescription, PageActions, PageBody:** a page of its own inside the app.
+  - PageHeader sticks to the top on `card` with a `border` rule under it, and wraps: a leading slot (for the app's back button), a PageHeading holding the title with the description under it, and the actions at the end.
   - PageTitle is an `h1` at `size.text.2xl`.
   - Page is a `main` named by its title.
   - Escape and scrolling stay in the app.

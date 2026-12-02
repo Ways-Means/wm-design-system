@@ -1,0 +1,44 @@
+import { ArgTypes, Canvas, Meta, Primary } from "@storybook/addon-docs/blocks";
+import * as Stories from "./ResizeHandle.stories";
+
+<Meta of={Stories} />
+
+# ResizeHandle
+
+A handle dragged to set one size: the width of a dock of panels, the share of a row two columns of windows take, the height of a window, a table column's width. It reports values in the app's own units; the app lays out with them and keeps them.
+
+<Primary />
+
+## Use
+
+- Controlled: give it `value`, `min` and `max`, and set the value from `onValueChange`. Keep it (on the device, say) in `onValueCommit`, which fires once when the pointer comes up and after each key.
+- `orientation="vertical"` sits between things side by side and sets a width; `horizontal` sets a height.
+- `reverse` when the value grows as the pointer moves left or up: a dock on the right, a panel below.
+- `scale` for sizes that aren't pixels: two columns sharing a row by weight pass the total weight over the row's width.
+- `defaultValue` is the usual size, put back by a double click or Enter.
+- `variant="line"` (the default) for edges and dividers: a 2px line that shows on hover, focus and drag. `variant="bar"` for the edge under a window, with a pill to grab. The window rounds its own corners.
+- For a handle that isn't a separator, `useResizeDrag` is the pointer part alone.
+
+<Canvas of={Stories.BetweenColumns} />
+
+<Canvas of={Stories.WindowBar} />
+
+## Writing
+
+Name it for what it sizes: "Width of the panels on the right", "Height of the Proposal window", "Width of Description". A tooltip can add how: "Drag, or use the arrow keys. Double-click for the usual size."
+
+## Keyboard
+
+Each handle is a Tab stop, a `separator` that reports its value, minimum and maximum.
+
+- The arrows along its axis move it the way the pointer would: Left and Right for a `vertical` handle, Up and Down for a `horizontal` one. Shift moves four times as far (`step`, 8 units by default).
+- Home and End go to `min` and `max`.
+- Enter puts back `defaultValue`.
+
+A table's column edges are a Tab stop each. Where that puts too many stops before the rows, give them `tabIndex={-1}` and offer the widths another way, such as a Columns menu. The Means is checking this in its QA (the-means#50).
+
+<Canvas of={Stories.ColumnEdge} />
+
+## Props
+
+<ArgTypes of={Stories} />

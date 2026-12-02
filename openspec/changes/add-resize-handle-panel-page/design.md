@@ -47,7 +47,7 @@ This change follows proposal.md. The Means' current looks, from `legacy.css` (la
 
 **Panel is a section named by its title.** Panel renders `section` with `aria-labelledby` to PanelTitle's generated id (an `h2` by default, `asChild` for another level). PanelHeader's `grip` shows a ⠿ (`aria-hidden`) and `cursor-move`, and passes its pointer handlers through, so `Docks.tsx` keeps its `startMove`. A pointer down on a button in the head isn't the start of a move; the app already checks that.
 
-**Page is a main named by its title.** Page renders `main` with `aria-labelledby` to PageTitle. PageHeader stacks on `z.sticky`. Its leading slot is any child before PageTitle's block; PageActions pushes itself to the end with `ml-auto`. PageBody has no max width, as The Means' list pages use the whole width.
+**Page is a main named by its title.** Page renders `main` with `aria-labelledby` to PageTitle. PageHeader stacks on `z.sticky`. Its leading slot is any child before PageHeading, which holds the title and description and takes the room left (`flex-[1_1_320px]`, as `.list-page-title` does), so PageActions sits at the end. PageHeading was added while building: without it the description can't sit under the title with the actions beside both. PageBody has no max width, as The Means' list pages use the whole width.
 
 **No preflight (The Means today):** PageTitle and PanelTitle set `m-0`; the handle sets `p-0 border-0` where it is a `div`.
 
@@ -55,4 +55,4 @@ This change follows proposal.md. The Means' current looks, from `legacy.css` (la
 
 - **The list title grows 2px.** → The Means' PR shows before and after. If it reads too large, PageTitle can take `text-xl` (17px) in a patch, without a spec change.
 - **Shift × 4 and Enter are conventions of this library.** → The ResizeHandle page documents them, and the handle's tooltip in The Means can say "Drag, or use the arrow keys".
-- **Column edges become Tab stops.** A budget table with a dozen columns adds a dozen stops in its header. → The Means' PR can keep column edges out of the Tab order (`tabIndex={-1}`) and offer the widths from the Columns menu instead, if the QA in #9 finds them in the way. The handle allows it; the spec says a handle is focusable unless the app opts out.
+- **Column edges become Tab stops.** A budget table with a dozen columns adds a dozen stops in its header. Decided: they ship as Tab stops, and whether that's in the way is checked in the-means#50. → If it is, The Means takes them out of the Tab order (`tabIndex={-1}`) and offers the widths from the Columns menu instead. The handle allows it; the spec says a handle is focusable unless the app opts out.
