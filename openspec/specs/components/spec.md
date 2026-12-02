@@ -72,6 +72,9 @@ The package SHALL contain:
 - **Empty:** a sentence saying a list or page has nothing yet, in `muted-foreground` at body size with 12px padding. Renders a `p`, or its child with `asChild` (such as a table cell spanning the row).
 - **Card**, **CardHeader**, **CardTitle**, **CardDescription**, **CardContent** and **CardFooter:** a surface on `card` with a `border` edge and `radius.lg`. Supports `asChild`. A Card containing a checked RadioGroupItem or Checkbox SHALL show as chosen, with a `ring` edge on `accent`, without the app setting any state on the Card.
 - **Toolbar**, **ToolbarButton**, **ToolbarToggleGroup**, **ToolbarToggleItem** and **ToolbarSeparator** (Radix): a named row of tools on `card` with a `border` edge and `radius.panel`, wrapping when narrow. ToolbarButton takes Button's `variant` and `size`. ToolbarToggleGroup takes ToggleGroup's `type`, `variant` (default `segmented`) and `size`, and a `single` group can't be emptied. A button or toggle item named by `aria-label` shows that name in a Tooltip.
+- **ResizeHandle:** sets one size in the app's units. `orientation` `vertical` (between things side by side; sets a width) or `horizontal` (between things one above another; sets a height). `value`, `min`, `max`, `step` (default 8, Shift × 4), `scale` (units per pixel, default 1), `reverse` (the value grows as the pointer moves left or up), `defaultValue` (restored by a double click or Enter), `onValueChange` while it moves and `onValueCommit` when it stops. `variant` `line` (default: a 2px line in `ring`, shown on hover, focus and drag; focus also shows a `ring` outline) or `bar` (a 12px bar on `card` with a `border` rule above and a pill in `border-strong`, `ring` on hover and focus). While it is dragged, the whole page shows the resize cursor and no text is selected. `useResizeDrag` (the pointer part alone, reporting the pixel delta from the start) is exported too.
+- **Panel**, **PanelHeader**, **PanelTitle**, **PanelActions** and **PanelBody:** a titled region with a head and a scrolling body. PanelTitle is 12px, semibold, uppercase and tracked. PanelHeader takes `grip`, which shows a ⠿ and the move cursor; moving the panel is the app's.
+- **Page**, **PageHeader**, **PageHeading**, **PageTitle**, **PageDescription**, **PageActions** and **PageBody:** a page of its own inside an app. PageHeader sticks to the top on `z.sticky`, on `card` with a `border` rule under it, and wraps, with the actions at the end. PageHeading holds PageTitle, an `h1` at `size.text.2xl`, with PageDescription under it.
 
 #### Scenario: The quiet default button
 - **WHEN** `<Button>Save draft</Button>` is rendered in means light
@@ -141,8 +144,24 @@ The package SHALL contain:
 - **WHEN** a TabsContent with `className="flex"` belongs to a trigger that isn't chosen
 - **THEN** the panel is not displayed
 
+#### Scenario: A dock widened by dragging
+- **WHEN** a `reverse` ResizeHandle with `value={300}` and `max={320}` is dragged 40px to the left
+- **THEN** `onValueChange` reports values up to 320 and no further, and `onValueCommit` reports 320 once, when the pointer is released
+
+#### Scenario: A share of a row
+- **WHEN** a `vertical` ResizeHandle with `value={1}` and `scale={0.01}` is dragged 20px to the right
+- **THEN** it reports 1.2
+
+#### Scenario: A panel named by its title
+- **WHEN** a Panel titled "Fringes" is rendered
+- **THEN** it is a region whose accessible name is "Fringes"
+
+#### Scenario: A page's head stays
+- **WHEN** a Page titled "Vendors" has a body taller than the window and the body is scrolled
+- **THEN** the Page is a `main` named "Vendors", and its PageHeader stays at the top
+
 ### Requirement: Accessible by default
-Interactive components SHALL be keyboard operable and show a visible focus ring on `color.ring`. Field SHALL connect its label, hint and error to its control. Tabs SHALL connect each panel to its trigger, so the panel is labelled by the trigger. The list and a ToggleGroup SHALL each be one Tab stop, with the arrow keys moving within them. A ToggleGroup SHALL take an accessible name (`aria-label` or `aria-labelledby`). A `multiple` ToggleGroup SHALL be a `group`, not a `toolbar`, and a Toggle and its items SHALL expose their state as pressed. A `single` ToggleGroup SHALL be exposed as a radio group whose chosen item is checked. An Alert SHALL be `role="alert"` when its tone is `destructive` or `warn` and `role="status"` otherwise, unless the app passes a `role`. A Toolbar SHALL take an accessible name and be one Tab stop: the left and right arrow keys move through all its buttons and toggle items across its groups, Home and End go to the first and last, and a toggle group inside it SHALL be a `group` rather than a nested `toolbar` or `radiogroup`. Icon-only buttons, icon-only Toggles and icon-only ToolbarButtons SHALL require an accessible name (`aria-label`) in their props type. Every story SHALL pass the axe accessibility checks Storybook runs, in The Means' light and dark appearances. (Other themes keep values their sources chose, such as the site's faint link grey, and are not held to contrast here.)
+Interactive components SHALL be keyboard operable and show a visible focus ring on `color.ring`. Field SHALL connect its label, hint and error to its control. Tabs SHALL connect each panel to its trigger, so the panel is labelled by the trigger. The list and a ToggleGroup SHALL each be one Tab stop, with the arrow keys moving within them. A ToggleGroup SHALL take an accessible name (`aria-label` or `aria-labelledby`). A `multiple` ToggleGroup SHALL be a `group`, not a `toolbar`, and a Toggle and its items SHALL expose their state as pressed. A `single` ToggleGroup SHALL be exposed as a radio group whose chosen item is checked. An Alert SHALL be `role="alert"` when its tone is `destructive` or `warn` and `role="status"` otherwise, unless the app passes a `role`. A Toolbar SHALL take an accessible name and be one Tab stop: the left and right arrow keys move through all its buttons and toggle items across its groups, Home and End go to the first and last, and a toggle group inside it SHALL be a `group` rather than a nested `toolbar` or `radiogroup`. A ResizeHandle SHALL be a `separator` with `aria-orientation`, reporting `aria-valuenow`, `aria-valuemin` and `aria-valuemax`, and SHALL require an accessible name (`aria-label`) in its props type. It SHALL be a Tab stop unless the app gives it `tabIndex={-1}`; the arrow keys along its axis step its value (Shift four times as far), Home and End go to `min` and `max`, and Enter restores `defaultValue`. A Panel SHALL be a region and a Page a `main`, each named by its title. Icon-only buttons, icon-only Toggles and icon-only ToolbarButtons SHALL require an accessible name (`aria-label`) in their props type. Every story SHALL pass the axe accessibility checks Storybook runs, in The Means' light and dark appearances. (Other themes keep values their sources chose, such as the site's faint link grey, and are not held to contrast here.)
 
 #### Scenario: Field wiring
 - **WHEN** a Field with label "Vendor", hint "As it appears on the invoice" and an error is rendered
@@ -163,6 +182,10 @@ Interactive components SHALL be keyboard operable and show a visible focus ring 
 #### Scenario: A multiple group is a group
 - **WHEN** a `type="multiple"` ToggleGroup named "Text style" is rendered outside a Toolbar
 - **THEN** its role is `group` and its name is "Text style", and its items report `aria-pressed`
+
+#### Scenario: Resizing from the keyboard
+- **WHEN** focus is on a `horizontal` ResizeHandle named "Height of the Proposal window" with `value={400}`, `min={200}`, `max={900}`, `defaultValue={480}`, and the down arrow, Shift+down arrow, End and Enter are pressed in turn
+- **THEN** its `aria-valuenow` is 408, then 440, then 900, then 480
 
 ### Requirement: Overlay behaviour
 Every overlay component SHALL render in a portal at the end of the document, so no ancestor's overflow or stacking clips it. Menus, popovers, tooltips and comboboxes SHALL stack on `z.popover` and dialogs on `z.modal`, so an overlay opened inside a dialog draws above it. When an overlay opens, focus SHALL move into it; a modal SHALL keep focus inside itself, set `aria-modal`, and stop the page behind it from scrolling. Escape SHALL close only the topmost open overlay. On close, focus SHALL return to the element that opened it. Every overlay SHALL be openable and usable from the keyboard alone, and each component's stories SHALL check this with interaction tests.
