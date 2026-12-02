@@ -103,3 +103,50 @@ export const SingleKeepsItsChoice: Story = {
     await expect(center).toHaveAttribute("aria-checked", "true");
   },
 };
+
+// With no cell chosen, the cell tools are all disabled: the toolbar is no Tab
+// stop until one is enabled, and a disabled tool is passed over by the arrows.
+export const NothingToActOn: Story = {
+  name: "Disabled tools",
+  render: () => (
+    <div className="grid gap-3">
+      <Toolbar aria-label="Tools for the chosen cells">
+        <ToolbarToggleGroup type="multiple" aria-label="Type style" disabled>
+          <ToolbarToggleItem value="bold" aria-label="Bold" className="font-bold">
+            B
+          </ToolbarToggleItem>
+          <ToolbarToggleItem value="italic" aria-label="Italic" className="italic">
+            I
+          </ToolbarToggleItem>
+        </ToolbarToggleGroup>
+        <ToolbarButton variant="ghost" size="icon-sm" aria-label="Smaller type" disabled>
+          <AArrowDown />
+        </ToolbarButton>
+      </Toolbar>
+      <Toolbar aria-label="Tools for the page">
+        <ToolbarToggleGroup type="single" aria-label="Alignment" defaultValue="left">
+          <ToolbarToggleItem value="left">Left</ToolbarToggleItem>
+          <ToolbarToggleItem value="center" disabled>
+            Center
+          </ToolbarToggleItem>
+          <ToolbarToggleItem value="right">Right</ToolbarToggleItem>
+        </ToolbarToggleGroup>
+      </Toolbar>
+      <button type="button" className="w-fit">
+        After
+      </button>
+    </div>
+  ),
+  play: async ({ canvas }) => {
+    // The first toolbar has nothing to focus, so Tab passes it.
+    await userEvent.tab();
+    const left = canvas.getByRole("radio", { name: "Left" });
+    await expect(left).toHaveFocus();
+    await expect(canvas.getByRole("toolbar", { name: "Tools for the chosen cells" })).toHaveAttribute("tabindex", "-1");
+    // Right passes over the disabled Center.
+    await press("ArrowRight");
+    await waitFor(() => expect(canvas.getByRole("radio", { name: "Right" })).toHaveFocus());
+    await userEvent.tab();
+    await expect(canvas.getByRole("button", { name: "After" })).toHaveFocus();
+  },
+};

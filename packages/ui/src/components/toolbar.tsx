@@ -1,5 +1,5 @@
 import * as React from "react";
-import { Toolbar as ToolbarPrimitive } from "radix-ui";
+import { ToggleGroup as ToggleGroupPrimitive, Toolbar as ToolbarPrimitive } from "radix-ui";
 import { cn } from "../lib/cn";
 import { segmentedItemVariants, segmentedListVariants, type SegmentedSize } from "../lib/segmented";
 import { Button, type ButtonProps } from "./button";
@@ -48,21 +48,21 @@ export type ToolbarButtonProps = ButtonProps;
 function ToolbarButton(props: ToolbarButtonProps) {
   return (
     <Named label={props["aria-label"]}>
-      <ToolbarPrimitive.Button asChild>
+      <ToolbarPrimitive.Button asChild disabled={props.disabled}>
         <Button {...props} />
       </ToolbarPrimitive.Button>
     </Named>
   );
 }
 
-const ToolbarGroupContext = React.createContext<{ variant: ToggleGroupVariant; size: SegmentedSize }>({
+const ToolbarGroupContext = React.createContext<{ variant: ToggleGroupVariant; size: SegmentedSize; disabled?: boolean }>({
   variant: "segmented",
   size: "md",
 });
 
-type GroupRootProps = React.ComponentProps<typeof ToolbarPrimitive.ToggleGroup>;
-type SingleGroupProps = Extract<GroupRootProps, { type: "single" }>;
-type MultipleGroupProps = Extract<GroupRootProps, { type: "multiple" }>;
+type GroupRootProps = React.ComponentProps<typeof ToggleGroupPrimitive.Root>;
+type SingleGroupProps = Omit<Extract<GroupRootProps, { type: "single" }>, "rovingFocus">;
+type MultipleGroupProps = Omit<Extract<GroupRootProps, { type: "multiple" }>, "rovingFocus">;
 
 export type ToolbarToggleGroupProps = (SingleGroupProps | MultipleGroupProps) & {
   /** `segmented` (default): the pill track, as Tabs. `ghost`: Toggle's look. */
@@ -95,7 +95,12 @@ function ToolbarToggleGroup({
       className,
     ),
   };
-  const items = <ToolbarGroupContext.Provider value={{ variant, size }}>{children}</ToolbarGroupContext.Provider>;
+  const items = (
+    <ToolbarGroupContext.Provider value={{ variant, size, disabled: props.disabled }}>{children}</ToolbarGroupContext.Provider>
+  );
+  // Radix's Toolbar.ToggleGroup and ToggleItem, rebuilt from the same parts:
+  // its ToggleItem doesn't tell the toolbar when it's disabled, so a toolbar
+  // whose tools were all disabled stayed a Tab stop with no tool to focus.
   if (props.type === "single") {
     return (
       <SingleGroup {...props} {...look}>
@@ -104,17 +109,18 @@ function ToolbarToggleGroup({
     );
   }
   return (
-    <ToolbarPrimitive.ToggleGroup {...props} {...look}>
+    <ToggleGroupPrimitive.Root data-orientation="horizontal" {...props} {...look} rovingFocus={false}>
       {items}
-    </ToolbarPrimitive.ToggleGroup>
+    </ToggleGroupPrimitive.Root>
   );
 }
 
 function SingleGroup({ value, defaultValue, onValueChange, ...props }: SingleGroupProps) {
-  return <ToolbarPrimitive.ToggleGroup {...props} {...useRequiredValue(value, defaultValue, onValueChange)} />;
+  const required = useRequiredValue(value, defaultValue, onValueChange);
+  return <ToggleGroupPrimitive.Root data-orientation="horizontal" {...props} {...required} rovingFocus={false} />;
 }
 
-export type ToolbarToggleItemProps = React.ComponentProps<typeof ToolbarPrimitive.ToggleItem>;
+export type ToolbarToggleItemProps = React.ComponentProps<typeof ToggleGroupPrimitive.Item>;
 
 // A Tooltip's trigger sets its own data-state over the item's, so the on look
 // is keyed to aria-pressed (multiple) and aria-checked (single) here.
@@ -126,18 +132,21 @@ const onLook = {
 
 /** One toggle in a ToolbarToggleGroup; its look comes from the group. Named by `aria-label` (a symbol such as "B"), it shows that name in a Tooltip. */
 function ToolbarToggleItem({ className, ...props }: ToolbarToggleItemProps) {
-  const { variant, size } = React.useContext(ToolbarGroupContext);
+  const { variant, size, disabled } = React.useContext(ToolbarGroupContext);
   return (
     <Named label={props["aria-label"]}>
-      <ToolbarPrimitive.ToggleItem
-        data-slot="toolbar-toggle-item"
-        className={cn(
-          variant === "segmented" ? segmentedItemVariants({ size }) : toggleVariants({ size }),
-          onLook[variant],
-          className,
-        )}
-        {...props}
-      />
+      {/* Toolbar.Button puts the item in the toolbar's arrow-key order, skipping it when disabled. */}
+      <ToolbarPrimitive.Button asChild disabled={disabled || props.disabled}>
+        <ToggleGroupPrimitive.Item
+          data-slot="toolbar-toggle-item"
+          className={cn(
+            variant === "segmented" ? segmentedItemVariants({ size }) : toggleVariants({ size }),
+            onLook[variant],
+            className,
+          )}
+          {...props}
+        />
+      </ToolbarPrimitive.Button>
     </Named>
   );
 }
