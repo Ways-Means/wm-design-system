@@ -10,6 +10,7 @@ import {
   DropdownMenuItem,
   Num,
   RadioGroup,
+  ResizeHandle,
   TabsList,
   Toggle,
   ToggleGroup,
@@ -43,6 +44,13 @@ export function typeChecks() {
       <ToggleGroup type="multiple" aria-label="Style" onValueChange={(v) => v.join()} />
       {/* @ts-expect-error not a toggle group look */}
       <ToggleGroup type="single" variant="outline" aria-label="Align" />
+      <ResizeHandle aria-label="Width of the panels on the right" value={460} min={220} max={900} reverse />
+      {/* @ts-expect-error a resize handle with no name */}
+      <ResizeHandle value={460} min={220} max={900} />
+      {/* @ts-expect-error a resize handle with no range */}
+      <ResizeHandle aria-label="Width" value={460} />
+      {/* @ts-expect-error not a resize handle look */}
+      <ResizeHandle aria-label="Width" value={460} min={220} max={900} variant="dots" />
       <TabsList size="sm" />
       {/* @ts-expect-error not a tabs size */}
       <TabsList size="lg" />

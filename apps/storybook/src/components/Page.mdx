@@ -1,0 +1,29 @@
+import { ArgTypes, Canvas, Meta, Primary } from "@storybook/addon-docs/blocks";
+import * as Stories from "./Page.stories";
+
+<Meta of={Stories} />
+
+# Page
+
+A page of its own inside the app, such as the company's vendors or contacts, in place of the start page. Its header stays at the top while the body scrolls.
+
+<Primary />
+
+## Parts
+
+- **Page**: a `main`, named by its PageTitle. It scrolls.
+- **PageHeader**: on `card` with a rule under it. In order: the way back (a ghost [Button](?path=/docs/components-button--docs) such as "‹ Budgets"), a PageHeading, and PageActions. It wraps on a narrow window.
+- **PageHeading**: holds the **PageTitle** (`h1`, `size.text.2xl`) and a **PageDescription** under it.
+- **PageActions**: the page's buttons, the primary one last.
+- **PageBody**: the content, 12px between its parts.
+
+Closing the page (the back button, Escape, the browser's Back) and where it scrolls to when it opens are the app's.
+
+## Writing
+
+- The title names the list: "Vendors", "People and access".
+- The description says what's in it and where it comes from, in a sentence: "Everyone the company pays. A vendor added in a budget's purchase orders shows here."
+
+## Props
+
+<ArgTypes of={Stories} />

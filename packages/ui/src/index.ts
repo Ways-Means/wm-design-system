@@ -90,6 +90,34 @@ export {
   type NativeSelectProps,
 } from "./components/native-select";
 export { Num, numVariants, type NumProps, type NumTone } from "./components/num";
+export {
+  Page,
+  PageActions,
+  PageBody,
+  PageDescription,
+  PageHeader,
+  PageHeading,
+  PageTitle,
+  type PageActionsProps,
+  type PageBodyProps,
+  type PageDescriptionProps,
+  type PageHeaderProps,
+  type PageHeadingProps,
+  type PageProps,
+  type PageTitleProps,
+} from "./components/page";
+export {
+  Panel,
+  PanelActions,
+  PanelBody,
+  PanelHeader,
+  PanelTitle,
+  type PanelActionsProps,
+  type PanelBodyProps,
+  type PanelHeaderProps,
+  type PanelProps,
+  type PanelTitleProps,
+} from "./components/panel";
 export * from "./components/popover";
 export {
   RadioGroup,
@@ -98,6 +126,7 @@ export {
   type RadioGroupItemProps,
   type RadioGroupProps,
 } from "./components/radio-group";
+export { ResizeHandle, resizeHandleVariants, type ResizeHandleProps } from "./components/resize-handle";
 export { Separator, type SeparatorProps } from "./components/separator";
 export {
   Tabs,
@@ -132,4 +161,5 @@ export {
   type ToolbarToggleItemProps,
 } from "./components/toolbar";
 export * from "./components/tooltip";
+export { useResizeDrag, type ResizeAxis, type ResizeDragOptions } from "./lib/resize";
 export { segmentedItemVariants, segmentedLabel, segmentedListVariants, type SegmentedSize } from "./lib/segmented";

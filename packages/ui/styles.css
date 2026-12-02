@@ -50,3 +50,16 @@
     animation: wm-pop-out var(--wm-motion-duration-fast) var(--wm-motion-ease);
   }
 }
+
+/* While a resize handle is dragged (useResizeDrag), the resize cursor shows
+   wherever the pointer goes, and no text is selected on the way. */
+html[data-wm-resizing="x"],
+html[data-wm-resizing="x"] * {
+  cursor: col-resize !important;
+  user-select: none;
+}
+html[data-wm-resizing="y"],
+html[data-wm-resizing="y"] * {
+  cursor: row-resize !important;
+  user-select: none;
+}
