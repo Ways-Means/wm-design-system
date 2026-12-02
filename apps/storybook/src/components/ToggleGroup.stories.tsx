@@ -78,6 +78,9 @@ export const Multiple: Story = {
     </ToggleGroup>
   ),
   play: async ({ canvas }) => {
+    // Radix makes a multiple group a toolbar; ours is a group.
+    await expect(canvas.getByRole("group", { name: "Text style" })).toBeInTheDocument();
+    await expect(canvas.queryByRole("toolbar")).toBeNull();
     const bold = canvas.getByRole("button", { name: "Bold" });
     const italic = canvas.getByRole("button", { name: "Italic" });
     await userEvent.click(bold);
