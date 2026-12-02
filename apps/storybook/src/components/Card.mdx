@@ -1,0 +1,34 @@
+import { ArgTypes, Canvas, Meta, Primary } from "@storybook/addon-docs/blocks";
+import * as Stories from "./Card.stories";
+
+<Meta of={Stories} />
+
+# Card
+
+A surface that holds one thing: a budget, a template, a person. On `card`, with a `border` edge.
+
+<Primary />
+
+## A choice of cards
+
+When each option needs a line of explanation, make each card a `label` (with `asChild`) around a [RadioGroupItem](?path=/docs/components-radiogroup--docs), or a [Checkbox](?path=/docs/components-checkbox--docs) for several. The whole card checks its control, and the card shows itself chosen while the control is checked, so there's no state to set on the Card.
+
+<Canvas of={Stories.Choice} />
+
+## Use
+
+- **CardHeader** holds a **CardTitle** and an optional **CardDescription**. **CardContent** holds the rest, and **CardFooter** its actions, at the end.
+- Don't make a Card itself clickable to open something: put a Button or link in it, so it has a name and a keyboard stop.
+- A list of many similar things reads better as a table or list than as a wall of cards.
+
+## Writing
+
+The title is the thing's own name. The description says what tells it apart from its neighbours.
+
+## Accessibility
+
+A choice card is named by everything in its label, so keep the title first and the description short. Focus shows on the radio or checkbox inside.
+
+## Props
+
+<ArgTypes of={Stories} />
