@@ -8,6 +8,7 @@ import {
   Combobox,
   DialogContent,
   DropdownMenuItem,
+  NativeSelect,
   Num,
   RadioGroup,
   ResizeHandle,
@@ -51,6 +52,11 @@ export function typeChecks() {
       <ResizeHandle aria-label="Width" value={460} />
       {/* @ts-expect-error not a resize handle look */}
       <ResizeHandle aria-label="Width" value={460} min={220} max={900} variant="dots" />
+      <NativeSelect size="sm" variant="track" aria-label="Size" />
+      {/* @ts-expect-error the select's own list-box size is not a prop */}
+      <NativeSelect size={4} aria-label="Size" />
+      {/* @ts-expect-error not a select look */}
+      <NativeSelect variant="ghost" aria-label="Size" />
       <TabsList size="sm" />
       {/* @ts-expect-error not a tabs size */}
       <TabsList size="lg" />
