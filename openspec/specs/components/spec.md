@@ -65,9 +65,13 @@ The package SHALL contain:
 - **Command:** a list filtered by typing, with groups, an empty state and keyboard selection.
 - **Combobox:** picks one value from a long list: a trigger showing the current value, opening a Popover that holds a Command. Typed over its options' value type. Takes `bordered` for its Popover.
 - **Menubar:** a horizontal bar of menus with the same item kinds as DropdownMenu, and the same optional `bordered` edge, moving between menus with the arrow keys.
-- **Tabs**, **TabsList**, **TabsTrigger** and **TabsContent** (Radix): each trigger shows its own panel. The list is a track on `secondary` with `radius.lg`. The chosen trigger is on `card` with `shadow.raised`, and the others are transparent and `foreground`. A chosen trigger keeps the same weight as the others. `size` is `md` (default) or `sm`. `activationMode` is `automatic` (default), which opens a panel as the arrow keys reach its trigger, or `manual`, which waits for Enter or Space. A list given full width spreads its triggers evenly.
+- **Tabs**, **TabsList**, **TabsTrigger** and **TabsContent** (Radix): each trigger shows its own panel. The list is a track on `secondary` with `radius.lg`. The chosen trigger is on `card` with `shadow.raised`, and the others are transparent and `foreground`. A chosen trigger keeps the same weight as the others. `size` is `md` (default) or `sm`. `activationMode` is `automatic` (default), which opens a panel as the arrow keys reach its trigger, or `manual`, which waits for Enter or Space. A list given full width spreads its triggers evenly. A closed panel SHALL NOT be displayed, whatever display classes the app gives it.
 - **Toggle** (Radix): one on/off button with Button's `ghost` look and sizes, on `accent` with `accent-foreground` when on.
 - **ToggleGroup** and **ToggleGroupItem** (Radix): `type` is `single` (one item chosen, and choosing it again keeps it chosen) or `multiple` (each item on or off). `variant` is `segmented` (default), which uses Tabs' track and chosen look, or `ghost`, which uses Toggle's look. `size` is `md` (default) or `sm`.
+- **Alert**, **AlertTitle**, **AlertDescription** and **AlertActions**: a message about a place. `tone` is `info` (`accent` / `accent-foreground`), `warn` (`warn-wash` / `warn`), `destructive` (`destructive-wash` / `destructive`) or `neutral` (`secondary` / `foreground`). `variant` is `band` (default: edge to edge with a `border` rule under it) or `inset` (`radius.md`, no rule). The description wraps and the actions move below it when the line is too narrow. A `default` Button inside an Alert has no fill and a `currentColor` edge, in the Alert's text colour; other Button variants keep their look.
+- **Empty:** a sentence saying a list or page has nothing yet, in `muted-foreground` at body size with 12px padding. Renders a `p`, or its child with `asChild` (such as a table cell spanning the row).
+- **Card**, **CardHeader**, **CardTitle**, **CardDescription**, **CardContent** and **CardFooter:** a surface on `card` with a `border` edge and `radius.lg`. Supports `asChild`. A Card containing a checked RadioGroupItem or Checkbox SHALL show as chosen, with a `ring` edge on `accent`, without the app setting any state on the Card.
+- **Toolbar**, **ToolbarButton**, **ToolbarToggleGroup**, **ToolbarToggleItem** and **ToolbarSeparator** (Radix): a named row of tools on `card` with a `border` edge and `radius.panel`, wrapping when narrow. ToolbarButton takes Button's `variant` and `size`. ToolbarToggleGroup takes ToggleGroup's `type`, `variant` (default `segmented`) and `size`, and a `single` group can't be emptied. A button or toggle item named by `aria-label` shows that name in a Tooltip.
 
 #### Scenario: The quiet default button
 - **WHEN** `<Button>Save draft</Button>` is rendered in means light
@@ -117,8 +121,28 @@ The package SHALL contain:
 - **WHEN** Bold and Italic are clicked in a `type="multiple"` ToggleGroup
 - **THEN** both report `aria-pressed="true"`, and clicking Bold again turns only Bold off
 
+#### Scenario: A failed save
+- **WHEN** `<Alert tone="destructive">` with the description "This budget is not being saved on The Means." and a `default` Button "Try again" is rendered in means light
+- **THEN** its role is `alert`, its background is `var(--wm-destructive-wash)`, its text `var(--wm-destructive)`, and the button has no fill and a 1px edge in that colour
+
+#### Scenario: A note
+- **WHEN** `<Alert tone="info">` is rendered without a `role`
+- **THEN** its role is `status`
+
+#### Scenario: Nothing yet, in a table
+- **WHEN** `<Empty asChild><td colSpan={9}>No purchase orders yet.</td></Empty>` is rendered in a table row
+- **THEN** the cell spans nine columns and its text is `var(--wm-muted-foreground)`
+
+#### Scenario: A chosen card
+- **WHEN** two Cards each wrap a RadioGroupItem of one RadioGroup as `label`s, and the second card is clicked
+- **THEN** the second item is checked and that Card has a `var(--wm-ring)` edge on `var(--wm-accent)`, and the first Card has neither
+
+#### Scenario: A closed panel with a display class
+- **WHEN** a TabsContent with `className="flex"` belongs to a trigger that isn't chosen
+- **THEN** the panel is not displayed
+
 ### Requirement: Accessible by default
-Interactive components SHALL be keyboard operable and show a visible focus ring on `color.ring`. Field SHALL connect its label, hint and error to its control. Tabs SHALL connect each panel to its trigger, so the panel is labelled by the trigger. The list and a ToggleGroup SHALL each be one Tab stop, with the arrow keys moving within them. A ToggleGroup SHALL take an accessible name (`aria-label` or `aria-labelledby`). A Toggle and the items of a `multiple` ToggleGroup SHALL expose their state as pressed. A `single` ToggleGroup SHALL be exposed as a radio group whose chosen item is checked. Icon-only buttons and icon-only Toggles SHALL require an accessible name (`aria-label`) in their props type. Every story SHALL pass the axe accessibility checks Storybook runs, in The Means' light and dark appearances. (Other themes keep values their sources chose, such as the site's faint link grey, and are not held to contrast here.)
+Interactive components SHALL be keyboard operable and show a visible focus ring on `color.ring`. Field SHALL connect its label, hint and error to its control. Tabs SHALL connect each panel to its trigger, so the panel is labelled by the trigger. The list and a ToggleGroup SHALL each be one Tab stop, with the arrow keys moving within them. A ToggleGroup SHALL take an accessible name (`aria-label` or `aria-labelledby`). A Toggle and the items of a `multiple` ToggleGroup SHALL expose their state as pressed. A `single` ToggleGroup SHALL be exposed as a radio group whose chosen item is checked. An Alert SHALL be `role="alert"` when its tone is `destructive` or `warn` and `role="status"` otherwise, unless the app passes a `role`. A Toolbar SHALL take an accessible name and be one Tab stop: the left and right arrow keys move through all its buttons and toggle items across its groups, Home and End go to the first and last, and a toggle group inside it SHALL be a `group` rather than a nested `toolbar` or `radiogroup`. Icon-only buttons, icon-only Toggles and icon-only ToolbarButtons SHALL require an accessible name (`aria-label`) in their props type. Every story SHALL pass the axe accessibility checks Storybook runs, in The Means' light and dark appearances. (Other themes keep values their sources chose, such as the site's faint link grey, and are not held to contrast here.)
 
 #### Scenario: Field wiring
 - **WHEN** a Field with label "Vendor", hint "As it appears on the invoice" and an error is rendered
@@ -131,6 +155,10 @@ Interactive components SHALL be keyboard operable and show a visible focus ring 
 #### Scenario: A panel named by its tab
 - **WHEN** a Tabs with a "Rates" trigger is showing that trigger's panel
 - **THEN** the panel's role is `tabpanel` and its accessible name is "Rates"
+
+#### Scenario: Moving through a toolbar
+- **WHEN** focus is on the last item of a Toolbar's first ToolbarToggleGroup and the right arrow is pressed
+- **THEN** focus moves to the first item of the next group or button, and one Tab from it leaves the toolbar
 
 ### Requirement: Overlay behaviour
 Every overlay component SHALL render in a portal at the end of the document, so no ancestor's overflow or stacking clips it. Menus, popovers, tooltips and comboboxes SHALL stack on `z.popover` and dialogs on `z.modal`, so an overlay opened inside a dialog draws above it. When an overlay opens, focus SHALL move into it; a modal SHALL keep focus inside itself, set `aria-modal`, and stop the page behind it from scrolling. Escape SHALL close only the topmost open overlay. On close, focus SHALL return to the element that opened it. Every overlay SHALL be openable and usable from the keyboard alone, and each component's stories SHALL check this with interaction tests.
