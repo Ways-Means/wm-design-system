@@ -1,0 +1,188 @@
+import * as React from "react";
+import { cva } from "class-variance-authority";
+import { cn } from "../lib/cn";
+
+export type TableProps = React.ComponentProps<"table">;
+
+/**
+ * A table with collapsed borders and tabular figures. It has no scrolling
+ * wrapper, so its header sticks to the window it is in; wrap it in
+ * TableScroll only when it scrolls sideways on its own. Name it with a
+ * TableCaption or `aria-label`.
+ */
+function Table({ className, ...props }: TableProps) {
+  return (
+    <table
+      data-slot="table"
+      className={cn("w-full border-collapse text-body text-foreground tabular-nums", className)}
+      {...props}
+    />
+  );
+}
+
+export type TableScrollProps = Omit<React.ComponentProps<"div">, "aria-label"> & {
+  /** What scrolls: "A Pre-Pro & Wrap Crew, its lines". */
+  "aria-label": string;
+};
+
+/**
+ * Scrolls a wide table sideways. Its header then sticks to this, not the
+ * window. It is a named region and a Tab stop, so the keyboard can scroll it
+ * when nothing inside can take focus.
+ */
+function TableScroll({ className, tabIndex = 0, ...props }: TableScrollProps) {
+  return (
+    <div
+      data-slot="table-scroll"
+      role="region"
+      tabIndex={tabIndex}
+      className={cn(
+        "relative w-full overflow-x-auto rounded-control outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
+        className,
+      )}
+      {...props}
+    />
+  );
+}
+
+export type TableHeaderProps = React.ComponentProps<"thead">;
+
+function TableHeader({ className, ...props }: TableHeaderProps) {
+  return <thead data-slot="table-header" className={cn(className)} {...props} />;
+}
+
+export type TableBodyProps = React.ComponentProps<"tbody">;
+
+function TableBody({ className, ...props }: TableBodyProps) {
+  return <tbody data-slot="table-body" className={cn(className)} {...props} />;
+}
+
+export type TableFooterProps = React.ComponentProps<"tfoot">;
+
+function TableFooter({ className, ...props }: TableFooterProps) {
+  return <tfoot data-slot="table-footer" className={cn("font-semibold", className)} {...props} />;
+}
+
+// A row's look reaches its cells, so an app sets it once per row.
+const tableRowVariants = cva("", {
+  variants: {
+    variant: {
+      default: "",
+      heading:
+        "[&>td]:bg-transparent [&>td]:pt-2 [&>td]:text-[length:var(--wm-size-text-xs)] [&>td]:font-semibold [&>td]:tracking-[0.06em] [&>td]:text-muted-foreground",
+      total:
+        "[&>td]:border-t [&>td]:border-border-strong [&>td]:font-semibold [&>th]:border-t [&>th]:border-border-strong",
+      detail: "[&>td]:h-auto [&>td]:p-0 [&>td]:whitespace-normal",
+    },
+    selected: {
+      true: "[&>td]:bg-accent",
+      false: "",
+    },
+    interactive: {
+      true: "cursor-pointer hover:[&>td]:bg-accent",
+      false: "",
+    },
+  },
+  defaultVariants: { variant: "default", selected: false, interactive: false },
+});
+
+export type TableRowProps = React.ComponentProps<"tr"> & {
+  /** `heading` names the rows under it; `total` sums them; `detail` holds an opened row's contents. */
+  variant?: "default" | "heading" | "total" | "detail";
+  /** The row is open or chosen. */
+  selected?: boolean;
+  /** The row opens when clicked. Put a button or link in it too, for the keyboard. */
+  interactive?: boolean;
+};
+
+function TableRow({ className, variant = "default", selected = false, interactive = false, ...props }: TableRowProps) {
+  return (
+    <tr
+      data-slot="table-row"
+      data-variant={variant}
+      data-selected={selected || undefined}
+      className={cn(tableRowVariants({ variant, selected, interactive }), className)}
+      {...props}
+    />
+  );
+}
+
+type CellOptions = {
+  /** Right-aligned; a cell's figures in the mono face. */
+  numeric?: boolean;
+  /** The column being edited, on `accent`. */
+  focus?: boolean;
+  /** Stays in view as the table scrolls sideways: `true` at the left edge, or pixels from it. */
+  sticky?: boolean | number;
+};
+
+const edge = "h-6.5 border-b border-border px-2 text-left whitespace-nowrap";
+const stuck = (sticky: boolean | number | undefined, style: React.CSSProperties | undefined) =>
+  sticky === undefined || sticky === false ? style : { left: sticky === true ? 0 : sticky, ...style };
+
+export type TableHeadProps = React.ComponentProps<"th"> & CellOptions;
+
+/** A column header. It sticks to the top of the window, or of its TableScroll. */
+function TableHead({ className, numeric, focus, sticky, scope = "col", style, ...props }: TableHeadProps) {
+  return (
+    <th
+      data-slot="table-head"
+      scope={scope}
+      style={stuck(sticky, style)}
+      className={cn(
+        edge,
+        "sticky top-0 z-1 border-border-strong bg-muted text-[length:var(--wm-size-text-xs)] font-medium text-muted-foreground",
+        numeric && "text-right",
+        focus && "bg-accent text-accent-foreground",
+        sticky !== undefined && sticky !== false && "z-2",
+        className,
+      )}
+      {...props}
+    />
+  );
+}
+
+export type TableCellProps = React.ComponentProps<"td"> & CellOptions;
+
+function TableCell({ className, numeric, focus, sticky, style, ...props }: TableCellProps) {
+  return (
+    <td
+      data-slot="table-cell"
+      style={stuck(sticky, style)}
+      className={cn(
+        edge,
+        numeric && "text-right font-mono text-[length:var(--wm-size-text-sm)]",
+        focus && "bg-accent",
+        sticky !== undefined && sticky !== false && "sticky z-1 bg-card",
+        className,
+      )}
+      {...props}
+    />
+  );
+}
+
+export type TableCaptionProps = React.ComponentProps<"caption">;
+
+/** Names the table. Give it `className="sr-only"` when the window's title already shows it. */
+function TableCaption({ className, ...props }: TableCaptionProps) {
+  return (
+    <caption
+      data-slot="table-caption"
+      className={cn("caption-top pb-2 text-left text-[length:var(--wm-size-text-sm)] text-muted-foreground", className)}
+      {...props}
+    />
+  );
+}
+
+export {
+  Table,
+  TableBody,
+  TableCaption,
+  TableCell,
+  TableFooter,
+  TableHead,
+  TableHeader,
+  TableRow,
+  TableScroll,
+  tableRowVariants,
+};

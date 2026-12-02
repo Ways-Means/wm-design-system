@@ -1,0 +1,228 @@
+import type { Meta, StoryObj } from "@storybook/react-vite";
+import { useState } from "react";
+import { expect, waitFor } from "storybook/test";
+import {
+  Button,
+  Table,
+  TableBody,
+  TableCaption,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+  TableScroll,
+} from "@ways-means/ui";
+
+const vendors = [
+  ["Northlight Agency", "Production company", "+1 323 555 0142"],
+  ["Paper Moon Creative", "Editorial", "+1 213 555 0187"],
+  ["Hollow Oak", "Equipment rental", "+1 818 555 0110"],
+  ["Granite Grip & Electric", "Grip and electric", "+1 323 555 0163"],
+  ["Stillwater Sound", "Audio", "+1 310 555 0129"],
+  ["Copperleaf Catering", "Catering", "+1 323 555 0171"],
+  ["Ridgeline Locations", "Locations", "+1 818 555 0196"],
+  ["Sunday Market Props", "Props", "+1 213 555 0105"],
+  ["Tandem Transport", "Transport", "+1 323 555 0154"],
+  ["Clearwater Insurance", "Insurance", "+1 310 555 0138"],
+];
+
+// The vendor list: a row opens to its details, from a click on the row or its name.
+function Vendors() {
+  const [open, setOpen] = useState(1);
+  return (
+    <div className="h-64 overflow-y-auto rounded-panel border border-border" data-testid="window">
+      <Table>
+        <TableCaption className="sr-only">Vendors</TableCaption>
+        <TableHeader>
+          <TableRow>
+            <TableHead>Name</TableHead>
+            <TableHead>What they do</TableHead>
+            <TableHead numeric>Phone</TableHead>
+          </TableRow>
+        </TableHeader>
+        <TableBody>
+          {vendors.map(([name, kind, phone], i) => (
+            <TableRow key={name} interactive selected={i === open} onClick={() => setOpen(i)}>
+              <TableCell>
+                <Button variant="link" onClick={() => setOpen(i)} aria-expanded={i === open}>
+                  {name}
+                </Button>
+              </TableCell>
+              <TableCell>{kind}</TableCell>
+              <TableCell numeric>{phone}</TableCell>
+            </TableRow>
+          ))}
+        </TableBody>
+      </Table>
+    </div>
+  );
+}
+
+const meta = {
+  title: "Components/Table",
+  component: Table,
+  parameters: { layout: "padded" },
+  render: () => <Vendors />,
+} satisfies Meta<typeof Table>;
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Default: Story = {
+  name: "A list",
+  play: async ({ canvas }) => {
+    const table = canvas.getByRole("table", { name: "Vendors" });
+    await expect(table).toBeVisible();
+    await expect(canvas.getByRole("columnheader", { name: "Name" })).toHaveAttribute("scope", "col");
+    // The header stays at the top as its window scrolls.
+    const window = canvas.getByTestId("window");
+    const head = canvas.getByRole("columnheader", { name: "Name" });
+    const top = head.getBoundingClientRect().top;
+    window.scrollTop = 120;
+    await waitFor(() => expect(window.scrollTop).toBeGreaterThan(0));
+    await expect(Math.round(head.getBoundingClientRect().top)).toBe(Math.round(top));
+    // A figure is right-aligned in the mono face.
+    const phone = canvas.getByText("+1 323 555 0142");
+    await expect(getComputedStyle(phone).textAlign).toBe("right");
+    await expect(getComputedStyle(phone).fontFamily).toMatch(/mono/i);
+    // The open row is washed; the others aren't.
+    const opened = canvas.getByRole("button", { name: "Paper Moon Creative" }).closest("td")!;
+    const closed = canvas.getByRole("button", { name: "Hollow Oak" }).closest("td")!;
+    await expect(getComputedStyle(opened).backgroundColor).not.toBe(getComputedStyle(closed).backgroundColor);
+  },
+};
+
+// The top sheet: sections under a heading, a charge, the totals, and a section opened.
+export const TopSheet: Story = {
+  name: "A top sheet",
+  render: () => (
+    <Table aria-label="Top sheet">
+      <TableHeader>
+        <TableRow>
+          <TableHead>Section</TableHead>
+          <TableHead numeric>2 Day Shoot</TableHead>
+          <TableHead numeric focus>
+            Post
+          </TableHead>
+          <TableHead numeric>Actual</TableHead>
+        </TableRow>
+      </TableHeader>
+      <TableBody>
+        <TableRow variant="heading">
+          <TableCell colSpan={4}>PRODUCTION</TableCell>
+        </TableRow>
+        <TableRow interactive selected>
+          <TableCell>A Pre-Pro &amp; Wrap Crew</TableCell>
+          <TableCell numeric>18,400.00</TableCell>
+          <TableCell numeric focus>
+            12,250.00
+          </TableCell>
+          <TableCell numeric>11,980.00</TableCell>
+        </TableRow>
+        <TableRow variant="detail">
+          <TableCell colSpan={4}>
+            <div className="border-l-2 border-ring py-2 pl-4 text-muted-foreground">The section's lines open here.</div>
+          </TableCell>
+        </TableRow>
+        <TableRow interactive>
+          <TableCell>B Shooting Crew</TableCell>
+          <TableCell numeric>42,600.00</TableCell>
+          <TableCell numeric focus>
+            0.00
+          </TableCell>
+          <TableCell numeric>40,115.00</TableCell>
+        </TableRow>
+        <TableRow>
+          <TableCell className="pl-6 text-muted-foreground">Production Fee</TableCell>
+          <TableCell numeric>6,100.00</TableCell>
+          <TableCell numeric focus>
+            1,225.00
+          </TableCell>
+          <TableCell numeric>5,209.50</TableCell>
+        </TableRow>
+        <TableRow variant="total">
+          <TableCell>PRODUCTION TOTAL</TableCell>
+          <TableCell numeric>67,100.00</TableCell>
+          <TableCell numeric focus>
+            13,475.00
+          </TableCell>
+          <TableCell numeric>57,304.50</TableCell>
+        </TableRow>
+      </TableBody>
+    </Table>
+  ),
+  play: async ({ canvas }) => {
+    const total = canvas.getByText("PRODUCTION TOTAL");
+    await expect(getComputedStyle(total).fontWeight).toBe("600");
+    await expect(getComputedStyle(total).borderTopWidth).toBe("1px");
+    // The column being edited is washed, its head too.
+    const focusHead = canvas.getByRole("columnheader", { name: "Post" });
+    const otherHead = canvas.getByRole("columnheader", { name: "Actual" });
+    await expect(getComputedStyle(focusHead).backgroundColor).not.toBe(getComputedStyle(otherHead).backgroundColor);
+    // A heading row has no fill, even across the column being edited.
+    await expect(getComputedStyle(canvas.getByText("PRODUCTION")).backgroundColor).toBe("rgba(0, 0, 0, 0)");
+  },
+};
+
+const scenarios = ["1 Day Shoot", "2 Day Shoot", "Post", "1 Day + Post", "Actual", "Variance"];
+const lines = [
+  ["1", "Line Producer", "Prep and wrap"],
+  ["2", "Production Manager", ""],
+  ["3", "Production Coordinator", "Two days"],
+  ["4", "Production Assistant", ""],
+];
+
+// A section's lines: No. and Description stay in view as the figures scroll sideways.
+export const Lines: Story = {
+  name: "A section's lines",
+  render: () => (
+    <div className="w-[560px]">
+      <TableScroll data-testid="scroll" aria-label="A Pre-Pro & Wrap Crew, its lines">
+        <Table aria-label="A Pre-Pro & Wrap Crew" className="w-max min-w-full">
+          <TableHeader>
+            <TableRow>
+              <TableHead sticky className="w-[72px]">
+                No.
+              </TableHead>
+              <TableHead sticky={72} className="min-w-[200px]">
+                Description
+              </TableHead>
+              <TableHead>Note</TableHead>
+              {scenarios.map((s) => (
+                <TableHead key={s} numeric focus={s === "Post"} className="min-w-[120px]">
+                  {s}
+                </TableHead>
+              ))}
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            {lines.map(([no, desc, note]) => (
+              <TableRow key={no}>
+                <TableCell sticky className="w-[72px] font-mono text-muted-foreground">
+                  {no}
+                </TableCell>
+                <TableCell sticky={72}>{desc}</TableCell>
+                <TableCell className="text-muted-foreground">{note}</TableCell>
+                {scenarios.map((s) => (
+                  <TableCell key={s} numeric focus={s === "Post"}>
+                    1,250.00
+                  </TableCell>
+                ))}
+              </TableRow>
+            ))}
+          </TableBody>
+        </Table>
+      </TableScroll>
+    </div>
+  ),
+  play: async ({ canvas }) => {
+    const scroll = canvas.getByTestId("scroll");
+    const desc = canvas.getByText("Line Producer");
+    const no = canvas.getAllByText("1")[0];
+    const before = [no.getBoundingClientRect().left, desc.getBoundingClientRect().left];
+    scroll.scrollLeft = 300;
+    await waitFor(() => expect(scroll.scrollLeft).toBeGreaterThan(0));
+    // No. and Description are where they were.
+    await expect(Math.round(no.getBoundingClientRect().left)).toBe(Math.round(before[0]));
+    await expect(Math.round(desc.getBoundingClientRect().left)).toBe(Math.round(before[1]));
+  },
+};
