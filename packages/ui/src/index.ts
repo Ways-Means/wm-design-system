@@ -85,6 +85,7 @@ export {
   NativeSelect,
   NativeSelectOptGroup,
   NativeSelectOption,
+  nativeSelectVariants,
   type NativeSelectOptGroupProps,
   type NativeSelectOptionProps,
   type NativeSelectProps,

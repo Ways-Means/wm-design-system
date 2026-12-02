@@ -13,6 +13,18 @@ The browser's own select, styled like [Input](?path=/docs/components-input--docs
 
 <Canvas of={Stories.Grouped} />
 
+## Sizes
+
+`size="md"` (the default) is a control's usual height. `size="sm"` is `control.sm` with 12px text, for a picker beside a label, such as "Insert a field…".
+
+<Canvas of={Stories.Small} />
+
+## On a track
+
+`variant="track"` is for a select set on a segmented track beside its items, in a toolbar: no border, on `card`. Use it with `size="sm"`, the height of the track's items. It doesn't lift like a chosen item, so it reads as a control.
+
+<Canvas of={Stories.OnATrack} />
+
 ## When to use something else
 
 - Options with icons, descriptions or search: a combobox (coming with overlays).
