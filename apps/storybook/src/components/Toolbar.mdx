@@ -23,7 +23,7 @@ A tool shown as an icon or a letter is named by `aria-label` ("Bold", "Smaller t
 
 ## Keyboard
 
-Tab reaches the toolbar at its first tool, and the next Tab leaves it. Left and right move through every tool, across groups; Home and End go to the first and last. Space or Enter presses a button or turns a toggle on or off. Inside a toolbar, a toggle group is read as a group: B/I/U as pressed buttons, alignment as radios.
+Tab reaches the toolbar at its first tool that isn't disabled, and the next Tab leaves it; a toolbar whose tools are all disabled is passed over. Left and right move through every tool that isn't disabled, across groups; Home and End go to the first and last. Space or Enter presses a button or turns a toggle on or off. Inside a toolbar, a toggle group is read as a group: B/I/U as pressed buttons, alignment as radios.
 
 <Canvas of={Stories.SingleKeepsItsChoice} />
 
