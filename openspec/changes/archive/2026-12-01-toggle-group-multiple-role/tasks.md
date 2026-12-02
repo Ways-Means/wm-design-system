@@ -8,4 +8,4 @@
 ## 2. Release
 
 - [x] 2.1 Bump `packages/ui` to 0.6.1 and the README's install line. Verify `openspec validate toggle-group-multiple-role --strict`, `npm test`, the Storybook build and the story tests. Open a pull request.
-- [ ] 2.2 After the merge, confirm 0.6.1 is published.
+- [x] 2.2 After the merge, confirm 0.6.1 is published.
