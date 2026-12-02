@@ -10,4 +10,4 @@
 
 ## 3. Release
 
-- [ ] 3.1 Bump `packages/ui` to 0.9.0 and the README's install line. Verify `openspec validate add-table --strict`, `npm test`, the Storybook build and the story tests. Open a pull request. After the merge, confirm 0.9.0 is published.
+- [x] 3.1 Bump `packages/ui` to 0.9.0 and the README's install line. Verify `openspec validate add-table --strict`, `npm test`, the Storybook build and the story tests. Open a pull request. After the merge, confirm 0.9.0 is published.
