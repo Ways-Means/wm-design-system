@@ -139,6 +139,27 @@ export {
   type TabsProps,
   type TabsTriggerProps,
 } from "./components/tabs";
+export {
+  Table,
+  TableBody,
+  TableCaption,
+  TableCell,
+  TableFooter,
+  TableHead,
+  TableHeader,
+  TableRow,
+  TableScroll,
+  tableRowVariants,
+  type TableBodyProps,
+  type TableCaptionProps,
+  type TableCellProps,
+  type TableFooterProps,
+  type TableHeadProps,
+  type TableHeaderProps,
+  type TableProps,
+  type TableRowProps,
+  type TableScrollProps,
+} from "./components/table";
 export { Text, textVariants, type TextProps, type TextVariant } from "./components/text";
 export { Textarea, type TextareaProps } from "./components/textarea";
 export { Toggle, toggleVariants, type ToggleProps } from "./components/toggle";

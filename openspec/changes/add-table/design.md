@@ -34,6 +34,8 @@ Today's looks, from The Means' `legacy.css`, mapped to roles:
 
 **No scrolling wrapper by default.** shadcn's Table wraps the `table` in an `overflow-x-auto` div. That makes the div the scrolling ancestor, so a sticky header sticks to it rather than to the window the table is in. The Means' headers stick to their window. `TableScroll` is a separate, opt-in wrapper for a table that scrolls sideways on its own (a section's lines, where No. and Description stay put).
 
+**TableScroll is a Tab stop.** A sideways scroller with nothing focusable in it can't be scrolled from the keyboard (axe: `scrollable-region-focusable`). TableScroll is a `region`, named by a required `aria-label`, with `tabIndex={0}` and the usual focus ring. Found by the story tests while building.
+
 **The sticky header is on the `th`, not the `thead`.** That matches today, and works in Safari, which doesn't stick a `thead`.
 
 **`sticky` takes `true` or pixels.** The offset goes into an inline `left`, since it depends on the columns before it. The cell is on `card` so figures don't show through, at `z-1`, below the sticky header (`z-2` on a head that is also sticky to the left).

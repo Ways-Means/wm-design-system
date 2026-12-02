@@ -11,6 +11,9 @@ import {
   NativeSelect,
   Num,
   RadioGroup,
+  TableCell,
+  TableRow,
+  TableScroll,
   ResizeHandle,
   TabsList,
   Toggle,
@@ -57,6 +60,15 @@ export function typeChecks() {
       <NativeSelect size={4} aria-label="Size" />
       {/* @ts-expect-error not a select look */}
       <NativeSelect variant="ghost" aria-label="Size" />
+      <TableRow variant="total" selected interactive />
+      <TableCell numeric focus sticky={72} />
+      <TableScroll aria-label="The lines" />
+      {/* @ts-expect-error a scrolling region with no name */}
+      <TableScroll />
+      {/* @ts-expect-error not a row kind */}
+      <TableRow variant="charge" />
+      {/* @ts-expect-error sticky is true or pixels */}
+      <TableCell sticky="left" />
       <TabsList size="sm" />
       {/* @ts-expect-error not a tabs size */}
       <TabsList size="lg" />

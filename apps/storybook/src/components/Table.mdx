@@ -1,0 +1,41 @@
+import { ArgTypes, Canvas, Meta, Primary } from "@storybook/addon-docs/blocks";
+import * as Stories from "./Table.stories";
+
+<Meta of={Stories} />
+
+# Table
+
+Rows and columns of a budget, a list or a log: the top sheet, a section's lines, vendors, purchase orders, history. Built by hand with its parts; it isn't a data grid.
+
+<Primary />
+
+## Parts
+
+- **Table**: a `table` with tabular figures. It has **no scrolling wrapper**, so its header sticks to the window the table is in.
+- **TableScroll**: wraps a table that scrolls sideways on its own, such as a section's lines. Its header then sticks to TableScroll rather than the window. It's a named region (`aria-label` is required) and a Tab stop, so the keyboard can scroll it even when nothing inside takes focus.
+- **TableHeader**, **TableBody**, **TableFooter**: `thead`, `tbody`, `tfoot`.
+- **TableRow**: `variant` `heading` (names the rows under it), `total` (sums them), `detail` (holds an opened row's contents, with no height or padding of its own), or `default`. `selected` for a row that's open or chosen; `interactive` for a row that opens when clicked.
+- **TableHead** and **TableCell**: `numeric` (right-aligned; a cell's figures in the mono face), `focus` (the column being edited), `sticky` (`true` at the left edge, or pixels from it, to stay in view as the table scrolls sideways).
+- **TableCaption**: names the table. Hide it with `className="sr-only"` when the window's title already shows the name.
+
+## A top sheet
+
+<Canvas of={Stories.TopSheet} />
+
+A charge row is a default row whose first cell is indented and muted, as above: it's the top sheet's own.
+
+## A section's lines
+
+No. and Description are `sticky` and `sticky={72}`, inside a TableScroll.
+
+<Canvas of={Stories.Lines} />
+
+## Accessibility
+
+- Name every table, with a TableCaption or `aria-label`.
+- TableHead is a column header (`scope="col"`). Give a row header `scope="row"`.
+- An `interactive` row is for the mouse: put a button or link in it as well, so the row can be opened from the keyboard, as the list above does with each name.
+
+## Props
+
+<ArgTypes of={Stories} />
