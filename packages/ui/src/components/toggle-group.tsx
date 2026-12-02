@@ -32,7 +32,8 @@ export type ToggleGroupProps = (SingleProps | MultipleProps) & ToggleGroupLook;
 /**
  * A row of toggles. `type="single"` picks one, and choosing it again keeps it
  * chosen, so the group always has a value; it is read as a radio group.
- * `type="multiple"` turns each on or off, read as pressed. Name it with
+ * `type="multiple"` turns each on or off, read as a group of pressed buttons
+ * (Radix would make it a `toolbar`). Name it with
  * `aria-label`. One Tab stop; the arrow keys move within it.
  */
 function ToggleGroup({ className, variant = "segmented", size = "md", children, ...props }: ToggleGroupProps) {
@@ -54,7 +55,7 @@ function ToggleGroup({ className, variant = "segmented", size = "md", children, 
     );
   }
   return (
-    <ToggleGroupPrimitive.Root {...props} {...look}>
+    <ToggleGroupPrimitive.Root role="group" {...props} {...look}>
       {items}
     </ToggleGroupPrimitive.Root>
   );
