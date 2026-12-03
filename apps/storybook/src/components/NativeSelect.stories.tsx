@@ -175,6 +175,9 @@ export const InACell: Story = {
     await userEvent.tab();
     await expect(fringe).toHaveFocus();
     await waitFor(() => expect(getComputedStyle(fringe).boxShadow).toMatch(/inset/));
+    // A category pill keeps 1px clear of its cell's edges.
+    const pill = canvas.getByRole("combobox", { name: "Type of this cost" });
+    await expect(Math.round(pill.getBoundingClientRect().height)).toBe(pill.closest("td")!.clientHeight - 2);
     // A category's colours follow its value.
     await userEvent.selectOptions(type, "check");
     await expect(type.parentElement).toHaveAttribute("data-category", "check");
