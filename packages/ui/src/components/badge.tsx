@@ -1,6 +1,7 @@
 import * as React from "react";
 import { cva } from "class-variance-authority";
 import { Slot } from "radix-ui";
+import { categories, categoryClass, type Category } from "../lib/category";
 import { cn } from "../lib/cn";
 
 const badgeVariants = cva(
@@ -19,22 +20,8 @@ const badgeVariants = cva(
   },
 );
 
-// Written out in full so Tailwind sees every class. The keys are the tokens'
-// cost categories (color.category.*); a test keeps them in step.
-const categoryClasses = {
-  invoice: "bg-category-invoice-bg text-category-invoice-fg",
-  timecard: "bg-category-timecard-bg text-category-timecard-fg",
-  expense: "bg-category-expense-bg text-category-expense-fg",
-  check: "bg-category-check-bg text-category-check-fg",
-  "petty-cash": "bg-category-petty-cash-bg text-category-petty-cash-fg",
-  "credit-card": "bg-category-credit-card-bg text-category-credit-card-fg",
-  eft: "bg-category-eft-bg text-category-eft-fg",
-  projection: "bg-category-projection-bg text-category-projection-fg",
-  internal: "bg-category-internal-bg text-category-internal-fg",
-} as const;
-
 export type BadgeTone = "neutral" | "accent" | "warn" | "good" | "destructive";
-export type BadgeCategory = keyof typeof categoryClasses;
+export type BadgeCategory = Category;
 
 type BadgeBaseProps = React.ComponentProps<"span"> & { asChild?: boolean };
 
@@ -49,12 +36,12 @@ function Badge({ className, tone, category, asChild = false, ...props }: BadgePr
       data-slot="badge"
       data-tone={category ? undefined : (tone ?? "neutral")}
       data-category={category}
-      className={cn(badgeVariants({ tone: category ? null : tone }), category && categoryClasses[category], className)}
+      className={cn(badgeVariants({ tone: category ? null : tone }), category && categoryClass(category), className)}
       {...props}
     />
   );
 }
 
-const badgeCategories = Object.keys(categoryClasses) as BadgeCategory[];
+const badgeCategories = categories;
 
 export { Badge, badgeVariants, badgeCategories };

@@ -25,6 +25,18 @@ The browser's own select, styled like [Input](?path=/docs/components-input--docs
 
 <Canvas of={Stories.OnATrack} />
 
+## In a table cell
+
+`variant="cell"` is a select that edits a table cell: it fills the cell, with no border or fill, and takes the cell's font size and colour. Give its TableCell `className="p-0"` so it reaches the cell's edges. Keyboard focus shows a ring inside its edges, so it doesn't spill onto the cells beside it.
+
+<Canvas of={Stories.InACell} />
+
+## A category
+
+`category` draws the select as a pill in a cost category's colours, the same as `<Badge category>`, so a cost's type reads the same whether it's chosen in a table or shown as a badge.
+
+<Canvas of={Stories.ACategory} />
+
 ## When to use something else
 
 - Options with icons, descriptions or search: a combobox (coming with overlays).
