@@ -1,12 +1,22 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { expect, userEvent } from "storybook/test";
+import { Fragment, useState } from "react";
+import { expect, userEvent, waitFor } from "storybook/test";
 import {
+  Badge,
   NativeSelect,
   NativeSelectOptGroup,
   NativeSelectOption,
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
   ToggleGroup,
   ToggleGroupItem,
+  badgeCategories,
   segmentedListVariants,
+  type BadgeCategory,
 } from "@ways-means/ui";
 
 const meta = {
@@ -96,5 +106,105 @@ export const OnATrack: Story = {
     await expect(getComputedStyle(select).backgroundColor).toBe(getComputedStyle(item).backgroundColor);
     await userEvent.selectOptions(select, "12");
     await expect(select).toHaveValue("12");
+  },
+};
+
+const types: { value: BadgeCategory; label: string }[] = [
+  { value: "invoice", label: "Invoice" },
+  { value: "timecard", label: "Timecard" },
+  { value: "check", label: "Check" },
+];
+
+// A purchase order's costs: each one's type, and a fringe, chosen in its cell.
+function Costs() {
+  const [type, setType] = useState<BadgeCategory>("invoice");
+  return (
+    <Table aria-label="Costs on this order" className="w-[480px]">
+      <TableHeader>
+        <TableRow>
+          <TableHead>Description</TableHead>
+          <TableHead>Type</TableHead>
+          <TableHead>Fringe</TableHead>
+        </TableRow>
+      </TableHeader>
+      <TableBody>
+        <TableRow>
+          <TableCell>Line Producer</TableCell>
+          <TableCell className="p-0">
+            <NativeSelect
+              variant="cell"
+              category={type}
+              aria-label="Type of this cost"
+              value={type}
+              onChange={(e) => setType(e.target.value as BadgeCategory)}
+            >
+              {types.map((t) => (
+                <NativeSelectOption key={t.value} value={t.value}>
+                  {t.label}
+                </NativeSelectOption>
+              ))}
+            </NativeSelect>
+          </TableCell>
+          <TableCell className="p-0">
+            <NativeSelect variant="cell" aria-label="Fringe for Line Producer" defaultValue="union">
+              <NativeSelectOption value="">None</NativeSelectOption>
+              <NativeSelectOption value="union">Union P&amp;H</NativeSelectOption>
+              <NativeSelectOption value="payroll">Payroll taxes</NativeSelectOption>
+            </NativeSelect>
+          </TableCell>
+        </TableRow>
+      </TableBody>
+    </Table>
+  );
+}
+
+export const InACell: Story = {
+  name: "In a table cell",
+  render: () => <Costs />,
+  play: async ({ canvas }) => {
+    const fringe = canvas.getByRole("combobox", { name: "Fringe for Line Producer" });
+    const cell = fringe.closest("td")!;
+    // As wide and as tall as its cell, above the cell's rule, with no border or fill.
+    await expect(Math.round(fringe.getBoundingClientRect().height)).toBe(cell.clientHeight);
+    await expect(Math.round(fringe.getBoundingClientRect().width)).toBe(cell.clientWidth);
+    await expect(getComputedStyle(fringe).borderTopWidth).toBe("0px");
+    await expect(getComputedStyle(fringe).backgroundColor).toBe("rgba(0, 0, 0, 0)");
+    // Keyboard focus shows a ring inside its edges.
+    const type = canvas.getByRole("combobox", { name: "Type of this cost" });
+    type.focus();
+    await userEvent.tab();
+    await expect(fringe).toHaveFocus();
+    await waitFor(() => expect(getComputedStyle(fringe).boxShadow).toMatch(/inset/));
+    // A category's colours follow its value.
+    await userEvent.selectOptions(type, "check");
+    await expect(type.parentElement).toHaveAttribute("data-category", "check");
+  },
+};
+
+// Every cost category as a pill, beside its Badge.
+export const ACategory: Story = {
+  name: "A category",
+  render: () => (
+    <div className="grid w-[360px] grid-cols-[1fr_auto] items-center gap-x-4 gap-y-1">
+      {badgeCategories.map((c) => (
+        <Fragment key={c}>
+          <div className="h-control-md">
+            <NativeSelect variant="cell" category={c} aria-label={`Type: ${c}`} defaultValue={c}>
+              <NativeSelectOption value={c}>{c}</NativeSelectOption>
+            </NativeSelect>
+          </div>
+          <Badge category={c}>{c}</Badge>
+        </Fragment>
+      ))}
+    </div>
+  ),
+  play: async ({ canvas }) => {
+    // The pill has its Badge's colours.
+    for (const c of badgeCategories) {
+      const select = canvas.getByRole("combobox", { name: `Type: ${c}` });
+      const badge = canvas.getAllByText(c).find((el) => el.getAttribute("data-slot") === "badge")!;
+      await expect(getComputedStyle(select).backgroundColor).toBe(getComputedStyle(badge).backgroundColor);
+      await expect(getComputedStyle(select).color).toBe(getComputedStyle(badge).color);
+    }
   },
 };

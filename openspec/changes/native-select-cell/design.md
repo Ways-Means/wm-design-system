@@ -8,7 +8,7 @@ From The Means' `legacy.css`:
 |---|---|---|
 | `select.in-table` | 100% wide, 25px, `padding: 0 4px`, no border, transparent, inherits font and colour | `variant="cell"`: `w-full h-full min-h-control-sm border-0 bg-transparent px-1`, inherits font size and colour |
 | `select.in-table:focus` | `box-shadow: inset 0 0 0 2px --accent` | `focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring` |
-| `select.cat` | pill (`border-radius: 999px`), 500 | `category`: `rounded-full font-medium` |
+| `select.cat` | pill (`border-radius: 999px`), 500 | `category`: `rounded-full font-medium`, text set in `pl-2.5` from the rounded end |
 | `select.in-table.cat-*` | the category's `bg` and `fg` | `category`: Badge's classes for that category |
 | `.overage-items select` | as a cell, 28px, 12px, at most 110 to 150px | `variant="cell"`; Overages sets its widths and 12px |
 

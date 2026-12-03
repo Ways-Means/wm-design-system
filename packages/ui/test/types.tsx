@@ -58,6 +58,9 @@ export function typeChecks() {
       <NativeSelect size="sm" variant="track" aria-label="Size" />
       {/* @ts-expect-error the select's own list-box size is not a prop */}
       <NativeSelect size={4} aria-label="Size" />
+      <NativeSelect variant="cell" category="petty-cash" aria-label="Type" />
+      {/* @ts-expect-error not a cost category */}
+      <NativeSelect variant="cell" category="travel" aria-label="Type" />
       {/* @ts-expect-error not a select look */}
       <NativeSelect variant="ghost" aria-label="Size" />
       <TableRow variant="total" selected interactive />
