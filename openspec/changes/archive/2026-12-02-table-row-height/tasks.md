@@ -6,4 +6,4 @@
 
 ## 2. Release
 
-- [ ] 2.1 Bump `packages/ui` to 0.10.0 and the README's install line. Verify `openspec validate table-row-height --strict`, `npm test`, the Storybook build and the story tests. Open a pull request. After the merge, confirm 0.10.0 is published.
+- [x] 2.1 Bump `packages/ui` to 0.10.0 and the README's install line. Verify `openspec validate table-row-height --strict`, `npm test`, the Storybook build and the story tests. Open a pull request. After the merge, confirm 0.10.0 is published.
