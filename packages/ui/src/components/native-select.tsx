@@ -75,8 +75,11 @@ function NativeSelect({
         className={cn(
           controlClasses,
           nativeSelectVariants({ size, variant }),
-          // A pill: its text set in from the rounded end.
+          // A pill: its text set in from the rounded end; in a cell, 1px clear
+          // of the rules above and below, so pills in rows next to each
+          // other don't touch.
           category && cn(categoryClass(category), "rounded-full pl-2.5 font-medium"),
+          category && variant === "cell" && "mt-px h-[calc(100%-2px)]",
         )}
         {...control}
         {...props}
