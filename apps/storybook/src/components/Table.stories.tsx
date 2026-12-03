@@ -80,6 +80,15 @@ export const Default: Story = {
     window.scrollTop = 120;
     await waitFor(() => expect(window.scrollTop).toBeGreaterThan(0));
     await expect(Math.round(head.getBoundingClientRect().top)).toBe(Math.round(top));
+    // A row is control.md tall, and the head's rule is the ordinary border.
+    const cell = canvas.getByText("Editorial");
+    await expect(Math.round(cell.getBoundingClientRect().height)).toBe(28);
+    const probe = document.createElement("div");
+    probe.style.color = "var(--wm-border)";
+    document.body.append(probe);
+    const border = getComputedStyle(probe).color;
+    probe.remove();
+    await expect(getComputedStyle(head).borderBottomColor).toBe(border);
     // A figure is right-aligned in the mono face.
     const phone = canvas.getByText("+1 323 555 0142");
     await expect(getComputedStyle(phone).textAlign).toBe("right");

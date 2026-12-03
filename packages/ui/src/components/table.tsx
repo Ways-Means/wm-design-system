@@ -116,7 +116,7 @@ type CellOptions = {
   sticky?: boolean | number;
 };
 
-const edge = "h-6.5 border-b border-border px-2 text-left whitespace-nowrap";
+const edge = "h-control-md border-b border-border px-2 text-left whitespace-nowrap";
 const stuck = (sticky: boolean | number | undefined, style: React.CSSProperties | undefined) =>
   sticky === undefined || sticky === false ? style : { left: sticky === true ? 0 : sticky, ...style };
 
@@ -131,7 +131,7 @@ function TableHead({ className, numeric, focus, sticky, scope = "col", style, ..
       style={stuck(sticky, style)}
       className={cn(
         edge,
-        "sticky top-0 z-1 border-border-strong bg-muted text-[length:var(--wm-size-text-xs)] font-medium text-muted-foreground",
+        "sticky top-0 z-1 bg-muted text-[length:var(--wm-size-text-xs)] font-medium text-muted-foreground",
         numeric && "text-right",
         focus && "bg-accent text-accent-foreground",
         sticky !== undefined && sticky !== false && "z-2",
