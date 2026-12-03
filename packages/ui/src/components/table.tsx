@@ -45,10 +45,20 @@ function TableScroll({ className, tabIndex = 0, ...props }: TableScrollProps) {
   );
 }
 
-export type TableHeaderProps = React.ComponentProps<"thead">;
+type TableHeaderVariant = "default" | "quiet";
+const TableHeaderVariantContext = React.createContext<TableHeaderVariant>("default");
 
-function TableHeader({ className, ...props }: TableHeaderProps) {
-  return <thead data-slot="table-header" className={cn(className)} {...props} />;
+export type TableHeaderProps = React.ComponentProps<"thead"> & {
+  /** `quiet` sets the heads on `card` at 12px, semibold, for a list or a log rather than a ledger. */
+  variant?: TableHeaderVariant;
+};
+
+function TableHeader({ className, variant = "default", ...props }: TableHeaderProps) {
+  return (
+    <TableHeaderVariantContext.Provider value={variant}>
+      <thead data-slot="table-header" data-variant={variant} className={cn(className)} {...props} />
+    </TableHeaderVariantContext.Provider>
+  );
 }
 
 export type TableBodyProps = React.ComponentProps<"tbody">;
@@ -124,6 +134,7 @@ export type TableHeadProps = React.ComponentProps<"th"> & CellOptions;
 
 /** A column header. It sticks to the top of the window, or of its TableScroll. */
 function TableHead({ className, numeric, focus, sticky, scope = "col", style, ...props }: TableHeadProps) {
+  const quiet = React.useContext(TableHeaderVariantContext) === "quiet";
   return (
     <th
       data-slot="table-head"
@@ -132,6 +143,7 @@ function TableHead({ className, numeric, focus, sticky, scope = "col", style, ..
       className={cn(
         edge,
         "sticky top-0 z-1 bg-muted text-[length:var(--wm-size-text-xs)] font-medium text-muted-foreground",
+        quiet && "bg-card text-[length:var(--wm-size-text-sm)] font-semibold",
         numeric && "text-right",
         focus && "bg-accent text-accent-foreground",
         sticky !== undefined && sticky !== false && "z-2",
