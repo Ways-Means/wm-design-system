@@ -12,6 +12,7 @@ import {
   Num,
   RadioGroup,
   TableCell,
+  TableHeader,
   TableRow,
   TableScroll,
   ResizeHandle,
@@ -70,6 +71,9 @@ export function typeChecks() {
       <TableScroll />
       {/* @ts-expect-error not a row kind */}
       <TableRow variant="charge" />
+      <TableHeader variant="quiet" />
+      {/* @ts-expect-error not a header look */}
+      <TableHeader variant="muted" />
       {/* @ts-expect-error sticky is true or pixels */}
       <TableCell sticky="left" />
       <TabsList size="sm" />

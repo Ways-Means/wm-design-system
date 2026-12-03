@@ -172,6 +172,67 @@ export const TopSheet: Story = {
   },
 };
 
+const log = [
+  ["Dec 2", "Changed 2 Day Shoot's rate for the Gaffer", "Ada", "1,450.00"],
+  ["Dec 2", "Added the line Production Assistant", "Ada", "350.00"],
+  ["Dec 1", "Approved the overage for a second camera", "Grace", "4,800.00"],
+  ["Nov 30", "Moved Post to the Actual", "Grace", "12,250.00"],
+  ["Nov 29", "Changed the fringe on Shooting Crew", "Ada", "2,118.40"],
+  ["Nov 28", "Opened the budget", "Ada", "0.00"],
+  ["Nov 27", "Made the budget from a template", "Grace", "0.00"],
+  ["Nov 27", "Shared the budget with Grace", "Ada", "0.00"],
+];
+
+// A log: quiet headings, on the surface the table sits on, rather than a ledger's band.
+export const Quiet: Story = {
+  name: "Quiet headings",
+  render: () => (
+    <div className="h-56 overflow-y-auto rounded-panel border border-border bg-card" data-testid="window">
+      <Table aria-label="History">
+        <TableHeader variant="quiet">
+          <TableRow>
+            <TableHead>Date</TableHead>
+            <TableHead>What changed</TableHead>
+            <TableHead>Who</TableHead>
+            <TableHead numeric>Amount</TableHead>
+          </TableRow>
+        </TableHeader>
+        <TableBody>
+          {log.map(([date, what, who, amount], i) => (
+            <TableRow key={i}>
+              <TableCell>{date}</TableCell>
+              <TableCell>{what}</TableCell>
+              <TableCell>{who}</TableCell>
+              <TableCell numeric>{amount}</TableCell>
+            </TableRow>
+          ))}
+        </TableBody>
+      </Table>
+    </div>
+  ),
+  play: async ({ canvas }) => {
+    const head = canvas.getByRole("columnheader", { name: "Date" });
+    const probe = document.createElement("div");
+    probe.style.color = "var(--wm-card)";
+    probe.style.borderColor = "var(--wm-border)";
+    document.body.append(probe);
+    const card = getComputedStyle(probe).color;
+    const border = getComputedStyle(probe).borderColor;
+    probe.remove();
+    // On card, 12px, semibold, with the border rule under it.
+    await expect(getComputedStyle(head).backgroundColor).toBe(card);
+    await expect(getComputedStyle(head).fontSize).toBe("12px");
+    await expect(getComputedStyle(head).fontWeight).toBe("600");
+    await expect(getComputedStyle(head).borderBottomColor).toBe(border);
+    // It still sticks.
+    const window = canvas.getByTestId("window");
+    const top = head.getBoundingClientRect().top;
+    window.scrollTop = 80;
+    await waitFor(() => expect(window.scrollTop).toBeGreaterThan(0));
+    await expect(Math.round(head.getBoundingClientRect().top)).toBe(Math.round(top));
+  },
+};
+
 const scenarios = ["1 Day Shoot", "2 Day Shoot", "Post", "1 Day + Post", "Actual", "Variance"];
 const lines = [
   ["1", "Line Producer", "Prep and wrap"],
