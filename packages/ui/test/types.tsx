@@ -12,6 +12,7 @@ import {
   Num,
   RadioGroup,
   TableCell,
+  TableHead,
   TableHeader,
   TableRow,
   TableScroll,
@@ -72,8 +73,12 @@ export function typeChecks() {
       {/* @ts-expect-error not a row kind */}
       <TableRow variant="charge" />
       <TableHeader variant="quiet" />
+      <TableHead sort="ascending" onSort={() => {}} />
+      <TableHead numeric sort="none" onSort={() => {}} />
       {/* @ts-expect-error not a header look */}
       <TableHeader variant="muted" />
+      {/* @ts-expect-error a column sorts up, down or not at all */}
+      <TableHead sort="up" />
       {/* @ts-expect-error sticky is true or pixels */}
       <TableCell sticky="left" />
       <TabsList size="sm" />

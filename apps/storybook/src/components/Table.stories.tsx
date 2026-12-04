@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useState } from "react";
-import { expect, waitFor } from "storybook/test";
+import { expect, userEvent, waitFor } from "storybook/test";
 import {
   Button,
   Table,
@@ -230,6 +230,101 @@ export const Quiet: Story = {
     window.scrollTop = 80;
     await waitFor(() => expect(window.scrollTop).toBeGreaterThan(0));
     await expect(Math.round(head.getBoundingClientRect().top)).toBe(Math.round(top));
+  },
+};
+
+const ordered = [
+  ["Northlight Agency", 18420.5],
+  ["Paper Moon Creative", 6200],
+  ["Hollow Oak", 11875.25],
+  ["Granite Grip & Electric", 9310],
+  ["Stillwater Sound", 2450],
+] as const;
+type By = "name" | "total";
+
+// Vendors by name or by what was ordered from them: the app sorts the rows,
+// and each heading says which way.
+function SortedVendors() {
+  const [order, setOrder] = useState<{ by: By; down: boolean }>({ by: "name", down: false });
+  const sortBy = (by: By) =>
+    setOrder((o) => (o.by === by ? { by, down: !o.down } : { by, down: by === "total" }));
+  const rows = [...ordered].sort((a, b) => {
+    const n = order.by === "name" ? a[0].localeCompare(b[0]) : a[1] - b[1];
+    return order.down ? -n : n;
+  });
+  const sort = (by: By) => (order.by === by ? (order.down ? "descending" : "ascending") : "none");
+  return (
+    <Table aria-label="Vendors by what was ordered">
+      <TableHeader>
+        <TableRow>
+          <TableHead sort={sort("name")} onSort={() => sortBy("name")}>
+            Name
+          </TableHead>
+          <TableHead>What they do</TableHead>
+          <TableHead numeric sort={sort("total")} onSort={() => sortBy("total")}>
+            Ordered
+          </TableHead>
+        </TableRow>
+      </TableHeader>
+      <TableBody>
+        {rows.map(([name, total]) => (
+          <TableRow key={name}>
+            <TableCell>{name}</TableCell>
+            <TableCell>{vendors.find((v) => v[0] === name)?.[1]}</TableCell>
+            <TableCell numeric>{total.toLocaleString("en-US", { minimumFractionDigits: 2 })}</TableCell>
+          </TableRow>
+        ))}
+      </TableBody>
+    </Table>
+  );
+}
+
+export const Sortable: Story = {
+  name: "Sortable columns",
+  render: () => <SortedVendors />,
+  play: async ({ canvas }) => {
+    const name = canvas.getByRole("columnheader", { name: "Name" });
+    const ordered = canvas.getByRole("columnheader", { name: "Ordered" });
+    const first = () => canvas.getAllByRole("row")[1].querySelector("td")?.textContent;
+    const probe = document.createElement("div");
+    probe.style.color = "var(--wm-foreground)";
+    probe.style.borderColor = "var(--wm-muted-foreground)";
+    document.body.append(probe);
+    const foreground = getComputedStyle(probe).color;
+    const muted = getComputedStyle(probe).borderColor;
+    probe.remove();
+    const button = (head: HTMLElement) => head.querySelector("button") as HTMLButtonElement;
+    // Sorted by name, A to Z; Ordered could sort but doesn't.
+    await expect(name).toHaveAttribute("aria-sort", "ascending");
+    await expect(ordered).toHaveAttribute("aria-sort", "none");
+    await expect(first()).toBe("Granite Grip & Electric");
+    await expect(getComputedStyle(button(name)).color).toBe(foreground);
+    await expect(getComputedStyle(button(ordered)).color).toBe(muted);
+    // The button fills the head, all but its rule, and an unsorted head keeps its arrow's room.
+    await expect(name.getBoundingClientRect().height - button(name).getBoundingClientRect().height).toBeLessThanOrEqual(1);
+    await expect(button(name).getBoundingClientRect().width).toBe(name.getBoundingClientRect().width);
+    const width = ordered.getBoundingClientRect().width;
+    // A click sorts by Ordered, largest first; the arrow comes before a figure column's label.
+    await userEvent.click(button(ordered));
+    await expect(ordered).toHaveAttribute("aria-sort", "descending");
+    await expect(name).toHaveAttribute("aria-sort", "none");
+    await expect(first()).toBe("Northlight Agency");
+    await expect(ordered.getBoundingClientRect().width).toBe(width);
+    const icon = ordered.querySelector("svg") as SVGElement;
+    const label = [...button(ordered).childNodes].find((n) => n.nodeType === Node.TEXT_NODE) as Text;
+    const range = document.createRange();
+    range.selectNodeContents(label);
+    await expect(icon.getBoundingClientRect().right).toBeLessThanOrEqual(range.getBoundingClientRect().left);
+    await expect(icon).toHaveAttribute("aria-hidden", "true");
+    // From the keyboard: Enter on the focused button turns the order round.
+    button(ordered).focus();
+    await userEvent.keyboard("{Enter}");
+    await expect(ordered).toHaveAttribute("aria-sort", "ascending");
+    await expect(first()).toBe("Stillwater Sound");
+    // A heading without sort is plain.
+    const plain = canvas.getByRole("columnheader", { name: "What they do" });
+    await expect(plain.querySelector("button")).toBeNull();
+    await expect(plain).not.toHaveAttribute("aria-sort");
   },
 };
 
