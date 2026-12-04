@@ -75,6 +75,7 @@ export function typeChecks() {
       <TableHeader variant="quiet" />
       <TableHead sort="ascending" onSort={() => {}} />
       <TableHead numeric sort="none" onSort={() => {}} />
+      <TableHead sort="none" onSort={() => {}} aside={<span />} />
       {/* @ts-expect-error not a header look */}
       <TableHeader variant="muted" />
       {/* @ts-expect-error a column sorts up, down or not at all */}

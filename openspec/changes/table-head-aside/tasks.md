@@ -2,13 +2,13 @@
 
 ## 1. Component
 
-- [ ] 1.1 TableHead `aside?: React.ReactNode`, rendered after the children, and with `sort` after the button rather than in it. Add a type test. Verify the type check and the rules tests.
+- [x] 1.1 TableHead `aside?: React.ReactNode`, rendered after the children, and with `sort` after the button rather than in it. With `aside`, the head is `aria-labelledby` its label (the button, or a span around the children). Add a type test. Verify the type check and the rules tests.
 
 ## 2. Storybook
 
-- [ ] 2.1 Give the "Sortable columns" story's heads a `ResizeHandle` each through `aside`, and extend its play test:
+- [x] 2.1 Give the "Sortable columns" story's heads a `ResizeHandle` each through `aside`, and extend its play test:
   - the handle is in the head but not in the button
-  - the button's name is the label alone
+  - the button's name and the column header's are the label alone
   - dragging the handle, or pressing a key on it, doesn't call `onSort`
   - the button still fills the head
 

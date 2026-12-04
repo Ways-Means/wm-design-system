@@ -14,6 +14,8 @@ In The Means, `useColumns().grip(i, name)` returns a `ResizeHandle` placed with 
 
 **The name.** `aside` is content beside the label rather than in it. `end` was considered, but it reads as a position, and the handle places itself.
 
+**The head is named by its label.** A column header's name comes from its content, so a handle labelled "Width of Code" made the header "Code Width of Code", read with every cell in the column. With `aside`, the head takes `aria-labelledby` pointing at its label: the sort button, or a span around the children when it doesn't sort. An app's own `aria-labelledby` still wins.
+
 ## Risks / Trade-offs
 
 - **Anything in `aside` that isn't absolutely placed sits after the button in the head's flow**, below or beside it depending on the head's layout. The docs say what it's for: something the head holds that isn't its label.

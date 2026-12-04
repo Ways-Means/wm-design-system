@@ -15,7 +15,7 @@ Rows and columns of a budget, a list or a log: the top sheet, a section's lines,
 - **TableScroll**: wraps a table that scrolls sideways on its own, such as a section's lines. Its header then sticks to TableScroll rather than the window. It's a named region (`aria-label` is required) and a Tab stop, so the keyboard can scroll it even when nothing inside takes focus.
 - **TableHeader**, **TableBody**, **TableFooter**: `thead`, `tbody`, `tfoot`. TableHeader takes `variant` `quiet`, below.
 - **TableRow**: `variant` `heading` (names the rows under it), `total` (sums them), `detail` (holds an opened row's contents, with no height or padding of its own), or `default`. `selected` for a row that's open or chosen; `interactive` for a row that opens when clicked.
-- **TableHead** and **TableCell**: `numeric` (right-aligned; a cell's figures in the mono face), `focus` (the column being edited), `sticky` (`true` at the left edge, or pixels from it, to stay in view as the table scrolls sideways). A TableHead also takes `sort` and `onSort`, below.
+- **TableHead** and **TableCell**: `numeric` (right-aligned; a cell's figures in the mono face), `focus` (the column being edited), `sticky` (`true` at the left edge, or pixels from it, to stay in view as the table scrolls sideways). A TableHead also takes `sort` and `onSort`, below, and `aside`.
 - **TableCaption**: names the table. Hide it with `className="sr-only"` when the window's title already shows the name.
 
 ## A top sheet
@@ -35,6 +35,8 @@ A ledger's headings sit on a `muted` band at 11px, which separates them from den
 Give a TableHead `sort` (`ascending`, `descending`, or `none` when another column sorts the rows) and `onSort`, and its label becomes a button that fills the head. The app orders the rows: Table only shows and announces which way, with `aria-sort` and an arrow. The arrow comes before a figure column's label, so the label stays over the figures, and its room is kept while the column isn't sorted. A sorted label is in `foreground`. `accent` stays for the column being edited.
 
 <Canvas of={Stories.Sortable} />
+
+Something a head holds that isn't its label, such as a column's ResizeHandle, goes in `aside`: in the head, beside the sort button rather than inside it, so dragging it doesn't sort. The head is then named by its label alone, not "Name Width of Name". Above, Name and What they do can be made wider.
 
 ## A section's lines
 

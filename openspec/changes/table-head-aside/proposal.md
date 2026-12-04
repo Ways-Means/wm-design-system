@@ -8,7 +8,8 @@ So those two tables still sort with `useSortHeadings`: the whole `th` is clickab
 
 ## What Changes
 
-- **TableHead `aside`:** content rendered in the head after its children. With `sort`, it goes beside the button, not inside it. Without `sort`, it's the same as putting it last in the children.
+- **TableHead `aside`:** content rendered in the head after its children. With `sort`, it goes beside the button, not inside it. Without `sort`, it goes after the children.
+  - A head with `aside` is named by its label alone, through `aria-labelledby`. Today a handle inside a heading adds its own name to the column's ("Code Width of Code").
 - **Storybook:** the "Sortable columns" story gets resize handles on its heads, and its play test checks that the handle isn't inside the button and that dragging it doesn't sort. The MDX section mentions `aside`.
 
 ## Capabilities
