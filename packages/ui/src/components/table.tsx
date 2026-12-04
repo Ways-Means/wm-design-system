@@ -1,5 +1,6 @@
 import * as React from "react";
 import { cva } from "class-variance-authority";
+import { ArrowDownIcon, ArrowUpIcon } from "lucide-react";
 import { cn } from "../lib/cn";
 
 export type TableProps = React.ComponentProps<"table">;
@@ -130,15 +131,37 @@ const edge = "h-control-md border-b border-border px-2 text-left whitespace-nowr
 const stuck = (sticky: boolean | number | undefined, style: React.CSSProperties | undefined) =>
   sticky === undefined || sticky === false ? style : { left: sticky === true ? 0 : sticky, ...style };
 
-export type TableHeadProps = React.ComponentProps<"th"> & CellOptions;
+export type TableHeadProps = React.ComponentProps<"th"> &
+  CellOptions & {
+    /** The column sorts the rows: which way it does now, or `none` when another column does. */
+    sort?: "ascending" | "descending" | "none";
+    /** Sort by this column, or turn its order round. The app orders the rows. */
+    onSort?: () => void;
+  };
 
-/** A column header. It sticks to the top of the window, or of its TableScroll. */
-function TableHead({ className, numeric, focus, sticky, scope = "col", style, ...props }: TableHeadProps) {
+/**
+ * A column header. It sticks to the top of the window, or of its TableScroll.
+ * With `sort`, its label is a button that sorts by the column.
+ */
+function TableHead({
+  className,
+  numeric,
+  focus,
+  sticky,
+  sort,
+  onSort,
+  scope = "col",
+  style,
+  children,
+  ...props
+}: TableHeadProps) {
   const quiet = React.useContext(TableHeaderVariantContext) === "quiet";
+  const Arrow = sort === "descending" ? ArrowDownIcon : ArrowUpIcon;
   return (
     <th
       data-slot="table-head"
       scope={scope}
+      aria-sort={sort}
       style={stuck(sticky, style)}
       className={cn(
         edge,
@@ -147,10 +170,36 @@ function TableHead({ className, numeric, focus, sticky, scope = "col", style, ..
         numeric && "text-right",
         focus && "bg-accent text-accent-foreground",
         sticky !== undefined && sticky !== false && "z-2",
+        // The button takes the padding, so the whole head sorts.
+        sort && "px-0",
         className,
       )}
       {...props}
-    />
+    >
+      {sort ? (
+        // Every property an app's own button rule might set is set here.
+        <button
+          type="button"
+          data-slot="table-head-sort"
+          onClick={onSort}
+          className={cn(
+            "flex h-full w-full cursor-pointer items-center gap-1 rounded-none border-0 bg-transparent px-2 py-0 text-left text-inherit shadow-none outline-none [font:inherit] hover:bg-transparent focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset",
+            numeric && "flex-row-reverse",
+            !focus && "hover:text-foreground",
+            !focus && sort !== "none" && "text-foreground",
+          )}
+        >
+          {children}
+          <Arrow
+            aria-hidden="true"
+            data-slot="table-head-sort-icon"
+            className={cn("size-3 shrink-0", sort === "none" && "invisible")}
+          />
+        </button>
+      ) : (
+        children
+      )}
+    </th>
   );
 }
 
