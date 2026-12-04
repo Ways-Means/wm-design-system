@@ -160,6 +160,16 @@ export {
   type TableRowProps,
   type TableScrollProps,
 } from "./components/table";
+export {
+  SelectionSum,
+  useColumnWidths,
+  useRowDrag,
+  useSelectionSum,
+  type ColumnWidthsOptions,
+  type SelectionSumOptions,
+  type SelectionSumProps,
+  type Sum,
+} from "./components/table-tools";
 export { Text, textVariants, type TextProps, type TextVariant } from "./components/text";
 export { Textarea, type TextareaProps } from "./components/textarea";
 export { Toggle, toggleVariants, type ToggleProps } from "./components/toggle";

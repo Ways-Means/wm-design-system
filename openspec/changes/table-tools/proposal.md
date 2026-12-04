@@ -25,7 +25,7 @@ They're general table behaviour, not budget logic, and they're styled by legacy 
   - A chosen figure has the `accent` wash. Today it's only centred.
   - `SelectionSum` is the box in the lower left: `card` with a `border` and the overlay shadow, "SUM" small and muted, then the total and the count. It's a polite status. `format` turns cents into the shown figure (default: two decimals, grouped).
 - **TableCell `numeric` sets `data-numeric`**, so the sum and apps can find figure cells without a class.
-- **Storybook:** a Table story for each, with play tests, and a Table docs section.
+- **Storybook:** a TableTools page with a story for each, with play tests, and its docs.
 
 ## Capabilities
 
@@ -37,7 +37,7 @@ They're general table behaviour, not budget logic, and they're styled by legacy 
 
 - **Consumers:**
   - **The Means**, in its own PR: Fringes, Globals, Rates, an overage's items, the budget and Recorded costs move to the three. It passes its current storage keys, so widths people set are kept, and `figures: "td.num"` with `also: "input[data-range]"`. `Columns.tsx`'s `useColumns`, `RowTools.tsx`'s `useRowDrag`, `SelectionSum.tsx`, and the legacy `.row-handle`, `.dragging`, `.drop-*`, `body.dragging-row` and `.sum-box` rules go.
-  - **Storybook:** three stories and a docs section.
+  - **Storybook:** a new TableTools page.
   - **Figma, statusboard and ways-means.co:** none.
 - **Visible values:** none for existing uses of the package. In The Means:
   - the ⠿ glyph becomes a grip icon and a Tab stop per row

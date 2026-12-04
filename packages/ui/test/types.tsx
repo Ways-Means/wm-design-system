@@ -1,5 +1,6 @@
 // Compile-time checks, run by `tsc --noEmit`: each @ts-expect-error must be an
 // error, or the build fails.
+import * as React from "react";
 import {
   Alert,
   AlertDialogAction,
@@ -17,12 +18,16 @@ import {
   TableRow,
   TableScroll,
   ResizeHandle,
+  SelectionSum,
   TabsList,
   Toggle,
   ToggleGroup,
   Toolbar,
   ToolbarButton,
   ToolbarToggleGroup,
+  useColumnWidths,
+  useRowDrag,
+  useSelectionSum,
 } from "../src";
 
 export function typeChecks() {
@@ -121,5 +126,36 @@ export function typeChecks() {
         onValueChange={(s: string) => s}
       />
     </>
+  );
+}
+
+// The table tools: hooks used as a table would use them.
+export function TableToolChecks() {
+  const columns = useColumnWidths({ storageKey: "k", usual: [100, 200] });
+  // @ts-expect-error the usual widths are numbers
+  useColumnWidths({ storageKey: "k", usual: ["100"] });
+  const drag = useRowDrag((from: number, to: number) => void [from, to]);
+  const box = React.useRef<HTMLDivElement>(null);
+  const sum = useSelectionSum(box, { figures: "td.num", also: "input[data-range]" });
+  const cents: number | undefined = sum?.cents;
+  return (
+    <div ref={box}>
+      <table {...columns.tableProps}>
+        {columns.colgroup}
+        <thead>
+          <tr>
+            <TableHead aside={columns.handle(0, "Name")}>Name</TableHead>
+          </tr>
+        </thead>
+        <tbody>
+          <TableRow {...drag.rowProps(0)}>
+            <TableCell>{drag.handle(0, "row 1")}</TableCell>
+          </TableRow>
+        </tbody>
+      </table>
+      <SelectionSum sum={sum} format={(c) => `$${c / 100}`} title={String(cents)} />
+      {/* @ts-expect-error the sum comes from useSelectionSum */}
+      <SelectionSum sum={3} />
+    </div>
   );
 }

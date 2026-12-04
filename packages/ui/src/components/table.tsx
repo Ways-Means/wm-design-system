@@ -221,9 +221,12 @@ function TableCell({ className, numeric, focus, sticky, style, ...props }: Table
   return (
     <td
       data-slot="table-cell"
+      data-numeric={numeric || undefined}
       style={stuck(sticky, style)}
       className={cn(
         edge,
+        // A figure chosen for useSelectionSum.
+        "data-sum:bg-accent",
         numeric && "text-right font-mono text-[length:var(--wm-size-text-sm)]",
         focus && "bg-accent",
         sticky !== undefined && sticky !== false && "sticky z-1 bg-card",

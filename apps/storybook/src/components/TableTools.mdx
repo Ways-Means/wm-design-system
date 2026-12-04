@@ -1,0 +1,38 @@
+import { ArgTypes, Canvas, Meta } from "@storybook/addon-docs/blocks";
+import * as Stories from "./TableTools.stories";
+
+<Meta of={Stories} />
+
+# Table tools
+
+Three things a table built from [Table](?path=/docs/components-table--docs)'s parts can do besides show its rows. Each is a hook that hands back parts; the app puts them where they go and keeps its own markup.
+
+## Column widths
+
+`useColumnWidths({ storageKey, usual })` shares the table's width among its columns in proportion to `usual`. Spread `tableProps` on the Table, put `colgroup` first inside it, and give each TableHead `aside={handle(i, name)}`: a ResizeHandle at the head's right edge, named `Width of {name}`. Dragging it, or the arrow keys, moves the edge between that column and the next; neither goes under 28px. Enter or a double-click puts back the usual widths. Widths are kept in local storage under `storageKey`, whole, so name it for the app and the table: `the-means.columns.fringes-2`. The last column has no handle.
+
+<Canvas of={Stories.ColumnWidths} />
+
+## Rows that move
+
+`useRowDrag(onMove)` gives `rowProps(i)` for each TableRow and `handle(i, label)` for its first cell, a grip named `Move {label}`. Dragging a row onto another, or ArrowUp and ArrowDown on its handle, calls `onMove(from, to)`; the app reorders its rows. While dragging, the row fades and a `ring` line shows where it lands. After a move from the keyboard, focus follows the row.
+
+<Canvas of={Stories.RowsThatMove} />
+
+## Sum of chosen figures
+
+`useSelectionSum(container, { figures, also })` adds up the figures chosen inside `container`, as a spreadsheet does: ⌘-click (Ctrl-click) chooses a figure or lets it go, Shift-click the run down its column from the last one, and a plain click or Escape lets all go. Figures are TableCells with `numeric` unless `figures` says otherwise; `also` adds elements the app marks itself, such as a range of cells being edited. A chosen figure shows the `accent` wash. Text and percentages aren't figures.
+
+`SelectionSum` shows the sum in the lower left of the window once two figures are chosen, as a polite status. `format` turns cents into the figure shown; money formatting is the app's.
+
+<Canvas of={Stories.SumOfChosenFigures} />
+
+## Accessibility
+
+- Column handles are separators with a name and value, reachable from the keyboard.
+- Row handles are buttons, one Tab stop per row; the arrow keys move the row.
+- The sum is a `status`, announced politely. Choosing figures needs a pointer; an app with keyboard selection passes it through `also`.
+
+## Props
+
+<ArgTypes of={Stories} />
