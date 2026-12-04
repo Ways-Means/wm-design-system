@@ -9,6 +9,7 @@ import {
   Combobox,
   DialogContent,
   DropdownMenuItem,
+  EditableCell,
   NativeSelect,
   Num,
   RadioGroup,
@@ -173,6 +174,27 @@ export function SuggestionChecks() {
     <>
       <input ref={field} {...s.inputProps} onKeyDown={(e) => void s.onKeyDown(e)} />
       <SuggestionList {...s.listProps} anchor={field} />
+    </>
+  );
+}
+
+// EditableCell: a field typed in like a spreadsheet's.
+export function EditableCellChecks() {
+  const ref = React.useRef<HTMLInputElement>(null);
+  return (
+    <>
+      <EditableCell ref={ref} label="Rate" value="1,200.00" numeric formula="=800*1.5" onCommit={(t: string) => void t} />
+      <EditableCell
+        label="Line"
+        value="53"
+        onCommit={() => {}}
+        onArrow={(from: HTMLElement, key: string) => from.tabIndex > 0 && key === "ArrowUp"}
+        suggest={() => [{ value: "53", label: "Director of Photography", onPick: () => {} }]}
+      />
+      {/* @ts-expect-error a cell is a text or a date field */}
+      <EditableCell label="Qty" value="1" onCommit={() => {}} type="number" />
+      {/* @ts-expect-error a cell says what it is */}
+      <EditableCell value="1" onCommit={() => {}} />
     </>
   );
 }

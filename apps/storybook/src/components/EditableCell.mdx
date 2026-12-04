@@ -1,0 +1,55 @@
+import { ArgTypes, Canvas, Meta } from "@storybook/addon-docs/blocks";
+import * as Stories from "./EditableCell.stories";
+
+<Meta of={Stories} />
+
+# EditableCell
+
+A field with a spreadsheet's behaviour, for a table's cells and fields like them: a budget's lines, a ledger of costs, a fee's rate. It usually sits inside a [TableCell](?path=/docs/components-table--docs) (give the TableCell `p-0`); the TableCell is the table's cell, the EditableCell is what is typed in.
+
+<Canvas of={Stories.ASheet} />
+
+## Use
+
+- `value` is what it shows; `onCommit(text)` is called when a change is kept. What a change means (a formula worked out, a change refused, undo) is the app's.
+- `numeric` for a figure: right-aligned, mono, tabular.
+- `formula` with `value`: it shows the value and opens as the formula. `exact` is the value in full when `value` is shortened.
+- `suggest(text)` offers choices while it's open (or at once on a click, with `suggestAtOnce`), through [Suggestions](?path=/docs/components-suggestions--docs).
+- `bare` for a cell its page draws itself: none of the table look, its state in the attributes below.
+- `onArrow(from, key)` moves as the app does; it returns whether it moved. Without it, `navigate` moves among the `[data-nav]` elements of the nearest `[data-nav-scope]`, or else the table.
+
+## Keyboard
+
+| | Chosen | Open |
+|---|---|---|
+| Typing | replaces it, and opens it | types |
+| Enter | opens it (a formula as typed) | keeps the change; in a table, goes to the cell below |
+| Shift+Enter | | keeps the change; goes to the cell above |
+| Escape | | puts back what it held |
+| Arrows | move to the next cell | move the caret |
+| ⌘C / ⌘V | copy (a formula as typed) / replace with the first field pasted | the text's own |
+| ⌘⇧C | copy the value of a formula cell | |
+
+Leaving it any other way keeps the change. A double click opens it too.
+
+## States
+
+Code outside reads these, never classes:
+
+- `data-cell`, `data-nav`: it is an EditableCell, and can be landed on.
+- `data-editing`: open for editing.
+- `data-formula`: holds a formula.
+- `data-untouched`: nothing typed since it was chosen (an app can then take ⌘Z for its own undo).
+- `data-range` is the app's to set, for a block of cells chosen together; the cell shows it.
+
+<Canvas of={Stories.Looks} />
+
+## Accessibility
+
+- Its name is `label`, with ", formula …" while it holds one.
+- With `suggest`, it's a `combobox` pointing at the highlighted choice.
+- A formula cell's right-click menu offers Copy value and Copy formula, also on ⌘⇧C.
+
+## Props
+
+<ArgTypes of={Stories} />
