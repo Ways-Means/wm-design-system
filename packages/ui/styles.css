@@ -63,3 +63,9 @@ html[data-wm-resizing="y"] * {
   cursor: row-resize !important;
   user-select: none;
 }
+/* While a row is dragged by its handle (useRowDrag). */
+html[data-wm-dragging],
+html[data-wm-dragging] * {
+  cursor: grabbing !important;
+  user-select: none;
+}
