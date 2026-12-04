@@ -2,11 +2,11 @@
 
 ## 1. Component
 
-- [ ] 1.1 `useSuggestions({ items, open, onPick })` → `{ inputProps, onKeyDown, listProps }`, and `SuggestionList` on a non-modal Radix Popover anchored to the field, with focus kept in the field. Item type: `value`, `label`, `detail?`, `named?`, `disabled?`. Export both and their types. Type tests. Verify the type check and the rules tests.
+- [x] 1.1 `useSuggestions({ items, open, onPick })` → `{ inputProps, onKeyDown, listProps }`, and `SuggestionList` on a non-modal Radix Popover anchored to the field, with focus kept in the field. Item type: `value`, `label`, `detail?`, `named?`, `disabled?`. Export both and their types. Type tests. Verify the type check and the rules tests.
 
 ## 2. Storybook
 
-- [ ] 2.1 A Suggestions page with play tests in means light and dark, with a11y:
+- [x] 2.1 A Suggestions page with play tests in means light and dark, with a11y:
   - typing filters budget lines
   - the input is a `combobox` whose `aria-activedescendant` follows ArrowDown and ArrowUp
   - Enter with nothing highlighted keeps the text

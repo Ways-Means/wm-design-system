@@ -19,6 +19,7 @@ import {
   TableScroll,
   ResizeHandle,
   SelectionSum,
+  SuggestionList,
   TabsList,
   Toggle,
   ToggleGroup,
@@ -28,6 +29,7 @@ import {
   useColumnWidths,
   useRowDrag,
   useSelectionSum,
+  useSuggestions,
 } from "../src";
 
 export function typeChecks() {
@@ -157,5 +159,20 @@ export function TableToolChecks() {
       {/* @ts-expect-error the sum comes from useSelectionSum */}
       <SelectionSum sum={3} />
     </div>
+  );
+}
+
+// Suggestions under a field the app owns.
+export function SuggestionChecks() {
+  const field = React.useRef<HTMLInputElement>(null);
+  const lines = [{ value: "53", label: "Director of Photography", detail: "B Shooting crew", id: 7 }];
+  const s = useSuggestions({ items: lines, open: true, onPick: (line, i) => void [line.id, i] });
+  // @ts-expect-error an item needs a label
+  useSuggestions({ items: [{ value: "1" }], open: true, onPick: () => {} });
+  return (
+    <>
+      <input ref={field} {...s.inputProps} onKeyDown={(e) => void s.onKeyDown(e)} />
+      <SuggestionList {...s.listProps} anchor={field} />
+    </>
   );
 }

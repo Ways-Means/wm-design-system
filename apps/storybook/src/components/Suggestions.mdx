@@ -1,0 +1,40 @@
+import { Canvas, Meta } from "@storybook/addon-docs/blocks";
+import * as Stories from "./Suggestions.stories";
+
+<Meta of={Stories} />
+
+# Suggestions
+
+Choices offered under a field as its text is typed: a budget line for a cost, a vendor for an order. The field is the app's own: an Input, or a cell with its own keys. For picking from a list behind a button, with its own search field, use Combobox.
+
+<Canvas of={Stories.Default} />
+
+## Use
+
+`useSuggestions({ items, open, onOpenChange, onPick })` wires a field to a `SuggestionList`:
+
+- Spread `inputProps` on the field. It becomes a `combobox` that controls the list and points at the highlighted choice.
+- Call `onKeyDown(e)` first in the field's own key handler. It takes ArrowDown and ArrowUp, Enter on a highlighted choice, and Escape while the list shows, and returns true when it used the key. Everything else is the field's.
+- Render `<SuggestionList {...listProps} anchor={fieldRef} />`.
+
+The app decides what to offer for the text typed (`items`), when the list may show (`open`), and what picking does (`onPick`). Nothing is highlighted until an arrow key or the pointer chooses, so Enter keeps what was typed.
+
+An item has a `label`, and optionally a `value` shown first in the mono face (a line number), a `detail` under the label, and `named` for a choice that is a name rather than a number.
+
+## In a dialog
+
+The list draws over everything, dialogs too, and Escape closes the list before the dialog.
+
+<Canvas of={Stories.InADialog} />
+
+## Near the bottom of the window
+
+With no room below the field, the list opens above it.
+
+<Canvas of={Stories.NearTheBottom} />
+
+## Accessibility
+
+- Focus stays in the field while the list is open; the field's `aria-activedescendant` names the highlighted choice, so screen readers read it.
+- A click on a choice picks it without the field losing focus.
+- Escape closes the list and leaves the field as typed; the field's own Escape comes on the next press.

@@ -161,6 +161,13 @@ export {
   type TableScrollProps,
 } from "./components/table";
 export {
+  SuggestionList,
+  useSuggestions,
+  type SuggestionItem,
+  type SuggestionListProps,
+  type SuggestionsOptions,
+} from "./components/suggestions";
+export {
   SelectionSum,
   useColumnWidths,
   useRowDrag,
