@@ -1,8 +1,9 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useState } from "react";
-import { expect, userEvent, waitFor } from "storybook/test";
+import { expect, fireEvent, userEvent, waitFor } from "storybook/test";
 import {
   Button,
+  ResizeHandle,
   Table,
   TableBody,
   TableCaption,
@@ -243,9 +244,22 @@ const ordered = [
 type By = "name" | "total";
 
 // Vendors by name or by what was ordered from them: the app sorts the rows,
-// and each heading says which way.
+// and each heading says which way. The first two columns can be made wider,
+// by a handle beside each heading's label.
 function SortedVendors() {
   const [order, setOrder] = useState<{ by: By; down: boolean }>({ by: "name", down: false });
+  const [widths, setWidths] = useState([220, 180, 140]);
+  const grip = (i: number, name: string) => (
+    <ResizeHandle
+      className="absolute inset-y-0 right-0 z-[4] after:right-0 after:left-auto after:translate-x-0"
+      aria-label={`Width of ${name}`}
+      value={widths[i]}
+      min={80}
+      max={400}
+      step={8}
+      onValueChange={(w) => setWidths((ws) => ws.map((x, j) => (j === i ? w : x)))}
+    />
+  );
   const sortBy = (by: By) =>
     setOrder((o) => (o.by === by ? { by, down: !o.down } : { by, down: by === "total" }));
   const rows = [...ordered].sort((a, b) => {
@@ -254,13 +268,22 @@ function SortedVendors() {
   });
   const sort = (by: By) => (order.by === by ? (order.down ? "descending" : "ascending") : "none");
   return (
-    <Table aria-label="Vendors by what was ordered">
+    <Table
+      aria-label="Vendors by what was ordered"
+      className="table-fixed"
+      style={{ width: widths.reduce((a, b) => a + b) }}
+    >
+      <colgroup>
+        {widths.map((w, i) => (
+          <col key={i} style={{ width: w }} />
+        ))}
+      </colgroup>
       <TableHeader>
         <TableRow>
-          <TableHead sort={sort("name")} onSort={() => sortBy("name")}>
+          <TableHead sort={sort("name")} onSort={() => sortBy("name")} aside={grip(0, "Name")}>
             Name
           </TableHead>
-          <TableHead>What they do</TableHead>
+          <TableHead aside={grip(1, "What they do")}>What they do</TableHead>
           <TableHead numeric sort={sort("total")} onSort={() => sortBy("total")}>
             Ordered
           </TableHead>
@@ -325,6 +348,25 @@ export const Sortable: Story = {
     const plain = canvas.getByRole("columnheader", { name: "What they do" });
     await expect(plain.querySelector("button")).toBeNull();
     await expect(plain).not.toHaveAttribute("aria-sort");
+    // A handle in `aside` is in the head, beside the button, not in it.
+    const handle = canvas.getByRole("separator", { name: "Width of Name" });
+    await expect(name).toContainElement(handle);
+    await expect(button(name)).not.toContainElement(handle);
+    await expect(button(name)).toHaveAccessibleName("Name");
+    await expect(plain).toContainElement(canvas.getByRole("separator", { name: "Width of What they do" }));
+    // Dragging it, clicking it or a key on it widens the column and doesn't sort.
+    const wide = name.getBoundingClientRect().width;
+    fireEvent.pointerDown(handle, { button: 0, pointerId: 1, clientX: 100, clientY: 10 });
+    for (let step = 1; step <= 4; step++) fireEvent.pointerMove(handle, { pointerId: 1, clientX: 100 + step * 10, clientY: 10 });
+    fireEvent.pointerUp(handle, { pointerId: 1, clientX: 140, clientY: 10 });
+    await userEvent.click(handle);
+    handle.focus();
+    await userEvent.keyboard("{ArrowRight}");
+    await expect(name).toHaveAttribute("aria-sort", "none");
+    await expect(ordered).toHaveAttribute("aria-sort", "ascending");
+    await expect(name.getBoundingClientRect().width).toBeGreaterThan(wide);
+    // The button still fills the head.
+    await expect(button(name).getBoundingClientRect().width).toBe(name.getBoundingClientRect().width);
   },
 };
 

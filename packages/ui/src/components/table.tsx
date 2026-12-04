@@ -137,11 +137,14 @@ export type TableHeadProps = React.ComponentProps<"th"> &
     sort?: "ascending" | "descending" | "none";
     /** Sort by this column, or turn its order round. The app orders the rows. */
     onSort?: () => void;
+    /** In the head after its label, and outside the sort button: a column's resize handle. */
+    aside?: React.ReactNode;
   };
 
 /**
  * A column header. It sticks to the top of the window, or of its TableScroll.
- * With `sort`, its label is a button that sorts by the column.
+ * With `sort`, its label is a button that sorts by the column; `aside` stays
+ * beside the button.
  */
 function TableHead({
   className,
@@ -150,6 +153,7 @@ function TableHead({
   sticky,
   sort,
   onSort,
+  aside,
   scope = "col",
   style,
   children,
@@ -157,11 +161,15 @@ function TableHead({
 }: TableHeadProps) {
   const quiet = React.useContext(TableHeaderVariantContext) === "quiet";
   const Arrow = sort === "descending" ? ArrowDownIcon : ArrowUpIcon;
+  // With an aside, the head is named by its label alone, not the handle's name too.
+  const labelId = React.useId();
+  const label = aside ? labelId : undefined;
   return (
     <th
       data-slot="table-head"
       scope={scope}
       aria-sort={sort}
+      aria-labelledby={label}
       style={stuck(sticky, style)}
       className={cn(
         edge,
@@ -180,6 +188,7 @@ function TableHead({
         // Every property an app's own button rule might set is set here.
         <button
           type="button"
+          id={label}
           data-slot="table-head-sort"
           onClick={onSort}
           className={cn(
@@ -196,9 +205,12 @@ function TableHead({
             className={cn("size-3 shrink-0", sort === "none" && "invisible")}
           />
         </button>
+      ) : aside ? (
+        <span id={label}>{children}</span>
       ) : (
         children
       )}
+      {aside}
     </th>
   );
 }
