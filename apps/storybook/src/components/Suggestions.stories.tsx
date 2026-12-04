@@ -25,9 +25,18 @@ const lines = [
 ];
 
 // A cost's budget line: type a number or a name, then choose.
-function LineField({ onPicked, onEnter }: { onPicked?: (label: string) => void; onEnter?: (text: string) => void }) {
+function LineField({
+  onPicked,
+  onEnter,
+  start = "",
+}: {
+  onPicked?: (label: string) => void;
+  onEnter?: (text: string) => void;
+  /** What the field held before typing; its own Escape puts it back, as a cell does. */
+  start?: string;
+}) {
   const field = useRef<HTMLInputElement>(null);
-  const [text, setText] = useState("");
+  const [text, setText] = useState(start);
   const [open, setOpen] = useState(false);
   const t = text.trim().toLowerCase();
   const items = t ? lines.filter((l) => `${l.value} ${l.label}`.toLowerCase().includes(t)) : [];
@@ -58,6 +67,8 @@ function LineField({ onPicked, onEnter }: { onPicked?: (label: string) => void; 
           if (s.onKeyDown(e)) return;
           // The field's own Enter: keep what was typed.
           if (e.key === "Enter") onEnter?.(text);
+          // Its own Escape: put back what it held.
+          if (e.key === "Escape") setText(start);
         }}
         onBlur={() => setOpen(false)}
       />
@@ -79,14 +90,14 @@ const entered: string[] = [];
 
 export const Default: Story = {
   name: "A budget line",
-  render: () => <LineField onPicked={(l) => picked.push(l)} onEnter={(t) => entered.push(t)} />,
+  render: () => <LineField start="9020" onPicked={(l) => picked.push(l)} onEnter={(t) => entered.push(t)} />,
   play: async ({ canvas }) => {
     picked.length = 0;
     entered.length = 0;
     const field = canvas.getByRole("combobox", { name: "Budget line" });
     let blurred = 0;
     field.addEventListener("blur", () => (blurred += 1));
-    await userEvent.click(field);
+    await userEvent.clear(field);
     await userEvent.keyboard("1");
     const list = await screen.findByRole("listbox");
     await expect(field).toHaveAttribute("aria-expanded", "true");
@@ -124,7 +135,8 @@ export const Default: Story = {
     await expect(picked).toEqual(["Production Coordinator", "Airfare"]);
     await expect(field).toHaveFocus();
     await expect(blurred).toBe(0);
-    // Escape closes the list and keeps what was typed.
+    // Escape closes the list and keeps what was typed; the field's own
+    // Escape, which puts back what it held, comes on the next press.
     await userEvent.clear(field);
     await userEvent.keyboard("dir");
     await screen.findByRole("listbox");
@@ -133,6 +145,8 @@ export const Default: Story = {
     await expect(field).toHaveValue("dir");
     await expect(field).toHaveFocus();
     await expect(field).toHaveAttribute("aria-expanded", "false");
+    await userEvent.keyboard("{Escape}");
+    await expect(field).toHaveValue("9020");
   },
 };
 

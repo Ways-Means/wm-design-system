@@ -135,7 +135,10 @@ function SuggestionList<T extends SuggestionItem>({
           // The field keeps focus: nothing moves it in or back.
           onOpenAutoFocus={(e) => e.preventDefault()}
           onCloseAutoFocus={(e) => e.preventDefault()}
-          onEscapeKeyDown={close}
+          // The field's key handler closes the list on Escape. Closing it here
+          // too would run first, so the field's own Escape would see the list
+          // already gone and run as well.
+          onEscapeKeyDown={(e) => e.preventDefault()}
           onPointerDownOutside={(e) => (inField(e.target) ? e.preventDefault() : close())}
           onFocusOutside={(e) => (inField(e.target) ? e.preventDefault() : close())}
           // A press on a choice mustn't blur the field.
