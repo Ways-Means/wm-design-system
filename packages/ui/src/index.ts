@@ -161,6 +161,12 @@ export {
   type TableScrollProps,
 } from "./components/table";
 export {
+  EditableCell,
+  navigate,
+  type EditableCellProps,
+  type EditableCellSuggestion,
+} from "./components/editable-cell";
+export {
   SuggestionList,
   useSuggestions,
   type SuggestionItem,
