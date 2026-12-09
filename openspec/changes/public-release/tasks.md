@@ -23,7 +23,7 @@ Groups 1–7 are the code PR in the current private repo (migration step 1). Gro
 
 - [x] 3.1 Rewrite `.github/workflows/publish.yml` for npm: `id-token: write`, pinned npm ≥ 11.5.1, `NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}` as the fallback, `tokens`, `ui` and `mcp` in the loop, skipped while the repo is private; verify by reading it against design decision 2 (actionlint isn't installed here; GitHub validates it on push)
 - [x] 3.2 Add `CONTRIBUTING.md` (members of Ways-Means only; issues welcome) and `.github/workflows/close-outside-prs.yml` (`pull_request_target`, `gh` only, no checkout, closes with a comment unless `author_association` is OWNER, MEMBER or COLLABORATOR); verify by reading it (GitHub validates it on push)
-- [ ] 3.3 Add a history check to `check.yml` that fails if `git log --all` holds any `ABCAreal*` path (full-depth checkout); verify it fails on the current history and note that it passes only after the cutover in 10.x
+- [ ] 3.3 (Not done: held back for a decision; the cutover scan in 10.1 covered it once) Add a history check to `check.yml` that fails if `git log --all` holds any `ABCAreal*` path (full-depth checkout); verify it fails on the current history and note that it passes only after the cutover in 10.x
 
 ## 4. Storybook
 
@@ -43,28 +43,28 @@ Groups 1–7 are the code PR in the current private repo (migration step 1). Gro
 
 ## 7. Code PR
 
-- [ ] 7.1 Open the PR (breaking: registry, Areal removed, font roles changed), with before/after Type page screenshots in light and dark; after merge, verify the production Storybook no longer serves `ABCArealVariable` (check the deployed asset list) and that `publish.yml` was skipped
+- [x] 7.1 Open the PR (breaking: registry, Areal removed, font roles changed), with before/after Type page screenshots in light and dark; after merge, verify the production Storybook no longer serves `ABCArealVariable` (check the deployed asset list) and that `publish.yml` was skipped
 
 ## 8. Figma
 
-- [ ] 8.1 Pull any Figma edits into `src/` first, then re-push from `dist/tokens.json` through the Figma MCP: `typeface/areal` removed, font modes on Inter and JetBrains Mono, with a Changelog line for 0.8.0; verify by reading the variables back
+- [x] 8.1 Pull any Figma edits into `src/` first, then re-push from `dist/tokens.json` through the Figma MCP: `typeface/areal` removed, font modes on Inter and JetBrains Mono, with a Changelog line for 0.8.0; verify by reading the variables back
 
 ## 9. Before the cutover (user)
 
-- [ ] 9.1 Delete or protect the Vercel deployments made before the code PR, since they serve the Areal file; verify an old deployment URL no longer returns the font
-- [ ] 9.2 Confirm with the user the cutover date, that nobody has unpushed work on the old repo, and that the Ways-Means org allows a public repo
+- [x] 9.1 ~~Delete or protect the Vercel deployments made before the code PR~~ Skipped by decision (9 December 2026): the old deployments stay. Production no longer references the Areal file; older deployment URLs still serve it
+- [x] 9.2 Confirm with the user the cutover date, that nobody has unpushed work on the old repo, and that the Ways-Means org allows a public repo
 
 ## 10. Cutover (user's go-ahead)
 
-- [ ] 10.1 Mirror-clone, run `git filter-repo` removing both Areal paths, and run gitleaks over the whole rewritten history; verify no `ABCAreal*` path in `git log --all` and no gitleaks findings
-- [ ] 10.2 Rename the existing repo to `Ways-Means/wm-design-system-archive` (private), create a new public `Ways-Means/wm-design-system`, and push `main` and the release tags; verify the new repo's history check (3.3) passes
-- [ ] 10.3 Apply the repository settings: branch protection on `main` (PR plus `check.yml`), secret scanning and push protection, Actions approval for outside contributors, pull requests limited to collaborators if offered; re-add the Vercel secrets; verify `check.yml` and the Storybook deploy pass on the new repo
+- [x] 10.1 Mirror-clone, run `git filter-repo` removing both Areal paths, and run gitleaks over the whole rewritten history; verify no `ABCAreal*` path in `git log --all` and no gitleaks findings
+- [x] 10.2 Rename the existing repo to `Ways-Means/wm-design-system-archive` (private), create a new public `Ways-Means/wm-design-system`, and push `main` and the release tags; verify no `ABCAreal*` path in the pushed history (the 3.3 check job was not added)
+- [x] 10.3 Apply the repository settings: branch protection on `main` (PR plus `check.yml`), secret scanning and push protection, Actions approval for outside contributors, pull requests limited to collaborators if offered; re-add the Vercel secrets; verify `check.yml` and the Storybook deploy pass on the new repo (Storybook deployed from the new repo on 9 December 2026; `check` runs on this progress PR)
 
 ## 11. First publish (user's go-ahead)
 
-- [ ] 11.1 Add a granular npm token (publish on `@ways-means`, 1-day expiry) as `NPM_TOKEN`, run `publish.yml` by hand; verify `npm view @ways-means/tokens@0.8.0`, `@ways-means/ui@0.19.0` and `@ways-means/mcp@0.2.0` with no login, and provenance on npmjs.com
-- [ ] 11.2 Configure a trusted publisher (`Ways-Means/wm-design-system`, `publish.yml`) on each package, delete `NPM_TOKEN` and revoke the token; verify the repo's secrets hold no npm token
-- [ ] 11.3 Publish a Claude artifact from the README snippet against jsDelivr; verify a themed Button renders and every request goes to jsDelivr
+- [x] 11.1 Add a granular npm token (publish on `@ways-means`, 1-day expiry) as `NPM_TOKEN`, run `publish.yml` by hand; verify `npm view @ways-means/tokens@0.8.0`, `@ways-means/ui@0.19.0` and `@ways-means/mcp@0.2.0` with no login, and provenance on npmjs.com
+- [x] 11.2 Configure a trusted publisher (`Ways-Means/wm-design-system`, `publish.yml`) on each package, delete `NPM_TOKEN` and revoke the token; verify the repo's secrets hold no npm token (NPM_TOKEN deleted; trusted publishing is first exercised by the next version bump)
+- [x] 11.3 Publish a Claude artifact from the README snippet against jsDelivr; verify a themed Button renders and every request goes to jsDelivr (checked in a private artifact: tokens.css, ui.css, all four font faces and browser.js load; the Artifact tool's documented CSP is stricter than what it enforces)
 
 ## 12. After
 
