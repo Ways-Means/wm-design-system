@@ -23,17 +23,20 @@ const fringes = [
 
 const KEY = "storybook.table-tools.widths";
 
-// Fringes whose columns can be made wider: the handles sit in the heads' aside.
-function Widths() {
-  const columns = useColumnWidths({ storageKey: KEY, usual: [80, 220, 100, 120] });
+const NAMES = ["Code", "Name", "Percent", "Flat amount"];
+
+// Fringes whose columns can be made wider or narrower: Name, the widest, takes
+// the rest, and each edge sits in the head to its right.
+function Widths({ storageKey = KEY }: { storageKey?: string }) {
+  const columns = useColumnWidths({ storageKey, usual: [80, 220, 100, 120], names: NAMES });
   return (
-    <div className="w-[600px]">
+    <div className="w-[600px] overflow-x-auto">
       <Table aria-label="Fringes" {...columns.tableProps}>
         {columns.colgroup}
         <TableHeader>
           <TableRow>
-            {["Code", "Name", "Percent", "Flat amount"].map((name, i) => (
-              <TableHead key={name} numeric={i >= 2} aside={columns.handle(i, name)}>
+            {NAMES.map((name, i) => (
+              <TableHead key={name} numeric={i >= 2} aside={columns.edge(i)}>
                 {name}
               </TableHead>
             ))}
@@ -145,26 +148,68 @@ export const ColumnWidths: Story = {
     return <Widths />;
   },
   play: async ({ canvas, canvasElement }) => {
+    const table = canvasElement.querySelector("table")!;
+    const [c0, n0, p0, f0] = NAMES.map((n) => widthOf(canvas, n));
+    await expect([c0, p0, f0].map(Math.round)).toEqual([80, 100, 120]);
+    await expect(table.style.tableLayout).toBe("fixed");
+    // Code's edge, five steps wider: only Code grows, and Name gives the room.
     const code = canvas.getByRole("separator", { name: "Width of Code" });
-    const [c0, n0, p0] = ["Code", "Name", "Percent"].map((n) => widthOf(canvas, n));
-    await expect(canvas.queryByRole("separator", { name: "Width of Flat amount" })).toBeNull();
-    // Five steps wider: Name gives the difference, Percent keeps its width.
     code.focus();
     for (let i = 0; i < 5; i++) await userEvent.keyboard("{ArrowRight}");
-    await waitFor(() => expect(widthOf(canvas, "Code")).toBeGreaterThan(c0 + 30));
-    await expect(widthOf(canvas, "Code") + widthOf(canvas, "Name")).toBeCloseTo(c0 + n0, 0);
-    await expect(widthOf(canvas, "Percent")).toBeCloseTo(p0, 0);
-    // Kept, as the app's key says.
-    const kept = JSON.parse(localStorage.getItem(KEY) ?? "null") as number[];
-    await expect(kept[0]).toBeGreaterThan(80);
+    await waitFor(() => expect(Math.round(widthOf(canvas, "Code"))).toBe(120));
+    await expect(Math.round(widthOf(canvas, "Name"))).toBe(Math.round(n0 - 40));
+    await expect(Math.round(widthOf(canvas, "Percent"))).toBe(100);
+    await expect((JSON.parse(localStorage.getItem(KEY) ?? "null") as number[])[0]).toBe(120);
+    // Right of Name, an edge sizes the column after it: dragged 30px left,
+    // Flat amount is 30px wider and Percent keeps its width.
+    const flat = canvas.getByRole("separator", { name: "Width of Flat amount" });
+    const x = flat.getBoundingClientRect().left + 6;
+    fireEvent.pointerDown(flat, { button: 0, pointerId: 1, clientX: x, clientY: 10 });
+    fireEvent.pointerMove(flat, { pointerId: 1, clientX: x - 30, clientY: 10 });
+    fireEvent.pointerUp(flat, { pointerId: 1, clientX: x - 30, clientY: 10 });
+    await waitFor(() => expect(Math.round(widthOf(canvas, "Flat amount"))).toBe(150));
+    await expect(Math.round(widthOf(canvas, "Percent"))).toBe(100);
+    await expect(Math.round(widthOf(canvas, "Name"))).toBe(Math.round(n0 - 70));
+    // The edge can be taken either side of its line.
+    const line = canvas.getByRole("columnheader", { name: "Code" }).getBoundingClientRect();
+    const mid = line.top + line.height / 2;
+    await expect(document.elementFromPoint(line.right - 4, mid)).toBe(code);
+    await expect(document.elementFromPoint(line.right + 4, mid)).toBe(code);
+    // Much wider: the others keep their widths and the table outgrows its box.
+    code.focus();
+    for (let i = 0; i < 13; i++) await userEvent.keyboard("{Shift>}{ArrowRight}{/Shift}");
+    await waitFor(() => expect(Math.round(widthOf(canvas, "Code"))).toBe(536));
+    await expect(Math.round(widthOf(canvas, "Percent"))).toBe(100);
+    await expect(widthOf(canvas, "Name")).toBeGreaterThanOrEqual(110);
+    await expect(table.getBoundingClientRect().width).toBeGreaterThan(600);
     // Never narrower than 28px.
     for (let i = 0; i < 40; i++) await userEvent.keyboard("{Shift>}{ArrowLeft}{/Shift}");
-    await expect(Math.round(widthOf(canvas, "Code"))).toBeGreaterThanOrEqual(28);
+    await expect(Math.round(widthOf(canvas, "Code"))).toBe(28);
     // Enter puts back the usual widths.
     await userEvent.keyboard("{Enter}");
-    await waitFor(() => expect(widthOf(canvas, "Code")).toBeCloseTo(c0, 0));
+    await waitFor(() => expect(Math.round(widthOf(canvas, "Code"))).toBe(80));
     await expect(JSON.parse(localStorage.getItem(KEY) ?? "null")).toEqual([80, 220, 100, 120]);
-    await expect(canvasElement.querySelector("table")?.style.tableLayout).toBe("fixed");
+  },
+};
+
+const NARROW = "storybook.table-tools.widths-narrow";
+
+export const KeptOutsideTheLimits: Story = {
+  name: "Kept outside the limits",
+  tags: ["!autodocs"],
+  render: () => {
+    localStorage.setItem(NARROW, JSON.stringify([20, 220, 100, 120]));
+    return <Widths storageKey={NARROW} />;
+  },
+  play: async ({ canvas }) => {
+    // A column kept narrower than 28px isn't moved by pressing its edge.
+    await expect(Math.round(widthOf(canvas, "Code"))).toBe(20);
+    const code = canvas.getByRole("separator", { name: "Width of Code" });
+    const x = code.getBoundingClientRect().left + 6;
+    fireEvent.pointerDown(code, { button: 0, pointerId: 1, clientX: x, clientY: 10 });
+    fireEvent.pointerMove(code, { pointerId: 1, clientX: x, clientY: 10 });
+    fireEvent.pointerUp(code, { pointerId: 1, clientX: x, clientY: 10 });
+    await expect(Math.round(widthOf(canvas, "Code"))).toBe(20);
   },
 };
 

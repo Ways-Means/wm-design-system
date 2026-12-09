@@ -10,9 +10,17 @@ import { ResizeHandle } from "./resize-handle";
 export type ColumnWidthsOptions = {
   /** Where the widths are kept in local storage, whole: "the-means.columns.fringes-2". */
   storageKey: string;
-  /** Each column's usual width. Columns share the table's width in these proportions. */
+  /** Each column's usual width in pixels. */
   usual: number[];
+  /** Each column's name, for its edge: "Width of Code". */
+  names: string[];
+  /** The column that takes the rest of the table's width. By default the widest in `usual`. */
+  fill?: number;
 };
+
+// No column narrower or wider than these, unless it already is.
+const LEAST_COLUMN = 28;
+const MOST_COLUMN = 1200;
 
 function storedWidths(key: string, usual: number[]): number[] {
   try {
@@ -25,19 +33,24 @@ function storedWidths(key: string, usual: number[]): number[] {
   return usual;
 }
 
+/** The first of the widest columns. */
+const widest = (usual: number[]) => usual.indexOf(Math.max(...usual));
+
 /**
- * Columns that share out their table's width, with a handle at each heading's
- * right edge to make a column wider or narrower. Spread `tableProps` on the
- * Table, put `colgroup` first inside it, and give each TableHead
- * `aside={handle(i, name)}`. Widths are kept under `storageKey`.
+ * Columns each with their own width, one of them taking the rest of the
+ * table's, with a handle on each edge between headings to make a column wider
+ * or narrower. Spread `tableProps` on the Table, put `colgroup` first inside
+ * it, and give each TableHead `aside={edge(i)}`. Widths are kept under
+ * `storageKey`.
  */
-function useColumnWidths({ storageKey, usual }: ColumnWidthsOptions) {
-  const [widths, setWidths] = React.useState(() => storedWidths(storageKey, usual));
-  const shares = widths.length === usual.length ? widths : usual;
+function useColumnWidths({ storageKey, usual, names, fill: fillAt }: ColumnWidthsOptions) {
+  const [kept, setWidths] = React.useState(() => storedWidths(storageKey, usual));
+  const widths = kept.length === usual.length ? kept : usual;
+  const fill = fillAt ?? widest(usual);
   const ref = React.useRef<HTMLTableElement>(null);
-  const total = shares.reduce((a, b) => a + b, 0);
-  // Narrower than this, the table's window scrolls sideways.
-  const least = Math.max(shares.length * 64, Math.round(total * 0.5));
+  // Narrower than this, the table overflows and its container scrolls sideways.
+  const least =
+    widths.reduce((sum, w, k) => (k === fill ? sum : sum + w), 0) + Math.max(64, Math.round(usual[fill] / 2));
 
   const keep = (next: number[]) => {
     try {
@@ -46,20 +59,7 @@ function useColumnWidths({ storageKey, usual }: ColumnWidthsOptions) {
       // Kept for this visit only.
     }
   };
-
-  // The table's width on screen: a column's share per pixel.
-  const [wide, setWide] = React.useState(0);
-  React.useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const observer = new ResizeObserver(() => setWide(el.getBoundingClientRect().width));
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
-  const scale = total / (wide || total);
-  /** Column `i` at `share`, the one after it giving or taking the difference. */
-  const shared = (i: number, share: number) =>
-    shares.map((w, k) => (k === i ? share : k === i + 1 ? shares[i] + shares[i + 1] - share : w));
+  const sized = (k: number, w: number) => widths.map((was, j) => (j === k ? w : was));
   const usually = () => {
     setWidths(usual);
     keep(usual);
@@ -67,30 +67,34 @@ function useColumnWidths({ storageKey, usual }: ColumnWidthsOptions) {
 
   const colgroup = (
     <colgroup>
-      {shares.map((w, i) => (
-        <col key={i} style={{ width: `${((w / total) * 100).toFixed(3)}%` }} />
+      {widths.map((w, k) => (
+        // The fill column has no width, so it takes what the others leave.
+        <col key={k} style={k === fill ? undefined : { width: `${w}px` }} />
       ))}
     </colgroup>
   );
-  /** The handle at the right edge of heading `i`, named for the column it sizes. */
-  const handle = (i: number, name: string): React.ReactNode => {
-    if (i >= shares.length - 1) return null;
-    // No column narrower than 28px.
-    const narrowest = 28 * scale;
+  /**
+   * The edge on heading `i`'s left. Left of the fill column it sizes the
+   * column before it; right of the fill column, the column it is in, which
+   * grows as the edge moves left. Either way the line follows the pointer.
+   */
+  const edge = (i: number): React.ReactNode => {
+    if (i < 1 || i >= widths.length) return null;
+    const k = i - 1 < fill ? i - 1 : i;
+    const w = widths[k];
     return (
       <ResizeHandle
-        // Against the head's right edge, with its line on the edge: heads are
-        // sticky, so each sits over the one before it.
-        className="absolute inset-y-0 right-0 z-[4] after:right-0 after:left-auto after:translate-x-0"
-        aria-label={`Width of ${name}`}
+        // Centred on the line, reaching over the head before it: heads are
+        // sticky, so each paints over the one before, and this one is later.
+        className="absolute inset-y-0 -left-1.5 z-[4]"
+        aria-label={`Width of ${names[k] ?? `column ${k + 1}`}`}
         title="Drag, or use the arrow keys, to make this column wider or narrower. Double-click for the usual widths."
-        value={shares[i]}
-        min={narrowest}
-        max={shares[i] + shares[i + 1] - narrowest}
-        step={8 * scale}
-        scale={scale}
-        onValueChange={(share) => setWidths(shared(i, share))}
-        onValueCommit={(share) => keep(shared(i, share))}
+        value={w}
+        min={Math.min(LEAST_COLUMN, w)}
+        max={Math.max(MOST_COLUMN, w)}
+        reverse={k === i}
+        onValueChange={(next) => setWidths(sized(k, next))}
+        onValueCommit={(next) => keep(sized(k, next))}
         onDoubleClick={(e) => {
           e.preventDefault();
           usually();
@@ -107,7 +111,7 @@ function useColumnWidths({ storageKey, usual }: ColumnWidthsOptions) {
     ref,
     style: { tableLayout: "fixed", width: "100%", minWidth: least } satisfies React.CSSProperties,
   };
-  return { tableProps, colgroup, handle };
+  return { tableProps, colgroup, edge };
 }
 
 /**

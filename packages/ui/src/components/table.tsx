@@ -170,7 +170,9 @@ function TableHead({
       scope={scope}
       aria-sort={sort}
       aria-labelledby={label}
-      style={stuck(sticky, style)}
+      // An aside (a column's edge) reaches past the head's box, so an app's
+      // own overflow rule mustn't clip it; the label truncates itself instead.
+      style={aside ? { ...stuck(sticky, style), overflow: "visible" } : stuck(sticky, style)}
       className={cn(
         edge,
         "sticky top-0 z-1 bg-muted text-[length:var(--wm-size-text-xs)] font-medium text-muted-foreground",
@@ -194,6 +196,7 @@ function TableHead({
           className={cn(
             "flex h-full w-full cursor-pointer items-center gap-1 rounded-none border-0 bg-transparent px-2 py-0 text-left text-inherit shadow-none outline-none [font:inherit] hover:bg-transparent focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset",
             numeric && "flex-row-reverse",
+            aside && "overflow-hidden",
             !focus && "hover:text-foreground",
             !focus && sort !== "none" && "text-foreground",
           )}
@@ -206,7 +209,9 @@ function TableHead({
           />
         </button>
       ) : aside ? (
-        <span id={label}>{children}</span>
+        <span id={label} className="block truncate">
+          {children}
+        </span>
       ) : (
         children
       )}
