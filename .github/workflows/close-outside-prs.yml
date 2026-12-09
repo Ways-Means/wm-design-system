@@ -1,0 +1,24 @@
+name: Close outside pull requests
+
+# Changes come only from members of the Ways-Means organisation (see
+# CONTRIBUTING.md). A pull request from anyone else is closed with a note.
+# pull_request_target runs with this repository's token, so this job never
+# checks out or runs the pull request's code: it only reads who opened it.
+on:
+  pull_request_target:
+    types: [opened, reopened]
+
+permissions:
+  pull-requests: write
+
+jobs:
+  close:
+    if: ${{ !contains(fromJSON('["OWNER", "MEMBER", "COLLABORATOR"]'), github.event.pull_request.author_association) }}
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Close with a note
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.html_url }}
+        run: |
+          gh pr close "$PR" --comment "Thanks for this. Changes to this design system come only from members of the Ways-Means organisation, so this pull request has been closed. Issues are welcome: see CONTRIBUTING.md."

@@ -1,34 +1,100 @@
 # Ways & Means design system
 
-Design tokens and components shared by Ways & Means apps, documented in
-Storybook. The tokens are the system: DTCG JSON in `packages/tokens/src`, built
-by Style Dictionary into everything else. The components (`@ways-means/ui`) are
-shadcn/ui on Radix and Tailwind v4, taking every value from the tokens.
+The design tokens and components of [Ways & Means](https://ways-means.co),
+public on npm under the MIT licence and documented in Storybook. The tokens
+are the system: DTCG JSON in `packages/tokens/src`, built by Style Dictionary
+into everything else. The components are shadcn/ui on Radix and Tailwind v4,
+taking every value from the tokens.
 
-**Storybook:** https://wm-design-system.vercel.app (public, not indexed by
-search engines). It is deployed by `.github/workflows/storybook.yml` from
-`main` after the tests pass; each pull request gets a preview link in its run
-summary. It sits in the DB13 Vercel team for now and needs the `VERCEL_TOKEN`
-repo secret (a DB13-scoped Vercel token with an expiry).
-
-| Path | What it is |
+| Package | What it is |
 |---|---|
-| `packages/tokens/src/primitives` | Palette, type sizes, space, radii, typefaces |
-| `packages/tokens/src/roles.json` | Every role (shadcn names plus `warn`, `good`, `stage.*`, `category.*`), what it is for, and The Means' old name for it |
-| `packages/tokens/src/themes.json` | The themes and the files each is built from |
-| `packages/tokens/src/themes` | Each theme's values for the roles: `means` (light, dark), `board` (dark), `site` (light, from ways-means.co) |
-| `packages/tokens/dist` | Built: `tokens.css`, `theme.css` (Tailwind v4), `tailwind-preset.cjs` (v3), `WMTokens.swift`, `tokens.json`, `fonts.css` with `fonts/` (Inter) |
-| `packages/ui` | `@ways-means/ui`: the components (TypeScript, built with `tsup`) and `styles.css` |
-| `apps/storybook` | Token pages drawn from `tokens.json`, and a page per component |
-| `packages/mcp` | Read-only MCP server that answers questions about the tokens |
+| [`@ways-means/tokens`](https://www.npmjs.com/package/@ways-means/tokens) | CSS variables, a Tailwind v4 theme and v3 preset, Swift values, `tokens.json`, and the fonts (Inter, JetBrains Mono) |
+| [`@ways-means/ui`](https://www.npmjs.com/package/@ways-means/ui) | React components, plus a compiled stylesheet and a one-file browser build for pages with no build step |
+| [`@ways-means/mcp`](https://www.npmjs.com/package/@ways-means/mcp) | A read-only MCP server that lets agents look tokens up by any name |
 
+**Storybook:** https://wm-design-system.vercel.app (not indexed by search
+engines). It is deployed by `.github/workflows/storybook.yml` from `main`
+after the tests pass; each pull request gets a preview link in its run summary.
+
+## Use in an artifact (no build step)
+
+A static page, such as a Claude artifact, can use the system straight from
+jsDelivr: three stylesheets and one module. Pin the versions.
+
+```html
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@ways-means/tokens@0.8.0/dist/tokens.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@ways-means/tokens@0.8.0/dist/fonts.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@ways-means/ui@0.19.0/dist/ui.css" />
+
+<div id="root" class="bg-background text-foreground"></div>
+<script type="module">
+  import { html, render, React, Button } from "https://cdn.jsdelivr.net/npm/@ways-means/ui@0.19.0/dist/browser.js";
+
+  function App() {
+    const [saved, setSaved] = React.useState(false);
+    return html`
+      <main className="flex flex-col gap-4 p-6">
+        <h1 className="text-xl font-semibold">Budget summary</h1>
+        <${Button} variant="primary" onClick=${() => setSaved(true)}>${saved ? "Saved" : "Save"}<//>
+      </main>`;
+  }
+  render(html`<${App} />`, document.getElementById("root"));
+</script>
 ```
-npm install
-npm run build        # the tokens, then the components
-npm test             # tokens, components (typecheck, build, rules), then the MCP server
-npm run storybook    # http://localhost:6006
-npm run mcp          # the MCP server, on stdio
+
+- `ui.css` holds the components' styles and the utilities a page needs around
+  them (layout, spacing, type, and every colour role as `bg-`, `text-` and
+  `border-`), compiled; it includes Tailwind's base styles. It isn't all of
+  Tailwind: for anything else, use the role variables (`var(--wm-primary)`).
+- `browser.js` has React, ReactDOM and [htm](https://github.com/developit/htm)
+  inside. Take `React` from it, so the page has one React; `html` writes
+  markup without a compiler and `render` puts it on the page.
+- The full page is on Storybook's **Use in an artifact** page.
+
+## Use in an app
+
+Install with a pinned version; no registry setup or token is needed:
+
+```sh
+npm install --save-exact @ways-means/tokens@0.8.0 @ways-means/ui@0.19.0
 ```
+
+The components need React 19 and Tailwind v4. The app's stylesheet imports,
+in this order:
+
+```css
+@import "tailwindcss";
+@import "@ways-means/tokens/tokens.css";
+@import "@ways-means/tokens/fonts.css";
+@import "@ways-means/ui/styles.css";
+```
+
+`styles.css` brings the tokens' Tailwind theme and points Tailwind at the
+components' classes, so nothing else needs configuring. Then
+`import { Button, Field, Input } from "@ways-means/ui"`. Every component and
+variant is on its Storybook page, with its props.
+
+Tokens only: `@import "@ways-means/tokens/tokens.css";` (and `theme.css` for
+Tailwind v4, or the `@ways-means/tokens/tailwind-preset` preset for v3).
+
+**Fonts.** Every theme sets text in Inter and figures and code in JetBrains
+Mono, which most devices don't have. `fonts.css` loads both from the package
+itself (variable fonts, every weight, upright and italic), with no request to
+any other host; your bundler copies the files. `tokens.css` doesn't load any
+font. Both faces are under the SIL Open Font License; their licences ship
+beside them.
+
+Dialogs, menus, popovers and tooltips are drawn in a portal at the end of
+`<body>`, so put `data-wm-theme` and `data-theme` on `<html>` (or `<body>`),
+not on an inner element, or the overlays fall back to the default theme.
+
+Components only use the tokens: no literal colours, no Tailwind default
+palette, no `dark:` (light and dark come from the variables), each variant a
+typed prop. `npm test` enforces this.
+
+**Trying unpublished packages:** in the app,
+`npm install --no-save ../wm-design-system/packages/tokens` (after
+`npm run build` here) uses your local build until the next `npm ci`.
 
 ## Themes
 
@@ -41,117 +107,73 @@ fails if any theme leaves a role without a value.
 On a page, `tokens.css` applies `means` by default. `data-wm-theme="board"` or
 `"site"` on `<html>` (or any element, for a part of the page) switches theme,
 and `data-theme="light"|"dark"` overrides the device's appearance where the
-theme has both. To add a theme, add its file under `src/themes/` and an entry
-in `themes.json`.
-
-## Specs
-
-The system is specified with OpenSpec in `openspec/specs/` (tokens, themes,
-outputs, validation, Storybook, Figma, change intake). New work starts as a
-proposal in `openspec/changes/`; see `CLAUDE.md`.
-
-Change a token in the JSON, never in a built file. In The Means, `npm run dev`
-has dials (bottom right) to try values live; **Export changes** gives a DTCG
-file to merge into `src/themes/`.
-
-Figma: [Ways & Means Design System](https://www.figma.com/design/b7iGYLKt8osuuMeRIVizvM)
-(variables and token pages, pushed from `tokens.json`; never edited by hand).
-For now it is in a personal Figma team, not a Ways & Means one.
-
-Repo: https://github.com/Ways-Means/wm-design-system (private).
-
-## Using the tokens in an app
-
-The tokens are published as `@ways-means/tokens` to the Ways-Means org's
-private npm registry on GitHub Packages. In the app (next to its
-`package.json`), add an `.npmrc`:
-
-```
-@ways-means:registry=https://npm.pkg.github.com
-//npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}
-```
-
-and pin an exact version: `npm install --save-exact @ways-means/tokens@0.1.0`.
-Then `@import "@ways-means/tokens/tokens.css";` (and `theme.css` for
-Tailwind v4, or the `@ways-means/tokens/tailwind-preset` preset for v3).
-
-`means` and `site` set text in Inter, which most devices don't have. Add
-`@import "@ways-means/tokens/fonts.css";` to load it: Inter's variable fonts
-(every weight, normal and italic) from the package itself, with no request to
-Google or any other host. Your bundler copies the files. Without it, text
-falls back to the system font. `tokens.css` doesn't load any font.
-
-- **On your machine**, `NODE_AUTH_TOKEN` must be a GitHub token that can read
-  packages. Once: `gh auth refresh -s read:packages`; then
-  `export NODE_AUTH_TOKEN=$(gh auth token)` (e.g. in your shell profile).
-  Without it `npm install` fails with 401 from `npm.pkg.github.com`.
-- **On GitHub Actions**, give the job `permissions: packages: read`, set up
-  Node with `registry-url: https://npm.pkg.github.com` and
-  `scope: "@ways-means"`, and set `NODE_AUTH_TOKEN: ${{ github.token }}`. No
-  secret is needed, but the repo must be given access once: package settings →
-  Manage Actions access → add the repo (Read). Without it, 403.
-- **Trying unpublished tokens**: in the app,
-  `npm install --no-save ../../wm-design-system/packages/tokens` (after
-  `npm run build` here) uses your local build until the next `npm ci`.
-
-## Using the components in an app
-
-`@ways-means/ui` installs the same way as the tokens (same `.npmrc`, pinned
-exactly, Actions access granted once per repo) and needs React 19 and
-Tailwind v4: `npm install --save-exact @ways-means/ui@0.17.0 @ways-means/tokens@0.7.0`.
-The app's stylesheet imports, in this order:
-
-```css
-@import "tailwindcss";
-@import "@ways-means/tokens/tokens.css";
-@import "@ways-means/tokens/fonts.css";   /* if the theme uses Inter or Areal */
-@import "@ways-means/ui/styles.css";
-```
-
-`styles.css` brings the tokens' Tailwind theme and points Tailwind at the
-components' classes, so nothing else needs configuring. Then
-`import { Button, Field, Input } from "@ways-means/ui"`. Every component and
-variant is on its Storybook page, with its props.
-
-Dialogs, menus, popovers and tooltips are drawn in a portal at the end of
-`<body>`, so put `data-wm-theme` and `data-theme` on `<html>` (or `<body>`),
-not on an inner element, or the overlays fall back to the default theme.
-
-Components only use the tokens: no literal colours, no Tailwind default
-palette, no `dark:` (light and dark come from the variables), each variant a
-typed prop. `npm test` enforces this.
+theme has both.
 
 ## MCP server
 
-`packages/mcp` is a read-only MCP server so agents can use the tokens without
-guessing names. It answers from the built `tokens.json` (run `npm run build`
-first) and changes nothing.
+`@ways-means/mcp` lets agents use the tokens without guessing names. It
+answers from the `@ways-means/tokens` installed beside it and changes nothing.
+
+```sh
+claude mcp add wm-design-system -- npx -y @ways-means/mcp
+```
 
 | Tool | Gives |
 |---|---|
 | `get_system` | themes and appearances, how to apply them, what to import, the rules |
 | `find_tokens` | roles matching a name, purpose ("error text") or value ("#ff5f1f") |
-| `get_token` | one role by any name: `color.primary`, `--wm-primary`, `--color-primary`, `primary`, or The Means' old `--accent-fill` |
+| `get_token` | one role by any name: `color.primary`, `--wm-primary`, `--color-primary`, `primary` |
 | `get_theme` | every role's value in one theme and appearance |
 | `compare_themes` | the roles that differ between themes |
 
-To use it from Claude Code in any project on this machine:
+## Working on it
 
+| Path | What it is |
+|---|---|
+| `packages/tokens/src/primitives` | Palette, type sizes, space, radii, typefaces |
+| `packages/tokens/src/roles.json` | Every role (shadcn names plus `warn`, `good`, `stage.*`, `category.*`) and what it is for |
+| `packages/tokens/src/themes.json` | The themes and the files each is built from |
+| `packages/tokens/src/themes` | Each theme's values for the roles: `means` (light, dark), `board` (dark), `site` (light) |
+| `packages/tokens/src/fonts` | Inter and JetBrains Mono, with their licences |
+| `packages/ui` | The components (TypeScript, built with `tsup`), `styles.css`, and the `ui.css` and `browser.js` builds |
+| `apps/storybook` | Token pages drawn from `tokens.json`, and a page per component |
+| `packages/mcp` | The MCP server |
+
+```sh
+npm install
+npm run build        # the tokens, then the components
+npm test             # tokens, components (typecheck, build, rules), then the MCP server
+npm run storybook    # http://localhost:6006
+npm run mcp          # the MCP server, on stdio, from this checkout
 ```
-claude mcp add --scope user wm-design-system -- node /path/to/wm-design-system/packages/mcp/src/server.mjs
-```
+
+The system is specified with OpenSpec in `openspec/specs/`. New work starts as
+a proposal in `openspec/changes/`; see `CLAUDE.md`. Change a token in the
+JSON, never in a built file.
+
+Figma: [Ways & Means Design System](https://www.figma.com/design/b7iGYLKt8osuuMeRIVizvM)
+(variables and token pages, pushed from `tokens.json`; never edited by hand).
+
+Changes come from members of the Ways-Means organisation; issues are welcome.
+See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Releasing
 
 Publishing is automatic: `.github/workflows/publish.yml` runs on every push to
-`main` that touches `packages/tokens` or `packages/ui`, runs the tests and the
-Storybook build, and publishes each package whose `package.json` has a version
-that isn't published yet. A change without a version bump publishes nothing
-(the job says so).
+`main` that touches a package, runs the tests and the Storybook build, and
+publishes each package whose `package.json` has a version that isn't on npm
+yet, with provenance, through npm trusted publishing (no stored token). A
+change without a version bump publishes nothing (the job says so).
 
 Versions follow semver. Before 1.0: a changed value or a new role is a minor
-bump; a renamed or removed role is a minor bump, marked breaking in the Figma
-changelog; a fix that keeps the specs true is a patch. For the components, a new
+bump; a renamed or removed role or primitive is a minor bump, marked breaking;
+a fix that keeps the specs true is a patch. For the components, a new
 component, variant or prop is a minor bump; renaming or removing one, or
-visibly changing an existing variant, is a minor bump marked breaking. Apps take
-a new version by changing their pinned version.
+visibly changing an existing variant, is a minor bump marked breaking. For the
+MCP server, a new tool or a changed answer is a minor bump. Apps take a new
+version by changing their pinned version.
+
+## Licence
+
+MIT, © Ways & Means. The fonts are under the SIL Open Font License 1.1; see
+`packages/tokens/src/fonts`.

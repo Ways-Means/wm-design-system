@@ -1,19 +1,33 @@
 {
   "name": "@ways-means/tokens",
-  "version": "0.7.0",
+  "version": "0.8.0",
   "type": "module",
   "description": "Ways & Means design tokens: the one source for CSS variables, Tailwind, Swift, Figma and Storybook.",
+  "keywords": [
+    "design-tokens",
+    "dtcg",
+    "css-variables",
+    "tailwind",
+    "ways-means"
+  ],
+  "homepage": "https://wm-design-system.vercel.app",
+  "bugs": {
+    "url": "https://github.com/Ways-Means/wm-design-system/issues"
+  },
+  "license": "MIT",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/Ways-Means/wm-design-system.git",
     "directory": "packages/tokens"
   },
   "publishConfig": {
-    "registry": "https://npm.pkg.github.com"
+    "access": "public",
+    "provenance": true
   },
   "files": [
     "dist",
-    "src"
+    "src",
+    "!src/fonts"
   ],
   "exports": {
     "./tokens.css": "./dist/tokens.css",

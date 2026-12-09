@@ -61,7 +61,7 @@ export const BrandPalette: Story = {
 export const CostCategories: Story = {
   name: "Cost categories",
   render: () => (
-    <Page title="Cost categories" intro="The tints The Means gives each kind of recorded cost.">
+    <Page title="Cost categories" intro="A tint for each kind of recorded cost, with text that reads on it.">
       <Categories />
       <Swatches filter={(r) => r.path.startsWith("color.category.")} />
     </Page>
@@ -70,7 +70,7 @@ export const CostCategories: Story = {
 
 export const Type: Story = {
   render: () => (
-    <Page title="Type" intro="The type steps, in the theme's text face and its figure face; then every typeface the tokens offer, including ones to try with the dials.">
+    <Page title="Type" intro="The type steps, in the theme's text face and its figure face; then every typeface the tokens offer: Inter and JetBrains Mono, shipped in fonts.css, and the system faces.">
       <TypeScale />
       <Typefaces />
     </Page>

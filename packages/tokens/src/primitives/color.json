@@ -9,7 +9,7 @@
       "$value": "#000000"
     },
     "gray": {
-      "$description": "The Means' system greys (light and dark).",
+      "$description": "Neutral greys for surfaces, rules and text, light and dark.",
       "50": {
         "$value": "#f5f5f7"
       },

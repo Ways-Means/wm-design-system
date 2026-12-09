@@ -1,6 +1,6 @@
 // Run after build.mjs (npm test does both).
 import assert from "node:assert/strict";
-import { readFile } from "node:fs/promises";
+import { readdir, readFile } from "node:fs/promises";
 import test from "node:test";
 
 const tokens = JSON.parse(await readFile(new URL("dist/tokens.json", import.meta.url), "utf8"));
@@ -8,6 +8,7 @@ const css = await readFile(new URL("dist/tokens.css", import.meta.url), "utf8");
 const appearances = Object.entries(tokens.themes).flatMap(([theme, { appearances }]) =>
   appearances.map((appearance) => `${theme}.${appearance}`),
 );
+const role = (path) => tokens.roles.find((r) => r.path === path);
 
 // Every variable The Means had before the tokens (web/src/styles.css, :root).
 const means = [
@@ -50,11 +51,12 @@ test("tokens.css declares every role", () => {
   for (const role of tokens.roles) assert.ok(css.includes(`${role.css}:`), role.css);
 });
 
-test("The Means uses Inter, with the system monospace", () => {
-  const role = (path) => tokens.roles.find((r) => r.path === path);
-  for (const key of ["means.light", "means.dark"]) {
+test("every theme reads in Inter, with JetBrains Mono for figures and code", () => {
+  for (const key of appearances) {
+    assert.equal(role("font.sans").values[key].alias, "typeface.inter", key);
+    assert.equal(role("font.mono").values[key].alias, "typeface.jetbrains-mono", key);
     assert.match(String(role("font.sans").values[key].value), /^Inter,/, key);
-    assert.match(String(role("font.mono").values[key].value), /^ui-monospace,/, key);
+    assert.match(String(role("font.mono").values[key].value), /^'JetBrains Mono',.* monospace$/, key);
   }
 });
 
@@ -64,21 +66,36 @@ test("fonts.css loads every face from the package only, and tokens.css doesn't l
   assert.deepEqual(urls, [
     "./fonts/InterVariable.woff2",
     "./fonts/InterVariable-Italic.woff2",
-    "./fonts/ABCArealVariable.woff2",
-    "./fonts/ABCArealVariable.woff2",
+    "./fonts/JetBrainsMono-Variable.woff2",
+    "./fonts/JetBrainsMono-Variable-Italic.woff2",
   ]);
   for (const url of urls) await readFile(new URL(`dist/${url.slice(2)}`, import.meta.url));
   assert.match(fonts, /font-family: "Inter";[^}]*font-weight: 100 900;/);
-  assert.match(fonts, /font-family: "ABC Areal";[^}]*font-weight: 400 700;/);
+  assert.match(fonts, /font-family: "JetBrains Mono";[^}]*font-style: italic;[^}]*font-weight: 100 800;/);
   assert.doesNotMatch(css, /fonts\.css|@font-face/);
 });
 
-test("Areal is a typeface to try, which no theme uses yet", () => {
-  const areal = tokens.primitives.find((p) => p.path === "typeface.areal");
-  assert.match(String(areal.value), /^'ABC Areal',.* sans-serif$/);
+test("the package ships only fonts it may pass on, each with its licence", async () => {
+  const shipped = (await readdir(new URL("dist/fonts/", import.meta.url))).sort();
+  assert.deepEqual(shipped, [
+    "Inter-OFL.txt",
+    "InterVariable-Italic.woff2",
+    "InterVariable.woff2",
+    "JetBrainsMono-OFL.txt",
+    "JetBrainsMono-Variable-Italic.woff2",
+    "JetBrainsMono-Variable.woff2",
+  ]);
+  const fonts = await readFile(new URL("dist/fonts.css", import.meta.url), "utf8");
+  assert.doesNotMatch(JSON.stringify(tokens) + fonts, /areal/i);
+  // A typeface a theme uses is either shipped or on the device.
+  const system = new Set(["typeface.system", "typeface.system-mono", "typeface.helvetica"]);
   for (const path of ["font.sans", "font.mono"]) {
-    const role = tokens.roles.find((r) => r.path === path);
-    for (const key of appearances) assert.notEqual(role.values[key].alias, "typeface.areal", `${key} ${path}`);
+    for (const key of appearances) {
+      const alias = role(path).values[key].alias;
+      if (system.has(alias)) continue;
+      const family = String(tokens.primitives.find((p) => p.path === alias).value).split(",")[0].replace(/'/g, "");
+      assert.match(fonts, new RegExp(`font-family: "${family}";`), `${key} ${path}`);
+    }
   }
 });
 

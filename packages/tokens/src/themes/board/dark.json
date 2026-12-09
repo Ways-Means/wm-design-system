@@ -1,7 +1,7 @@
 {
   "color": {
     "$type": "color",
-    "$description": "From wm-statusboard app/globals.css: --wm-bg, --wm-plate, --wm-row, --wm-border, --wm-ink, --wm-muted and the stage colours. Roles not listed here come from The Means' dark appearance.",
+    "$description": "From wm-statusboard app/globals.css: --wm-bg, --wm-plate, --wm-row, --wm-border, --wm-ink, --wm-muted and the stage colours. Roles not listed here come from the means theme's dark appearance.",
     "background": { "$value": "{palette.slate.950}" },
     "foreground": { "$value": "{palette.slate.50}" },
     "card": { "$value": "{palette.slate.900}" },
@@ -26,10 +26,5 @@
     "default": { "$value": "{size.radius.6}" },
     "lg": { "$value": "{size.radius.8}" },
     "panel": { "$value": "{size.radius.8}" }
-  },
-  "font": {
-    "$type": "fontFamily",
-    "sans": { "$value": "{typeface.helvetica}" },
-    "mono": { "$value": "{typeface.jetbrains-mono}" }
   }
 }

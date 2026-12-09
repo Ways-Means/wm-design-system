@@ -46,7 +46,7 @@ export function Swatches({ filter }: { filter: (role: Role) => boolean }) {
   );
 }
 
-// Cost categories as The Means shows them: a pill of text on its tint.
+// Cost categories: a pill of text on its tint.
 export function Categories() {
   const names = [...new Set(roles.filter((r) => r.path.startsWith("color.category.")).map((r) => r.path.split(".")[2]))];
   return (
@@ -82,8 +82,8 @@ export function TypeScale() {
   );
 }
 
-// Every typeface the tokens offer, including ones no theme uses yet (they can
-// be tried with The Means' dials), drawn in its own face from fonts.css.
+// Every typeface the tokens offer, including system faces no theme uses,
+// drawn in its own face from fonts.css.
 const weights = [400, 500, 700];
 
 export function Typefaces() {
@@ -203,7 +203,6 @@ function MappingRow({ role }: { role: Role }) {
       <td>{role.tailwind ? <code>{role.tailwind}</code> : "—"}</td>
       <td>{role.shadcn ? <code>{role.shadcn}</code> : "—"}</td>
       <td>{role.swift ? <code>{role.swift}</code> : "—"}</td>
-      <td>{role.means ? <code>{role.means}</code> : "—"}</td>
       <td>
         {role.type === "color" && <span className="dot" style={{ background: `var(${role.css})` }} />}
         <span className="value">{value}</span>
@@ -222,7 +221,6 @@ export function Mapping() {
           <th>Tailwind v4</th>
           <th>shadcn</th>
           <th>Swift</th>
-          <th>The Means (old)</th>
           <th>Now</th>
         </tr>
       </thead>

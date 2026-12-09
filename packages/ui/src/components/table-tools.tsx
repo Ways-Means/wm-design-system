@@ -8,7 +8,7 @@ import { ResizeHandle } from "./resize-handle";
 // up. Each hook hands back parts; the app puts them where they go.
 
 export type ColumnWidthsOptions = {
-  /** Where the widths are kept in local storage, whole: "the-means.columns.fringes-2". */
+  /** Where the widths are kept in local storage, whole: "my-app.columns.fringes". */
   storageKey: string;
   /** Each column's usual width in pixels. */
   usual: number[];

@@ -5,7 +5,7 @@ import { BuildInfo } from "./build";
 
 # Ways & Means design system
 
-The tokens shared by Ways & Means apps: The Means, the statusboard and ways-means.co.
+The tokens and components of Ways & Means: `@ways-means/tokens`, `@ways-means/ui` and `@ways-means/mcp`, public on npm under the MIT licence. To use them in a page with no build step, such as a Claude artifact, see [Use in an artifact](?path=/docs/use-in-an-artifact--docs).
 
 <BuildInfo />
 
@@ -13,7 +13,7 @@ The tokens shared by Ways & Means apps: The Means, the statusboard and ways-mean
 
 1. **Primitives**: the palette, type sizes, space, radii and typefaces. Apps never use them directly.
 2. **Roles**: what a value is for, such as `background`, `primary`, `border` or `stage.production`. The colour names follow shadcn/ui, so shadcn components work unchanged.
-3. **Themes**: a full set of values for the roles, chosen with `data-wm-theme` on the page. `means` (The Means) has light and dark, `board` (the statusboard) is dark only, and `site` (ways-means.co) is light only. Switch them in the toolbar.
+3. **Themes**: a full set of values for the roles, chosen with `data-wm-theme` on the page. `means` (the default) has light and dark, `board` is dark only, and `site` is light only. Switch them in the toolbar.
 
 ## Where the truth is
 
@@ -22,13 +22,14 @@ The tokens shared by Ways & Means apps: The Means, the statusboard and ways-mean
 - `tokens.css`: `--wm-*` variables, light and dark following the device or `data-theme`, and the theme from `data-wm-theme`
 - `theme.css` for Tailwind v4 and `tailwind-preset.cjs` for Tailwind v3
 - `WMTokens.swift` for the macOS and iOS apps
-- `tokens.json`, which these pages, the Figma file and the dials in The Means all read
+- `tokens.json`, which these pages, the Figma file and the MCP server read
 
-Figma and the dials never feed back on their own.
+Figma never feeds back on its own: a change made there is brought into `src` on purpose.
 
 ## Proposing a change
 
-1. In The Means, run `npm run dev` and open the dials (bottom right).
-2. Move the dials until it looks right, in light and in dark.
-3. **Export changes** downloads `tokens-diff.json`.
-4. Merge it into `packages/tokens/src/themes/`, run `npm test` in `packages/tokens`, and open a pull request.
+Changes come from members of the Ways-Means organisation (see `CONTRIBUTING.md`); anyone can open an issue.
+
+1. Change the DTCG JSON in `packages/tokens/src`, by hand or from a tool that exports DTCG diffs.
+2. Run `npm test` in `packages/tokens`, and check the change here in light and dark.
+3. Open a pull request.

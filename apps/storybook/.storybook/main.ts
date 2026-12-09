@@ -3,10 +3,16 @@ import { createRequire } from "node:module";
 import type { StorybookConfig } from "@storybook/react-vite";
 import tailwindcss from "@tailwindcss/vite";
 
-// What the site was built from, shown on the Introduction page.
+// What the site was built from, shown on the Introduction page, and the
+// versions the artifact snippet pins.
 const require = createRequire(import.meta.url);
-const tokens = JSON.parse(readFileSync(require.resolve("@ways-means/tokens/package.json"), "utf8"));
-const build = { tokens: tokens.version as string, commit: process.env.GITHUB_SHA?.slice(0, 7) ?? "local" };
+const version = (name: string) =>
+  JSON.parse(readFileSync(require.resolve(`${name}/package.json`), "utf8")).version as string;
+const build = {
+  tokens: version("@ways-means/tokens"),
+  ui: version("@ways-means/ui"),
+  commit: process.env.GITHUB_SHA?.slice(0, 7) ?? "local",
+};
 
 const config: StorybookConfig = {
   framework: "@storybook/react-vite",
