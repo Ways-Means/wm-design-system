@@ -22,7 +22,7 @@ const rules = [
   "Pick a theme with data-wm-theme on <html> or on any element (means is the default when none is set). Pick light or dark with data-theme=\"light\"|\"dark\"; without it, the device decides. A theme with one appearance ignores data-theme.",
   "Load @ways-means/tokens/tokens.css once. With Tailwind v4 also import @ways-means/tokens/theme.css (bg-primary, text-muted-foreground, rounded-control …); with v3 use the @ways-means/tokens/tailwind-preset preset.",
   "Text on a fill uses that fill's pair: primary with primary-foreground, brand.orange with brand.orange-ink, category.<name>.bg with category.<name>.fg.",
-  "Never edit the built files (dist/). To change a token, change packages/tokens/src (DTCG JSON) and run npm test in packages/tokens. Figma and the dials in The Means are pushed from it, not read into it.",
+  "Never edit the built files (dist/). To change a token, change packages/tokens/src (DTCG JSON) and run npm test in packages/tokens. Figma and any app's dials are pushed from it, not read into it.",
   "If no role fits, say so and propose one; do not invent token names. Every name this server returns exists.",
 ];
 

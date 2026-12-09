@@ -1,17 +1,29 @@
 name: Publish packages
 
-# Publishes @ways-means/tokens and @ways-means/ui to the org's GitHub Packages
-# registry when main has a version of either that is not published yet. A
-# change without a version bump publishes nothing (see README, Releasing).
+# Publishes @ways-means/tokens, @ways-means/ui and @ways-means/mcp to npm
+# (public, with provenance) when main has a version of one that isn't
+# published yet. A change without a version bump publishes nothing (see
+# README, Releasing).
+#
+# Authentication is npm trusted publishing (OIDC): no token is stored. The
+# very first version of each package is published with a short-lived token in
+# NPM_TOKEN, since a trusted publisher can only be set on a package that
+# exists; npm tries OIDC first and falls back to that token, which is deleted
+# once trusted publishing is set up. Provenance needs a public repository, so
+# nothing is published while the repository is private.
 on:
   push:
     branches: [main]
-    paths: ["packages/tokens/**", "packages/ui/**", ".github/workflows/publish.yml"]
+    paths:
+      - "packages/tokens/**"
+      - "packages/ui/**"
+      - "packages/mcp/**"
+      - ".github/workflows/publish.yml"
   workflow_dispatch:
 
 permissions:
   contents: read
-  packages: write
+  id-token: write
 
 concurrency:
   group: publish-packages
@@ -19,22 +31,24 @@ concurrency:
 
 jobs:
   publish:
+    if: ${{ !github.event.repository.private }}
     runs-on: ubuntu-24.04
     env:
-      NODE_AUTH_TOKEN: ${{ github.token }}
+      NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-          registry-url: https://npm.pkg.github.com
-          scope: "@ways-means"
+          registry-url: https://registry.npmjs.org
+      # Trusted publishing needs npm 11.5.1 or later; Node 22 ships npm 10.
+      - run: npm install -g npm@11.21.3
       - run: npm ci
       - run: npm test
       - run: npm run build -w @ways-means/storybook
       - name: Publish each package whose version is new
         run: |
-          for pkg in tokens ui; do
+          for pkg in tokens ui mcp; do
             name="@ways-means/$pkg"
             version=$(node -p "require('./packages/$pkg/package.json').version")
             if npm view "$name@$version" version > /dev/null 2>&1; then

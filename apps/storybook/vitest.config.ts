@@ -21,4 +21,7 @@ const appearance = (name: "light" | "dark") => ({
   },
 });
 
-export default defineConfig({ test: { projects: [appearance("light"), appearance("dark")] } });
+// Plain checks of the pages' words, in Node.
+const copy = { test: { name: "copy", include: ["test/**/*.test.ts"], environment: "node" } };
+
+export default defineConfig({ test: { projects: [appearance("light"), appearance("dark"), copy] } });

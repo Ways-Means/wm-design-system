@@ -1,0 +1,19 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { ArtifactSnippet } from "./build";
+
+<Meta title="Use in an artifact" />
+
+# Use in an artifact
+
+A page with no build step, such as a Claude artifact, can use the tokens and components straight from jsDelivr. It needs three stylesheets and one module:
+
+- **`@ways-means/tokens/dist/tokens.css`**: the `--wm-*` variables for every theme.
+- **`@ways-means/tokens/dist/fonts.css`**: Inter and JetBrains Mono, loaded from the same package.
+- **`@ways-means/ui/dist/ui.css`**: the components' styles, compiled, with the utilities a page needs around them: layout (`flex`, `grid`, `gap-4`), spacing (`p-6`, `mt-2`), type (`text-sm`, `font-semibold`) and every colour role as `bg-`, `text-` and `border-` (`bg-card`, `text-muted-foreground`). Load it after `tokens.css`. It includes Tailwind's base styles.
+- **`@ways-means/ui/dist/browser.js`**: the components and hooks, with React, ReactDOM and [htm](https://github.com/developit/htm) inside. Take `React` from it too, so the page has one React. `html` writes markup without a compiler (html`<${Button} variant="primary">Save<//>`), and `render(element, container)` puts it on the page.
+
+Pin the versions, as here. To choose a theme, set `data-wm-theme="board"` or `"site"` on `<html>` (the default is `means`); `data-theme="light"` or `"dark"` fixes the appearance, otherwise the device decides.
+
+<ArtifactSnippet />
+
+Only the classes listed above are in `ui.css`, not all of Tailwind. For anything else, use the role variables directly: `style=${{ color: "var(--wm-primary)" }}`.

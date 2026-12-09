@@ -330,7 +330,7 @@
       "$value": "{typeface.inter}"
     },
     "mono": {
-      "$value": "{typeface.system-mono}"
+      "$value": "{typeface.jetbrains-mono}"
     }
   },
   "text": {

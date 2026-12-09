@@ -1,7 +1,7 @@
 {
   "space": {
     "$type": "dimension",
-    "$description": "Spacing steps, named by their pixel size. Taken from the values The Means uses most.",
+    "$description": "Spacing steps, named by their pixel size.",
     "1": {
       "$value": "1px"
     },
@@ -60,7 +60,7 @@
     },
     "text": {
       "$type": "dimension",
-      "$description": "Type sizes. 13px is The Means' body size; 12px is its most used.",
+      "$description": "Type sizes. 13px is the body size.",
       "xs": {
         "$value": "11px"
       },
@@ -142,18 +142,6 @@
       "$description": "Ways & Means' typeface (ways-means.co, served by Cargo in Regular, Italic, Semi Bold, Bold and Black).",
       "$value": [
         "Inter",
-        "-apple-system",
-        "BlinkMacSystemFont",
-        "Segoe UI",
-        "Roboto",
-        "Helvetica Neue",
-        "sans-serif"
-      ]
-    },
-    "areal": {
-      "$description": "ABC Areal by Dinamo. An option to try with the dials; no theme uses it yet.",
-      "$value": [
-        "ABC Areal",
         "-apple-system",
         "BlinkMacSystemFont",
         "Segoe UI",
