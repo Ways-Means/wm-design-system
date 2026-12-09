@@ -134,9 +134,11 @@ export function typeChecks() {
 
 // The table tools: hooks used as a table would use them.
 export function TableToolChecks() {
-  const columns = useColumnWidths({ storageKey: "k", usual: [100, 200] });
+  const columns = useColumnWidths({ storageKey: "k", usual: [100, 200], names: ["Code", "Name"], fill: 1 });
   // @ts-expect-error the usual widths are numbers
-  useColumnWidths({ storageKey: "k", usual: ["100"] });
+  useColumnWidths({ storageKey: "k", usual: ["100"], names: ["Code"] });
+  // @ts-expect-error each column needs a name for its edge
+  useColumnWidths({ storageKey: "k", usual: [100] });
   const drag = useRowDrag((from: number, to: number) => void [from, to]);
   const box = React.useRef<HTMLDivElement>(null);
   const sum = useSelectionSum(box, { figures: "td.num", also: "input[data-range]" });
@@ -147,7 +149,8 @@ export function TableToolChecks() {
         {columns.colgroup}
         <thead>
           <tr>
-            <TableHead aside={columns.handle(0, "Name")}>Name</TableHead>
+            <TableHead>Code</TableHead>
+            <TableHead aside={columns.edge(1)}>Name</TableHead>
           </tr>
         </thead>
         <tbody>
