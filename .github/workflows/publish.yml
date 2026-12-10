@@ -5,12 +5,11 @@ name: Publish packages
 # published yet. A change without a version bump publishes nothing (see
 # README, Releasing).
 #
-# Authentication is npm trusted publishing (OIDC): no token is stored. The
-# very first version of each package is published with a short-lived token in
-# NPM_TOKEN, since a trusted publisher can only be set on a package that
-# exists; npm tries OIDC first and falls back to that token, which is deleted
-# once trusted publishing is set up. Provenance needs a public repository, so
-# nothing is published while the repository is private.
+# Authentication is npm trusted publishing (OIDC) only: no token is stored or
+# configured. setup-node gets no registry-url, because that writes an .npmrc
+# with a placeholder NODE_AUTH_TOKEN, which npm sends instead of the OIDC
+# token. Provenance needs a public repository, so nothing is published while
+# the repository is private.
 on:
   push:
     branches: [main]
@@ -33,14 +32,11 @@ jobs:
   publish:
     if: ${{ !github.event.repository.private }}
     runs-on: ubuntu-24.04
-    env:
-      NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-          registry-url: https://registry.npmjs.org
       # Trusted publishing needs npm 11.5.1 or later; Node 22 ships npm 10.
       - run: npm install -g npm@11.21.3
       - run: npm ci
