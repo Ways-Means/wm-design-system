@@ -39,4 +39,4 @@ For each family, draw each component set from its Storybook story, then compare 
 - [x] 5.2 Changelog line in Figma for this push ("Components; variants match ui 0.20.0")
 - [x] 5.3 Bump `@ways-means/ui` to 0.20.0 and the lockfile; `npm test`, the Storybook build and `openspec validate --all` pass
 - [x] 5.4 Open the PR with a screenshot of each family page: #2
-- [ ] 5.5 After merge and publish, archive this change
+- [x] 5.5 After merge and publish, archive this change (ui 0.20.0 published 2026-12-10)
