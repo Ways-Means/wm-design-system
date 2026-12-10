@@ -1,8 +1,9 @@
 schema: spec-driven
 
 context: |
-  wm-design-system: design tokens shared by Ways & Means apps (The Means,
-  wm-statusboard, ways-means.co). npm workspaces; Node 22+; plain ESM.
+  wm-design-system: design tokens and components shared by Ways & Means
+  apps. Public: name no app and describe no app's screens or features (see
+  CLAUDE.md → Keep apps out). npm workspaces; Node 22+; plain ESM.
 
   - packages/tokens: DTCG JSON in src/ is the only source. build.mjs (Style
     Dictionary 5) writes dist/tokens.css, theme.css (Tailwind v4),
@@ -23,6 +24,7 @@ context: |
     https://www.figma.com/design/b7iGYLKt8osuuMeRIVizvM (file key
     b7iGYLKt8osuuMeRIVizvM; personal team for now). Variables and doc pages
     are pushed from tokens.json through the Figma MCP; see the figma spec.
+    Published as a library; a push ends with publishing it (Assets → Publish).
   - Package: @ways-means/tokens on the org's GitHub Packages registry,
     published by .github/workflows/publish.yml when main has a new version
     (see the distribution spec). Semver; apps pin an exact version.
@@ -34,7 +36,7 @@ context: |
 
 rules:
   proposal:
-    - Say which consumers (The Means, statusboard, ways-means.co, Figma, Storybook) a change touches, and whether any visible value changes.
+    - Say which kinds of consumer (apps on the package, Figma, Storybook) a change touches, and whether any visible value changes. Don't name the apps or describe their screens or features; see CLAUDE.md → Keep apps out.
     - Name tokens by role, never by primitive or raw value.
     - Say how the @ways-means/tokens version changes (minor for a changed value or a new role, minor and marked breaking for a renamed or removed role, patch for a fix that keeps the specs true).
   specs:
@@ -50,4 +52,4 @@ operations:
   apply:
     guidance:
       - Never edit packages/tokens/dist by hand.
-      - When a change is not meant to alter The Means, check its 25 old variables still resolve to the same values in light and dark.
+      - When a change is not meant to alter apps already on the legacy variables, check the 25 legacy variables still resolve to the same values in light and dark.
