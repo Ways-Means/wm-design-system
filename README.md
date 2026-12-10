@@ -152,7 +152,9 @@ a proposal in `openspec/changes/`; see `CLAUDE.md`. Change a token in the
 JSON, never in a built file.
 
 Figma: [Ways & Means Design System](https://www.figma.com/design/b7iGYLKt8osuuMeRIVizvM)
-(variables and token pages, pushed from `tokens.json`; never edited by hand).
+(variables and token pages, pushed from `tokens.json`; never edited by hand;
+component pages kept to `variants.json`), published as a library. Apps
+design their screens in their own Figma files that use the library.
 
 Changes come from members of the Ways-Means organisation; issues are welcome.
 See [CONTRIBUTING.md](CONTRIBUTING.md).
@@ -172,6 +174,15 @@ component, variant or prop is a minor bump; renaming or removing one, or
 visibly changing an existing variant, is a minor bump marked breaking. For the
 MCP server, a new tool or a changed answer is a minor bump. Apps take a new
 version by changing their pinned version.
+
+On each `@ways-means/ui` release, check Figma's component sets against the
+release's variants: run `scripts/figma-read-variants.js` through the Figma MCP
+(`use_figma`) once per component page, save the merged result, and run
+`node scripts/compare-figma-variants.mjs packages/ui/dist/variants.json <figma-sets.json>`.
+Fix every difference it lists, in Figma or in the code through a change, then
+add the line "Variants match ui <version>" to the Figma file's Changelog page.
+Then publish the Figma file as a library (Assets → Publish), so files that
+use it get the update.
 
 ## Licence
 

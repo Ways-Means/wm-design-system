@@ -46,15 +46,16 @@ CI (`check.yml` on PRs) = `npm test` + Storybook build + openspec validate.
 One direction of truth: `packages/tokens/src` (DTCG JSON) → `build.mjs`
 (Style Dictionary 5) → `dist/`. Everything else reads `dist/tokens.json`:
 Storybook pages, the MCP server (via the installed `@ways-means/tokens`
-workspace package), the Figma push, and The Means' DialKit dials. Don't add a
+workspace package), the Figma push, and apps' DialKit dials. Don't add a
 parallel catalog; extend `tokens.json` instead.
 
 Three tiers:
 - **Primitives** (`src/primitives/`): palette, sizes, typefaces. Emitted once
   on `:root`.
 - **Roles** (`src/roles.json`): the public names apps use (shadcn names plus
-  `warn`, `good`, `stage.*`, `category.*` …), each with its purpose and The
-  Means' old variable name. Name tokens by role, never by primitive or value.
+  `warn`, `good`, `stage.*`, `category.*` …), each with its purpose and the
+  legacy variable name it replaced (`means`). Name tokens by role, never by
+  primitive or value.
 - **Themes** (`src/themes.json` + `src/themes/<theme>/<appearance>.json`):
   each appearance is a list of files merged in order, so `board` and `site`
   layer over `means` files. The first theme is the default (`:root`).
@@ -63,9 +64,9 @@ Three tiers:
 that is neither a primitive nor in `roles.json`. Every role gets a name per
 output (`cssName` → `--wm-*`, `tailwindName` → `--color-*` etc., `swiftName`);
 renaming a role changes all of them and is a breaking (minor) bump.
-`test.mjs` also pins The Means' 25 old variables to exactly one role each;
-when a change shouldn't alter The Means, those must still resolve the same in
-light and dark.
+`test.mjs` also pins the 25 legacy variables to exactly one role each; when
+a change shouldn't alter apps already on them, those must still resolve the
+same in light and dark.
 
 `packages/ui` (`@ways-means/ui`) is shadcn/ui (radix-nova, Radix) copied in
 with the shadcn CLI and then owned: components use only role utilities that
@@ -87,3 +88,13 @@ change.
   `dist/tokens.json` through the Figma MCP. Pull its edits into `src/` before
   pushing (see `openspec/specs/figma` and `change-intake`).
 - Use npm; this is an npm workspace.
+- Keep apps out. This repository and the Figma file are public, so they hold
+  the general system only. Don't name the apps that use it, and don't
+  describe their screens, features, data or business: no
+  app screenshots, view pages, screen inventories or app-specific examples in
+  code, stories, specs, changes, commit messages, PR text or Figma. Word
+  requirements and examples generically ("an app", "a table of figures").
+  App designs and app-specific parts live in each app's own private repo and
+  Figma file. The `means` theme, the `means` legacy names in `roles.json` and
+  the `category.*` roles predate this rule and are public API; renaming them
+  is a breaking change through a proposal, not a drive-by edit.
