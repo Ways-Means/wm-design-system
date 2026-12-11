@@ -7,7 +7,7 @@ import { extendTailwindMerge } from "tailwind-merge";
 // sizes set the size alone: they replace each other and `text-body`, but keep a
 // `leading-*` beside them.
 const SIZES = ["caption", "small", "subtitle", "title", "heading", "page-title", "display"];
-const merge = extendTailwindMerge({
+const merge = extendTailwindMerge<"text-size">({
   extend: {
     classGroups: { "text-size": [{ text: SIZES }] },
     conflictingClassGroups: { "text-size": ["font-size"], "font-size": ["text-size"] },
