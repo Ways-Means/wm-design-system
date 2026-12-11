@@ -3,7 +3,7 @@ import { cva } from "class-variance-authority";
 import { cn } from "../lib/cn";
 
 // Figures line up: the mono face, tabular, right-aligned.
-const numVariants = cva("font-mono text-[length:var(--wm-size-text-sm)] tabular-nums text-right", {
+const numVariants = cva("font-mono text-small tabular-nums text-right", {
   variants: {
     tone: {
       over: "text-destructive",

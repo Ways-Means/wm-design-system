@@ -14,7 +14,7 @@ const nativeSelectVariants = cva("appearance-none", {
   variants: {
     size: {
       md: "pr-7",
-      sm: "h-control-sm pr-6 pl-2 text-[length:var(--wm-size-text-sm)]",
+      sm: "h-control-sm pr-6 pl-2 text-small",
     },
     variant: {
       default: "",

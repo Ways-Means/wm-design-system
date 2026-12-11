@@ -80,7 +80,7 @@ const tableRowVariants = cva("", {
     variant: {
       default: "",
       heading:
-        "[&>td]:bg-transparent [&>td]:pt-2 [&>td]:text-[length:var(--wm-size-text-xs)] [&>td]:font-semibold [&>td]:tracking-[0.06em] [&>td]:text-muted-foreground",
+        "[&>td]:bg-transparent [&>td]:pt-2 [&>td]:text-caption [&>td]:font-semibold [&>td]:tracking-caps [&>td]:text-muted-foreground",
       total:
         "[&>td]:border-t [&>td]:border-border-strong [&>td]:font-semibold [&>th]:border-t [&>th]:border-border-strong",
       detail: "[&>td]:h-auto [&>td]:p-0 [&>td]:whitespace-normal",
@@ -175,8 +175,8 @@ function TableHead({
       style={aside ? { ...stuck(sticky, style), overflow: "visible" } : stuck(sticky, style)}
       className={cn(
         edge,
-        "sticky top-0 z-1 bg-muted text-[length:var(--wm-size-text-xs)] font-medium text-muted-foreground",
-        quiet && "bg-card text-[length:var(--wm-size-text-sm)] font-semibold",
+        "sticky top-0 z-1 bg-muted text-caption font-medium text-muted-foreground",
+        quiet && "bg-card text-small font-semibold",
         numeric && "text-right",
         focus && "bg-accent text-accent-foreground",
         sticky !== undefined && sticky !== false && "z-2",
@@ -232,7 +232,7 @@ function TableCell({ className, numeric, focus, sticky, style, ...props }: Table
         edge,
         // A figure chosen for useSelectionSum.
         "data-sum:bg-accent",
-        numeric && "text-right font-mono text-[length:var(--wm-size-text-sm)]",
+        numeric && "text-right font-mono text-small",
         focus && "bg-accent",
         sticky !== undefined && sticky !== false && "sticky z-1 bg-card",
         className,
@@ -249,7 +249,7 @@ function TableCaption({ className, ...props }: TableCaptionProps) {
   return (
     <caption
       data-slot="table-caption"
-      className={cn("caption-top pb-2 text-left text-[length:var(--wm-size-text-sm)] text-muted-foreground", className)}
+      className={cn("caption-top pb-2 text-left text-small text-muted-foreground", className)}
       {...props}
     />
   );

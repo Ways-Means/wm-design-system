@@ -55,7 +55,7 @@ function navigate(from: HTMLElement, key: string): boolean {
 
 /** A value beside its menu item: small, monospaced, cut short. */
 const shown =
-  "ml-auto max-w-[180px] truncate pl-4 font-mono text-[length:var(--wm-size-text-xs)] text-muted-foreground";
+  "ml-auto max-w-[180px] truncate pl-4 font-mono text-caption text-muted-foreground";
 
 /**
  * A cell's look, drawn with the tokens: like the table until the pointer is

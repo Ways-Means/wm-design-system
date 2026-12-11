@@ -169,7 +169,7 @@ function SuggestionList<T extends SuggestionItem>({
               {item.value !== undefined && (
                 <span
                   className={cn(
-                    "truncate font-mono text-[length:var(--wm-size-text-sm)]",
+                    "truncate font-mono text-small",
                     item.named && "font-sans text-body font-semibold",
                   )}
                 >
@@ -182,7 +182,7 @@ function SuggestionList<T extends SuggestionItem>({
               {item.detail !== undefined && (
                 <span
                   className={cn(
-                    "col-start-2 text-[length:var(--wm-size-text-xs)] text-muted-foreground",
+                    "col-start-2 text-caption text-muted-foreground",
                     item.named && "col-start-1",
                   )}
                 >
