@@ -64,21 +64,66 @@ export function Categories() {
   );
 }
 
-export function TypeScale() {
-  const sizes = tokens.primitives.filter((p) => p.path.startsWith("size.text."));
+// The utility a type role gives: --text-caption → text-caption.
+const utility = (role: Role) => (role.tailwind ?? "").replace(/^--/, "");
+
+function TypeRow({ role }: { role: Role }) {
+  const value = useLive(role.css);
   return (
-    <table className="table">
-      <tbody>
-        {sizes.map((size) => (
-          <tr key={size.path}>
-            <td><code>{size.css}</code></td>
-            <td>{String(size.value)}</td>
-            <td style={{ fontSize: `var(${size.css})` }}>Bid total for Northbound, shoot day 2</td>
-            <td style={{ fontSize: `var(${size.css})`, fontFamily: "var(--wm-font-mono)" }}>1,284,350.00</td>
-          </tr>
-        ))}
-      </tbody>
-    </table>
+    <tr>
+      <td>
+        <code>{utility(role)}</code>
+        <br />
+        <span className="note">{role.description}</span>
+      </td>
+      <td>{value}</td>
+      <td style={{ fontSize: `var(${role.css})` }}>Bid total for Northbound, shoot day 2</td>
+      <td style={{ fontSize: `var(${role.css})`, fontFamily: "var(--wm-font-mono)" }}>1,284,350.00</td>
+    </tr>
+  );
+}
+
+function TrackingRow({ role }: { role: Role }) {
+  const value = useLive(role.css);
+  return (
+    <tr>
+      <td>
+        <code>{utility(role)}</code>
+        <br />
+        <span className="note">{role.description}</span>
+      </td>
+      <td>{value}</td>
+      <td style={{ letterSpacing: `var(${role.css})`, fontSize: "var(--wm-text-caption)", textTransform: "uppercase", fontWeight: 600 }}>
+        Shoot day 2
+      </td>
+      <td style={{ letterSpacing: `var(${role.css})`, fontSize: "var(--wm-text-heading)", fontWeight: 600 }}>
+        Bid total
+      </td>
+    </tr>
+  );
+}
+
+/** Each text role with its size, its utility and a sample in the text and figure faces; then the letter spacing roles. */
+export function TypeScale() {
+  const text = roles.filter((r) => r.path.startsWith("text."));
+  const tracking = roles.filter((r) => r.path.startsWith("tracking."));
+  return (
+    <>
+      <table className="table">
+        <tbody>
+          {text.map((role) => (
+            <TypeRow key={role.path} role={role} />
+          ))}
+        </tbody>
+      </table>
+      <table className="table" style={{ marginTop: 24 }}>
+        <tbody>
+          {tracking.map((role) => (
+            <TrackingRow key={role.path} role={role} />
+          ))}
+        </tbody>
+      </table>
+    </>
   );
 }
 

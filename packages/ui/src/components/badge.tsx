@@ -5,7 +5,7 @@ import { categories, categoryClass, type Category } from "../lib/category";
 import { cn } from "../lib/cn";
 
 const badgeVariants = cva(
-  "inline-flex h-5 w-fit shrink-0 items-center gap-1 rounded-sm px-2 text-[length:var(--wm-size-text-xs)] font-medium whitespace-nowrap [&>svg]:pointer-events-none [&>svg]:size-3",
+  "inline-flex h-5 w-fit shrink-0 items-center gap-1 rounded-sm px-2 text-caption font-medium whitespace-nowrap [&>svg]:pointer-events-none [&>svg]:size-3",
   {
     variants: {
       tone: {

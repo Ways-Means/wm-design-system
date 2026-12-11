@@ -354,9 +354,9 @@ function SelectionSum({ sum, format = twoPlaces, className, ...props }: Selectio
       )}
       {...props}
     >
-      <span className="text-[length:var(--wm-size-text-xs)] font-bold tracking-[0.06em] text-muted-foreground">SUM</span>
-      <strong className="text-[length:var(--wm-size-text-lg)]">{format(sum.cents)}</strong>
-      <span className="text-[length:var(--wm-size-text-sm)] text-muted-foreground">{sum.count} figures</span>
+      <span className="text-caption font-bold tracking-caps text-muted-foreground">SUM</span>
+      <strong className="text-title">{format(sum.cents)}</strong>
+      <span className="text-small text-muted-foreground">{sum.count} figures</span>
     </div>
   );
 }

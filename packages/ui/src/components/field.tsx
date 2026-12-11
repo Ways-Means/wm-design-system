@@ -70,12 +70,12 @@ function Field({ label, hint, error, orientation = "vertical", className, childr
           </>
         )}
         {hint && (
-          <p id={hintId} data-slot="field-hint" className={cn("text-[length:var(--wm-size-text-xs)] text-muted-foreground", horizontal && "col-start-2")}>
+          <p id={hintId} data-slot="field-hint" className={cn("text-caption text-muted-foreground", horizontal && "col-start-2")}>
             {hint}
           </p>
         )}
         {error && (
-          <p id={errorId} data-slot="field-error" className={cn("text-[length:var(--wm-size-text-xs)] text-destructive", horizontal && "col-start-2")}>
+          <p id={errorId} data-slot="field-error" className={cn("text-caption text-destructive", horizontal && "col-start-2")}>
             {error}
           </p>
         )}

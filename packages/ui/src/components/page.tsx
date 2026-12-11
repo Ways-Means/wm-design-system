@@ -54,7 +54,7 @@ function PageTitle({ className, ...props }: PageTitleProps) {
     <h1
       data-slot="page-title"
       id={React.useContext(PageTitleId)}
-      className={cn("m-0 text-[length:var(--wm-size-text-2xl)] leading-tight font-semibold", className)}
+      className={cn("m-0 text-page-title leading-tight font-semibold", className)}
       {...props}
     />
   );
@@ -66,7 +66,7 @@ function PageDescription({ className, ...props }: PageDescriptionProps) {
   return (
     <p
       data-slot="page-description"
-      className={cn("m-0 mt-0.5 max-w-[90ch] text-[length:var(--wm-size-text-xs)] text-muted-foreground", className)}
+      className={cn("m-0 mt-0.5 max-w-[90ch] text-caption text-muted-foreground", className)}
       {...props}
     />
   );

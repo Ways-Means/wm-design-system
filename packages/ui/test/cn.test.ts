@@ -8,6 +8,15 @@ describe("cn knows the token names", () => {
   it("lets a later size replace text-body", () => {
     expect(cn("text-body", "text-xs")).toBe("text-xs");
   });
+  it("keeps the type roles beside a role colour, and a later size replaces an earlier one", () => {
+    expect(cn("text-caption", "text-muted-foreground")).toBe("text-caption text-muted-foreground");
+    expect(cn("text-small", "text-caption")).toBe("text-caption");
+    expect(cn("text-body", "text-page-title")).toBe("text-page-title");
+  });
+  it("treats the tracking roles as letter spacing", () => {
+    expect(cn("tracking-label", "tracking-caps")).toBe("tracking-caps");
+    expect(cn("tracking-caps", "text-caption", "uppercase")).toBe("tracking-caps text-caption uppercase");
+  });
   it("treats token radii as radii", () => {
     expect(cn("rounded-control", "rounded-panel")).toBe("rounded-panel");
     expect(cn("rounded-md", "rounded-control")).toBe("rounded-control");

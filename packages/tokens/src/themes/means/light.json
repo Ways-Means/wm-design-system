@@ -335,15 +335,57 @@
     }
   },
   "text": {
+    "caption": {
+      "$type": "dimension",
+      "$value": "{size.text.xs}"
+    },
+    "small": {
+      "$type": "dimension",
+      "$value": "{size.text.sm}"
+    },
     "base": {
       "$type": "dimension",
       "$value": "{size.text.base}"
+    },
+    "subtitle": {
+      "$type": "dimension",
+      "$value": "{size.text.md}"
+    },
+    "title": {
+      "$type": "dimension",
+      "$value": "{size.text.lg}"
+    },
+    "heading": {
+      "$type": "dimension",
+      "$value": "{size.text.xl}"
+    },
+    "page-title": {
+      "$type": "dimension",
+      "$value": "{size.text.2xl}"
+    },
+    "display": {
+      "$type": "dimension",
+      "$value": "{size.text.3xl}"
     }
   },
   "leading": {
     "base": {
       "$type": "number",
       "$value": "{size.leading.normal}"
+    }
+  },
+  "tracking": {
+    "heading": {
+      "$type": "dimension",
+      "$value": "{size.tracking.tight}"
+    },
+    "label": {
+      "$type": "dimension",
+      "$value": "{size.tracking.wide}"
+    },
+    "caps": {
+      "$type": "dimension",
+      "$value": "{size.tracking.caps}"
     }
   },
   "control": {

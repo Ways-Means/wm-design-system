@@ -185,3 +185,36 @@ test("text reads at 4.5:1 in The Means and the board", () => {
   }
   assert.deepEqual(low, []);
 });
+
+test("each text role is its size step, and each tracking role its step, in every appearance", () => {
+  const steps = {
+    "text.caption": "size.text.xs",
+    "text.small": "size.text.sm",
+    "text.base": "size.text.base",
+    "text.subtitle": "size.text.md",
+    "text.title": "size.text.lg",
+    "text.heading": "size.text.xl",
+    "text.page-title": "size.text.2xl",
+    "text.display": "size.text.3xl",
+    "tracking.heading": "size.tracking.tight",
+    "tracking.label": "size.tracking.wide",
+    "tracking.caps": "size.tracking.caps",
+  };
+  for (const [path, alias] of Object.entries(steps)) {
+    for (const key of appearances) assert.equal(role(path).values[key].alias, alias, `${path} in ${key}`);
+  }
+});
+
+test("theme.css sets no stock Tailwind text or tracking step", async () => {
+  const theme = await readFile(new URL("dist/theme.css", import.meta.url), "utf8");
+  for (const name of ["xs", "sm", "base", "lg", "xl", "2xl"]) assert.doesNotMatch(theme, new RegExp(`--text-${name}:`));
+  for (const name of ["tighter", "tight", "normal", "wide", "wider", "widest"]) {
+    assert.doesNotMatch(theme, new RegExp(`--tracking-${name}:`));
+  }
+  for (const name of ["caption", "small", "subtitle", "title", "heading", "page-title", "display"]) {
+    assert.match(theme, new RegExp(`--text-${name}: var\\(--wm-text-${name}\\);`));
+    // Only the body size brings a line height; the others keep the one they inherit.
+    assert.doesNotMatch(theme, new RegExp(`--text-${name}--line-height`));
+  }
+  for (const name of ["heading", "label", "caps"]) assert.match(theme, new RegExp(`--tracking-${name}: var\\(--wm-tracking-${name}\\);`));
+});
