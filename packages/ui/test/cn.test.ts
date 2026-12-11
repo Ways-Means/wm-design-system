@@ -12,6 +12,11 @@ describe("cn knows the token names", () => {
     expect(cn("text-caption", "text-muted-foreground")).toBe("text-caption text-muted-foreground");
     expect(cn("text-small", "text-caption")).toBe("text-caption");
     expect(cn("text-body", "text-page-title")).toBe("text-page-title");
+    expect(cn("text-caption", "text-body")).toBe("text-body");
+  });
+  it("keeps a line height beside a size that sets the size alone", () => {
+    expect(cn("leading-[27px]", "text-small")).toBe("leading-[27px] text-small");
+    expect(cn("leading-6", "text-body")).toBe("text-body");
   });
   it("treats the tracking roles as letter spacing", () => {
     expect(cn("tracking-label", "tracking-caps")).toBe("tracking-caps");
