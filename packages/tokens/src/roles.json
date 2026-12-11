@@ -378,12 +378,52 @@
       "description": "Figures, so they line up in a column."
     },
     {
+      "path": "text.caption",
+      "description": "Caption size: notes, table headings, small labels (11px)."
+    },
+    {
+      "path": "text.small",
+      "description": "Small size: figures, secondary text in dense views (12px)."
+    },
+    {
       "path": "text.base",
       "description": "Body text size."
     },
     {
+      "path": "text.subtitle",
+      "description": "Subtitle size: a step above body (14px)."
+    },
+    {
+      "path": "text.title",
+      "description": "Title size: panel and dialog titles (15px)."
+    },
+    {
+      "path": "text.heading",
+      "description": "Heading size: section headings (17px)."
+    },
+    {
+      "path": "text.page-title",
+      "description": "Page title size (22px)."
+    },
+    {
+      "path": "text.display",
+      "description": "Display size: the largest text (28px)."
+    },
+    {
       "path": "leading.base",
       "description": "Body line height."
+    },
+    {
+      "path": "tracking.heading",
+      "description": "Letter spacing of large headings: slightly tight."
+    },
+    {
+      "path": "tracking.label",
+      "description": "Letter spacing of small labels set apart from body text."
+    },
+    {
+      "path": "tracking.caps",
+      "description": "Letter spacing of uppercase labels."
     },
     {
       "path": "control.xs",

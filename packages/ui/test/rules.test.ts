@@ -1,5 +1,6 @@
 // The rules every component follows (openspec/specs/components): only the
 // tokens' values, no literal colours, no Tailwind default palette, no dark:,
+// no arbitrary text sizes or letter spacing,
 // every component exported, Badge's categories equal to the tokens'.
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -27,6 +28,9 @@ const forbidden: [string, RegExp][] = [
   ["variables other than --wm-*", /var\(--(?!wm-)/],
   // Tailwind's -(--x) shorthand; Radix's own measurements (--radix-*) only size and place overlays.
   ["shorthand variables other than --wm-* and --radix-*", /-\(--(?!wm-|radix-)/],
+  // A size is a role (text-caption, text-small …); only "inherit" may stay arbitrary.
+  ["arbitrary text sizes", /text-\[length:(?!inherit\])/],
+  ["arbitrary letter spacing", /tracking-\[/],
 ];
 
 describe("components use only the tokens", () => {

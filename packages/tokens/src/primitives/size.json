@@ -94,6 +94,19 @@
       "normal": {
         "$value": 1.4
       }
+    },
+    "tracking": {
+      "$type": "dimension",
+      "$description": "Letter spacing steps.",
+      "tight": {
+        "$value": "-0.02em"
+      },
+      "wide": {
+        "$value": "0.04em"
+      },
+      "caps": {
+        "$value": "0.06em"
+      }
     }
   },
   "typeface": {

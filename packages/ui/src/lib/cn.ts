@@ -6,7 +6,8 @@ import { extendTailwindMerge } from "tailwind-merge";
 const merge = extendTailwindMerge({
   extend: {
     theme: {
-      text: ["body"],
+      text: ["caption", "small", "body", "subtitle", "title", "heading", "page-title", "display"],
+      tracking: ["heading", "label", "caps"],
       radius: ["control", "panel"],
       shadow: ["panel", "raised", "popover", "dialog"],
       spacing: ["control-xs", "control-sm", "control-md"],

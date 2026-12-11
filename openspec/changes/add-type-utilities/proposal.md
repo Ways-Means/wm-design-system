@@ -65,5 +65,5 @@ Letter spacing has the same gap. Small uppercase labels and headings need a few 
   - `@ways-means/ui`: next minor (it now needs the new tokens, and PanelTitle's letter spacing changes slightly).
 - **Order with `add-paper-theme`** (open as #5):
   - Both changes add roles, so their counts and the "Role groups" list touch the same lines.
-  - Whichever is archived second rebases its spec deltas on the other. The role count then adds up: 94 + 3 (paper) + 10 (this change) = 107.
+  - Whichever is archived second rebases its spec deltas on the other. The role count then adds up: 95 + 3 (paper) + 10 (this change) = 108.
   - If paper lands first, this change's apply also sets the new roles in the paper theme. They inherit `means` light's values unless paper wants its own, so nothing extra is needed unless paper's 12px body should bring its smaller steps down with it.

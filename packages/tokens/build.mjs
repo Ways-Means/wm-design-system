@@ -62,6 +62,8 @@ function tailwindName(path) {
     // "body", not "base": Tailwind's text-base is 16px and other apps rely on it.
     case "text": return `--text-${name === "base" ? "body" : name}`;
     case "leading": return `--text-${name === "base" ? "body" : name}--line-height`;
+    // tracking-heading, tracking-label, tracking-caps. Not Tailwind's own steps.
+    case "tracking": return `--tracking-${name}`;
     // h-control-md, min-h-control-sm …
     case "control": return `--spacing-control-${name}`;
     case "z": return null;
@@ -161,7 +163,7 @@ const tailwind = [
 ];
 
 // tailwind-preset.cjs: Tailwind v3.
-const preset = { colors: {}, borderRadius: {}, boxShadow: {}, fontFamily: {}, fontSize: {}, spacing: {}, transitionTimingFunction: {} };
+const preset = { colors: {}, borderRadius: {}, boxShadow: {}, fontFamily: {}, fontSize: {}, letterSpacing: {}, spacing: {}, transitionTimingFunction: {} };
 for (const role of named) {
   const key = tailwindName(role.path).replace(/^--[a-z]+-/, "").replace(/--line-height$/, "");
   const value = `var(${cssName(role.path)})`;
@@ -170,7 +172,9 @@ for (const role of named) {
   if (group === "radius") preset.borderRadius[key] = value;
   if (group === "shadow") preset.boxShadow[key] = value;
   if (group === "font") preset.fontFamily[key] = value;
-  if (group === "text") preset.fontSize[key] = [value, { lineHeight: "var(--wm-leading-base)" }];
+  // The body size brings its line height; the other sizes keep the one they inherit.
+  if (group === "text") preset.fontSize[key] = key === "body" ? [value, { lineHeight: "var(--wm-leading-base)" }] : value;
+  if (group === "tracking") preset.letterSpacing[key] = value;
   if (group === "control") preset.spacing[key] = value;
   if (group === "motion") preset.transitionTimingFunction[key] = value;
 }
