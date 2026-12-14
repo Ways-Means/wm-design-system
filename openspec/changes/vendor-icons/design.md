@@ -63,6 +63,6 @@ Five new components on the Icons page (`Icon/AArrowDown`, `Icon/AArrowUp`, `Icon
 
 ## Migration Plan
 
-1. Release `@ways-means/ui` 0.21.0 with the icons exported and `lucide-react` removed from its dependencies.
-2. Each app pins 0.21.0, replaces its `lucide-react` imports of the fifteen with `@ways-means/ui`, and, if it uses other lucide icons, asks for them to be exported before removing `lucide-react`.
-3. Rollback: apps pin 0.20.0 again; nothing in 0.21.0 removes an API.
+1. Release the next `@ways-means/ui` minor (cut with `configurable-fonts`) with the icons exported and `lucide-react` removed from its dependencies.
+2. Each app pins that version, replaces its `lucide-react` imports of the fifteen with `@ways-means/ui`, and, if it uses other lucide icons, asks for them to be exported before removing `lucide-react`.
+3. Rollback: apps pin the version before it again; nothing in it removes an API.

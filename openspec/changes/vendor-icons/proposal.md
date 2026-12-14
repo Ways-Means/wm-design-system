@@ -29,7 +29,7 @@ No visible change: the icons draw exactly as before.
 ## Impact
 
 - **Apps on the package:** can import the fifteen icons from `@ways-means/ui` and remove their own `lucide-react`. Nothing breaks for an app that keeps it, but the rule says to move. No visible value changes.
-- **`@ways-means/ui`:** minor bump (0.20.0 → 0.21.0): new exports, one dependency removed, no API removed. `@ways-means/tokens` and `@ways-means/mcp` are unchanged.
+- **`@ways-means/ui`:** a minor bump (new exports, one dependency removed, no API removed), but not made in this change: the icons ship in the next `@ways-means/ui` minor, cut together with `configurable-fonts`. `@ways-means/tokens` and `@ways-means/mcp` are unchanged.
 - **Storybook:** stories import icons from the package. A new Icons page shows the exported set.
 - **Figma:** five icon components added to the Icons page, the page note updated, and each icon's Code Connect link pointed at the vendored file. The library is published again.
 - **Code:** a vendored lucide directory in `packages/ui` (its icon data plus the small component that draws an icon), an icons entry in `src/index.ts`, the imports in the components that draw icons, and `package.json`'s dependencies. The `browser.js` build includes only the exported icons.

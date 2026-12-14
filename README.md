@@ -56,7 +56,7 @@ jsDelivr: three stylesheets and one module. Pin the versions.
 Install with a pinned version; no registry setup or token is needed:
 
 ```sh
-npm install --save-exact @ways-means/tokens@0.8.0 @ways-means/ui@0.21.0
+npm install --save-exact @ways-means/tokens@0.8.0 @ways-means/ui@0.19.0
 ```
 
 The components need React 19 and Tailwind v4. The app's stylesheet imports,
