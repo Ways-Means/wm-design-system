@@ -81,9 +81,12 @@ change.
 
 - `packages/tokens/src` is the only source. Never edit `dist/`.
 - `npm test` (repo root) must pass. Rebuild Storybook when tokens or outputs change.
-- Publishing is by version: `publish.yml` publishes each of `packages/tokens`
-  and `packages/ui` on push to `main` only if its `package.json` has an
-  unpublished version. A change without a bump ships nothing. Semver rules are in `README.md` → Releasing.
+- Releases go through Changesets. A change to `packages/tokens`, `packages/ui`
+  or `packages/mcp` adds a changeset (`npx changeset`; `--empty` when it needs
+  no release) and never edits a `version` by hand. Merging the "Version
+  packages" pull request publishes; no other merge does. Below 1.0 there is no
+  major: a breaking change is a minor whose summary starts with "**Breaking:**".
+  Semver rules are in `README.md` → Releasing.
 - Figma (https://www.figma.com/design/b7iGYLKt8osuuMeRIVizvM) is pushed from
   `dist/tokens.json` through the Figma MCP. Pull its edits into `src/` before
   pushing (see `openspec/specs/figma` and `change-intake`).

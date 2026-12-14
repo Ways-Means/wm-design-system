@@ -161,23 +161,41 @@ See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Releasing
 
-Publishing is automatic: `.github/workflows/publish.yml` runs on every push to
-`main` that touches a package, runs the tests and the Storybook build, and
-publishes each package whose `package.json` has a version that isn't on npm
-yet, with provenance, through npm trusted publishing (no stored token). A
-change without a version bump publishes nothing (the job says so).
+Merging a pull request publishes nothing; releases are cut on purpose.
+
+1. **Each pull request adds a changeset.** Run `npx changeset`, pick each
+   package you changed and its bump (below), and write the line for its
+   changelog. It writes a file in `.changeset/` to commit with the change. A
+   change that needs no release (tests, docs, tooling) adds
+   `npx changeset --empty`. Never edit a package's `version` by hand; the
+   pull request check fails on a missing changeset or a hand-edited version.
+2. **Merged changesets wait in the "Version packages" pull request.**
+   `.github/workflows/publish.yml` keeps it open and up to date: it bumps the
+   versions, updates the lockfile and writes each package's `CHANGELOG.md`.
+3. **Merging it is the release.** The workflow runs the tests and the
+   Storybook build, publishes each package whose version is new to npm with
+   provenance, through npm trusted publishing (no stored token), and gives
+   each published version a tag (`@ways-means/ui@0.21.0`) and a GitHub
+   release with its changelog entry.
+
+The Version packages pull request is opened by the repository's release
+GitHub App (client ID in the `RELEASE_APP_CLIENT_ID` variable, key in the
+`RELEASE_APP_PRIVATE_KEY` secret), so `check` runs on it like any other.
 
 Versions follow semver. Before 1.0: a changed value or a new role is a minor
 bump; a renamed or removed role or primitive is a minor bump, marked breaking;
 a fix that keeps the specs true is a patch. For the components, a new
 component, variant or prop is a minor bump; renaming or removing one, or
 visibly changing an existing variant, is a minor bump marked breaking. For the
-MCP server, a new tool or a changed answer is a minor bump. Apps take a new
-version by changing their pinned version.
+MCP server, a new tool or a changed answer is a minor bump. Below 1.0 there
+is no major: a breaking change is a minor whose changeset summary starts with
+"**Breaking:**" (the check rejects a major changeset). Apps take a new version
+by changing their pinned version.
 
-On each `@ways-means/ui` release, check Figma's component sets against the
-release's variants: run `scripts/figma-read-variants.js` through the Figma MCP
-(`use_figma`) once per component page, save the merged result, and run
+When the Version packages pull request bumps `@ways-means/ui`, before merging
+it, check Figma's component sets against the release's variants: run
+`scripts/figma-read-variants.js` through the Figma MCP (`use_figma`) once per
+component page, save the merged result, and run
 `node scripts/compare-figma-variants.mjs packages/ui/dist/variants.json <figma-sets.json>`.
 Fix every difference it lists, in Figma or in the code through a change, then
 add the line "Variants match ui <version>" to the Figma file's Changelog page.
