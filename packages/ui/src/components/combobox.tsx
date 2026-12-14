@@ -1,5 +1,5 @@
 import * as React from "react";
-import { CheckIcon, ChevronsUpDownIcon } from "lucide-react";
+import { CheckIcon, ChevronsUpDownIcon } from "../icons";
 import { cn } from "../lib/cn";
 import { Command, CommandEmpty, CommandInput, CommandItem, CommandList } from "./command";
 import { useFieldControl } from "./field";

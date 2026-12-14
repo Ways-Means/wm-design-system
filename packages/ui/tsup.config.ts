@@ -11,7 +11,7 @@ export default defineConfig([
     dts: true,
     sourcemap: true,
     target: "es2022",
-    external: [...react, "radix-ui", "class-variance-authority", "clsx", "tailwind-merge", "lucide-react"],
+    external: [...react, "radix-ui", "class-variance-authority", "clsx", "tailwind-merge"],
   },
   // For a page with no build (a Claude artifact): everything bundled in,
   // React included, so the page imports one module and has one React.

@@ -1,5 +1,5 @@
 import * as React from "react";
-import { GripVerticalIcon } from "lucide-react";
+import { GripVerticalIcon } from "../icons";
 import { cn } from "../lib/cn";
 import { ResizeHandle } from "./resize-handle";
 

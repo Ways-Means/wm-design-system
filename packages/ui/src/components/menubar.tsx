@@ -1,6 +1,6 @@
 import * as React from "react";
 import { Menubar as MenubarPrimitive } from "radix-ui";
-import { CheckIcon, ChevronRightIcon, DotIcon } from "lucide-react";
+import { CheckIcon, ChevronRightIcon, DotIcon } from "../icons";
 import { cn } from "../lib/cn";
 import {
   type EdgeProps,

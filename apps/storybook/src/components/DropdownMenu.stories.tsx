@@ -1,7 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useState } from "react";
 import { expect, fn, screen, userEvent, waitFor } from "storybook/test";
-import { EllipsisIcon } from "lucide-react";
 import {
   Button,
   DropdownMenu,
@@ -17,6 +16,7 @@ import {
   DropdownMenuSubContent,
   DropdownMenuSubTrigger,
   DropdownMenuTrigger,
+  EllipsisIcon,
 } from "@ways-means/ui";
 
 const meta = {

@@ -1,7 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, fn, userEvent } from "storybook/test";
-import { PlusIcon, XIcon } from "lucide-react";
-import { Button } from "@ways-means/ui";
+import { Button, PlusIcon, XIcon } from "@ways-means/ui";
 
 const meta = {
   title: "Components/Button",
