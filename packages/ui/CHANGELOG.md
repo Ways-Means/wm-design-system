@@ -1,5 +1,11 @@
 # @ways-means/ui
 
+## 0.22.0
+
+### Minor Changes
+
+- [#16](https://github.com/Ways-Means/wm-design-system/pull/16) [`c90cbc6`](https://github.com/Ways-Means/wm-design-system/commit/c90cbc6dc3836fb8db891c8c91f333aeae72ce4e) Thanks [@dblodorn](https://github.com/dblodorn)! - Icons: export `ListIndentDecreaseIcon`, `ListIndentIncreaseIcon`, `ZoomInIcon` and `ZoomOutIcon` from the vendored lucide set.
+
 ## 0.21.0
 
 ### Minor Changes
