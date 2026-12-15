@@ -1,37 +1,96 @@
 name: Publish packages
 
-# Publishes @ways-means/tokens, @ways-means/ui and @ways-means/mcp to npm
-# (public, with provenance) when main has a version of one that isn't
-# published yet. A change without a version bump publishes nothing (see
-# README, Releasing).
+# Releases are cut by merging the "Version packages" pull request (see README,
+# Releasing). On each push to main:
+# - plan: are there changesets waiting, and is any package's version not on
+#   npm yet?
+# - version: with changesets, open or update the Version packages pull request
+#   (branch changeset-release/main), which bumps versions, updates the lockfile
+#   and writes the changelogs. It acts as the W&M Release GitHub App: a pull
+#   request opened with the workflow's own token runs no workflows, so `check`,
+#   which main requires, would never report on it.
+# - publish: with no changesets and an unpublished version (the release
+#   merge), publish @ways-means/tokens, @ways-means/ui and @ways-means/mcp
+#   (public, with provenance), then tag each published version and give it a
+#   GitHub release with its changelog entry. Any other merge publishes nothing.
 #
-# Authentication is npm trusted publishing (OIDC) only: no token is stored or
-# configured. setup-node gets no registry-url, because that writes an .npmrc
-# with a placeholder NODE_AUTH_TOKEN, which npm sends instead of the OIDC
-# token. Provenance needs a public repository, so nothing is published while
-# the repository is private.
+# Authentication to npm is trusted publishing (OIDC) only: no token is stored
+# or configured, and npm's trusted publishers name this file, so keep its name.
+# setup-node gets no registry-url, because that writes an .npmrc with a
+# placeholder NODE_AUTH_TOKEN, which npm sends instead of the OIDC token.
+# Provenance needs a public repository, so nothing runs while it is private.
 on:
   push:
     branches: [main]
-    paths:
-      - "packages/tokens/**"
-      - "packages/ui/**"
-      - "packages/mcp/**"
-      - ".github/workflows/publish.yml"
   workflow_dispatch:
 
-permissions:
-  contents: read
-  id-token: write
+permissions: {}
 
 concurrency:
   group: publish-packages
   cancel-in-progress: false
 
 jobs:
-  publish:
+  plan:
     if: ${{ !github.event.repository.private }}
     runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    outputs:
+      changesets: ${{ steps.plan.outputs.changesets }}
+      unpublished: ${{ steps.plan.outputs.unpublished }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - id: plan
+        run: |
+          changesets=$(find .changeset -maxdepth 1 -name '*.md' ! -name README.md | wc -l | tr -d ' ')
+          unpublished=""
+          for pkg in tokens ui mcp; do
+            name="@ways-means/$pkg"
+            version=$(node -p "require('./packages/$pkg/package.json').version")
+            if ! npm view "$name@$version" version > /dev/null 2>&1; then
+              unpublished="$unpublished $pkg"
+            fi
+          done
+          unpublished=$(echo $unpublished)
+          echo "changesets=$changesets" >> "$GITHUB_OUTPUT"
+          echo "unpublished=$unpublished" >> "$GITHUB_OUTPUT"
+          echo "::notice::Changesets waiting: $changesets. Versions not on npm: ${unpublished:-none}."
+
+  version:
+    needs: plan
+    if: needs.plan.outputs.changesets != '0'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/create-github-app-token@v3.4.0
+        id: app
+        with:
+          client-id: ${{ vars.RELEASE_APP_CLIENT_ID }}
+          private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - uses: changesets/action/version@v2.1.2
+        with:
+          github-token: ${{ steps.app.outputs.token }}
+          script: npm run version-packages
+          pr-title: Version packages
+          commit-message: Version packages
+
+  publish:
+    needs: plan
+    if: needs.plan.outputs.changesets == '0' && needs.plan.outputs.unpublished != ''
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write # tags and GitHub releases
+      id-token: write # npm trusted publishing and provenance
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -43,14 +102,39 @@ jobs:
       - run: npm test
       - run: npm run build -w @ways-means/storybook
       - name: Publish each package whose version is new
+        id: publish
         run: |
+          published=""
           for pkg in tokens ui mcp; do
             name="@ways-means/$pkg"
             version=$(node -p "require('./packages/$pkg/package.json').version")
             if npm view "$name@$version" version > /dev/null 2>&1; then
-              echo "::notice::$name@$version is already published, so it was not published again. Bump packages/$pkg/package.json to release changes."
+              echo "::notice::$name@$version is already published, so it was not published again."
             else
               npm publish -w "$name"
+              published="$published $pkg"
               echo "::notice::Published $name@$version"
             fi
+          done
+          echo "published=$(echo $published)" >> "$GITHUB_OUTPUT"
+      - name: Tag and release each published version
+        if: steps.publish.outputs.published != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PUBLISHED: ${{ steps.publish.outputs.published }}
+        run: |
+          for pkg in $PUBLISHED; do
+            version=$(node -p "require('./packages/$pkg/package.json').version")
+            tag="@ways-means/$pkg@$version"
+            # This version's entry: from its "## <version>" heading to the next one.
+            node -e '
+              const [file, version] = process.argv.slice(1);
+              let text = "";
+              try { text = require("fs").readFileSync(file, "utf8"); } catch {}
+              const start = text.indexOf(`\n## ${version}\n`);
+              const rest = start < 0 ? "" : text.slice(start + 1).split("\n").slice(1).join("\n");
+              const end = rest.search(/^## /m);
+              console.log((end < 0 ? rest : rest.slice(0, end)).trim() || "No changelog entry.");
+            ' "packages/$pkg/CHANGELOG.md" "$version" > notes.md
+            gh release create "$tag" --target "$GITHUB_SHA" --title "$tag" --notes-file notes.md
           done

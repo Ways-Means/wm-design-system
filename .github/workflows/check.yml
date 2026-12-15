@@ -12,9 +12,15 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
+        with:
+          # The changeset check compares the branch with its base.
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Changesets (every changed package has one; no version edited by hand)
+        if: github.event_name == 'pull_request'
+        run: node scripts/check-changesets.mts "origin/${{ github.base_ref }}"
       - run: npm ci
       - run: npm test
       - run: npm run build -w @ways-means/storybook

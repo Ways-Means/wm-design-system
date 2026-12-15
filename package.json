@@ -7,8 +7,14 @@
   ],
   "scripts": {
     "build": "npm run build -w @ways-means/tokens && npm run build -w @ways-means/ui",
-    "test": "npm test -w @ways-means/tokens && npm test -w @ways-means/ui && npm test -w @ways-means/mcp",
+    "test": "npm test -w @ways-means/tokens && npm test -w @ways-means/ui && npm test -w @ways-means/mcp && node --test scripts/check-changesets.test.mts",
     "storybook": "npm run storybook -w @ways-means/storybook",
-    "mcp": "node packages/mcp/src/server.mjs"
+    "mcp": "node packages/mcp/src/server.mjs",
+    "changeset": "changeset",
+    "version-packages": "changeset version && npm install --package-lock-only --ignore-scripts --no-audit --no-fund"
+  },
+  "devDependencies": {
+    "@changesets/changelog-github": "2.0.1",
+    "@changesets/cli": "3.2.0"
   }
 }

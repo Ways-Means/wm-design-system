@@ -25,9 +25,10 @@ context: |
     b7iGYLKt8osuuMeRIVizvM; personal team for now). Variables and doc pages
     are pushed from tokens.json through the Figma MCP; see the figma spec.
     Published as a library; a push ends with publishing it (Assets → Publish).
-  - Package: @ways-means/tokens on the org's GitHub Packages registry,
-    published by .github/workflows/publish.yml when main has a new version
-    (see the distribution spec). Semver; apps pin an exact version.
+  - Packages: @ways-means/tokens, @ways-means/ui and @ways-means/mcp, public
+    on npm. Each change adds a changeset; merging the "Version packages" pull
+    request publishes (.github/workflows/publish.yml; see the distribution
+    spec). Semver; apps pin an exact version.
   - Consumers: the-means (pins @ways-means/tokens; aliases its old variables
     to --wm-*; DialKit dials in npm run dev export DTCG diffs), the Figma file.
   - Direction of truth: JSON -> everything else. Figma and the dials never
@@ -46,7 +47,7 @@ rules:
   tasks:
     - Include npm test in packages/tokens and a Storybook build when tokens or outputs change.
     - Include re-pushing Figma from tokens.json when primitives, roles, themes or values change.
-    - Include bumping packages/tokens/package.json and a Changelog line in Figma whenever the built tokens change; without a bump nothing is published.
+    - Include a changeset (npx changeset, with the bump the semver rules give; never a hand-edited version) for each published package the change touches, and a Changelog line in Figma whenever the built tokens change.
 
 operations:
   apply:
