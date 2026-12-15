@@ -76,6 +76,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      # The npm that wrote the lockfile, so the version script's lockfile
+      # update changes only the versions (npm 10 drops its libc fields).
+      - run: npm install -g npm@11.21.3
       - run: npm ci
       - uses: changesets/action/version@v2.1.2
         with:
