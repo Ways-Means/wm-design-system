@@ -23,10 +23,14 @@ const listed = [
   "DotIcon",
   "EllipsisIcon",
   "GripVerticalIcon",
+  "ListIndentDecreaseIcon",
+  "ListIndentIncreaseIcon",
   "LockIcon",
   "PlusIcon",
   "SearchIcon",
   "XIcon",
+  "ZoomInIcon",
+  "ZoomOutIcon",
 ];
 
 const iconPackage = /^(?:lucide-react|lucide-static|@lucide\/.+|react-icons(?:\/.*)?|@heroicons\/.+|@radix-ui\/react-icons|@tabler\/icons.*|@phosphor-icons\/.+)$/;

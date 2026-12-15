@@ -15,9 +15,13 @@ export {
   DotIcon,
   EllipsisIcon,
   GripVerticalIcon,
+  ListIndentDecreaseIcon,
+  ListIndentIncreaseIcon,
   LockIcon,
   PlusIcon,
   SearchIcon,
   XIcon,
+  ZoomInIcon,
+  ZoomOutIcon,
   type LucideProps as IconProps,
 } from "../vendor/lucide-react/dist/esm/lucide-react.mjs";
