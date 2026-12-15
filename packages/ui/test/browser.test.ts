@@ -30,7 +30,7 @@ describe("dist/browser.js", () => {
   it("holds only the exported icons, not the whole vendored set", () => {
     const source = read("browser.js");
     const icons = new Set([...source.matchAll(/name:"([a-z0-9-]+)",size:24/g)].map((m) => m[1]));
-    expect(icons.size).toBe(15);
+    expect(icons.size).toBe(19);
     expect(source).toContain("m21 21-4.34-4.34"); // search
     expect(source).not.toContain("M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"); // trash, not exported
   });
