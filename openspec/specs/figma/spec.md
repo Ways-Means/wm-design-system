@@ -79,11 +79,15 @@ These are the weights the components use, so a component's text never overrides 
 - **THEN** its font size is bound to `text/caption` (11px)
 
 ### Requirement: Icons
-The file SHALL have an Icons page with a component for each lucide icon the package's components use (ArrowDown, ArrowUp, Check, ChevronDown, ChevronRight, ChevronsUpDown, Dot, GripVertical, Search, X), drawn from the `lucide-react` version the package pins, at 16px with its stroke bound to a colour variable.
+The file SHALL have an Icons page with a component for each icon `@ways-means/ui` exports (AArrowDown, AArrowUp, ArrowDown, ArrowUp, Check, ChevronDown, ChevronRight, ChevronsUpDown, Dot, Ellipsis, GripVertical, ListIndentDecrease, ListIndentIncrease, Lock, Plus, Search, X, ZoomIn, ZoomOut), drawn from the package's vendored lucide set, at 16px with its stroke bound to a colour variable. An icon added to the package's exports SHALL be added to the page in the same change.
 
 #### Scenario: An icon in a component
 - **WHEN** NativeSelect's chevron is inspected in Figma
 - **THEN** it is an instance of the ChevronDown icon component
+
+#### Scenario: Every exported icon is drawn
+- **WHEN** the Icons page's components are compared with the icons `@ways-means/ui` exports
+- **THEN** each exported icon has exactly one component, named `Icon/<Name>`, and there are no others
 
 ### Requirement: Component pages
 The file SHALL have one page per component family:
