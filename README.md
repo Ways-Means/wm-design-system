@@ -74,6 +74,24 @@ components' classes, so nothing else needs configuring. Then
 `import { Button, Field, Input } from "@ways-means/ui"`. Every component and
 variant is on its Storybook page, with its props.
 
+**Icons.** `@ways-means/ui` exports the icons the system uses (`CheckIcon`,
+`ChevronDownIcon`, `PlusIcon`, `SearchIcon`, `XIcon` and the rest on
+Storybook's Icons page), with their props type `IconProps`. They are lucide's
+drawings, from a copy of the whole lucide set the package owns, so an app
+installs no icon package:
+
+```tsx
+import { Button, PlusIcon } from "@ways-means/ui";
+
+<Button size="icon" aria-label="Add">
+  <PlusIcon />
+</Button>
+```
+
+Take icons only from `@ways-means/ui`; don't add `lucide-react` or another
+icon package to an app. For an icon that isn't exported yet, propose a change
+here that exports it (see `openspec/specs/icons`); it ships in a minor release.
+
 Tokens only: `@import "@ways-means/tokens/tokens.css";` (and `theme.css` for
 Tailwind v4, or the `@ways-means/tokens/tailwind-preset` preset for v3).
 
@@ -136,6 +154,8 @@ claude mcp add wm-design-system -- npx -y @ways-means/mcp
 | `packages/tokens/src/themes` | Each theme's values for the roles: `means` (light, dark), `board` (dark), `site` (light) |
 | `packages/tokens/src/fonts` | Inter and JetBrains Mono, with their licences |
 | `packages/ui` | The components (TypeScript, built with `tsup`), `styles.css`, and the `ui.css` and `browser.js` builds |
+| `packages/ui/src/icons.ts` | The icons the package exports |
+| `packages/ui/vendor/lucide-react` | The whole lucide icon set, copied in by `packages/ui/scripts/vendor-lucide.ts`; never edited by hand |
 | `apps/storybook` | Token pages drawn from `tokens.json`, and a page per component |
 | `packages/mcp` | The MCP server |
 
@@ -211,4 +231,5 @@ use it get the update.
 ## Licence
 
 MIT, © Ways & Means. The fonts are under the SIL Open Font License 1.1; see
-`packages/tokens/src/fonts`.
+`packages/tokens/src/fonts`. The icons are lucide's, under the ISC licence; see
+`packages/ui/vendor/lucide-react/LICENSE`.

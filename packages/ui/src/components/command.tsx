@@ -1,6 +1,6 @@
 import * as React from "react";
 import { Command as CommandPrimitive, useCommandState } from "cmdk";
-import { SearchIcon } from "lucide-react";
+import { SearchIcon } from "../icons";
 import { cn } from "../lib/cn";
 import { menuRowClasses, menuSeparatorClasses, menuShortcutClasses } from "../lib/menu";
 import { Kbd } from "./kbd";

@@ -1,6 +1,7 @@
-// @ways-means/ui: every component and its props type. Styles come from
-// @ways-means/ui/styles.css (see the README).
+// @ways-means/ui: every component and its props type, and the icons. Styles
+// come from @ways-means/ui/styles.css (see the README).
 export { cn } from "./lib/cn";
+export * from "./icons";
 export {
   Alert,
   AlertActions,

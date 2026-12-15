@@ -1,6 +1,6 @@
 import * as React from "react";
 import { cva } from "class-variance-authority";
-import { ChevronDownIcon } from "lucide-react";
+import { ChevronDownIcon } from "../icons";
 import { categoryClass, categoryColours, type Category } from "../lib/category";
 import { cn } from "../lib/cn";
 import { useFieldControl } from "./field";

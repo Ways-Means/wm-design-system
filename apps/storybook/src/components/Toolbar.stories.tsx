@@ -1,7 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { AArrowDown, AArrowUp } from "lucide-react";
 import { expect, userEvent, waitFor } from "storybook/test";
-import { Toolbar, ToolbarButton, ToolbarSeparator, ToolbarToggleGroup, ToolbarToggleItem } from "@ways-means/ui";
+import { AArrowDownIcon, AArrowUpIcon, Toolbar, ToolbarButton, ToolbarSeparator, ToolbarToggleGroup, ToolbarToggleItem } from "@ways-means/ui";
 
 // The Title page's tools, on a cell of the page.
 function TitlePageTools() {
@@ -26,10 +25,10 @@ function TitlePageTools() {
         </ToolbarToggleGroup>
         <ToolbarSeparator />
         <ToolbarButton variant="ghost" size="icon-sm" aria-label="Smaller type">
-          <AArrowDown />
+          <AArrowDownIcon />
         </ToolbarButton>
         <ToolbarButton variant="ghost" size="icon-sm" aria-label="Larger type">
-          <AArrowUp />
+          <AArrowUpIcon />
         </ToolbarButton>
       </Toolbar>
       <button type="button" className="w-fit">
@@ -120,7 +119,7 @@ export const NothingToActOn: Story = {
           </ToolbarToggleItem>
         </ToolbarToggleGroup>
         <ToolbarButton variant="ghost" size="icon-sm" aria-label="Smaller type" disabled>
-          <AArrowDown />
+          <AArrowDownIcon />
         </ToolbarButton>
       </Toolbar>
       <Toolbar aria-label="Tools for the page">

@@ -1,0 +1,3 @@
+# The vendored lucide set: written by packages/ui/scripts/vendor-lucide.ts,
+# kept out of language stats and collapsed in diffs.
+packages/ui/vendor/** linguist-vendored linguist-generated

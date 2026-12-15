@@ -1,7 +1,7 @@
 import * as React from "react";
 import { cva, type VariantProps } from "class-variance-authority";
 import { Dialog as DialogPrimitive } from "radix-ui";
-import { XIcon } from "lucide-react";
+import { XIcon } from "../icons";
 import { cn } from "../lib/cn";
 import { useReturnFocus } from "../lib/focus";
 import { Button } from "./button";

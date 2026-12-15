@@ -1,6 +1,6 @@
 import * as React from "react";
 import { cva } from "class-variance-authority";
-import { ArrowDownIcon, ArrowUpIcon } from "lucide-react";
+import { ArrowDownIcon, ArrowUpIcon } from "../icons";
 import { cn } from "../lib/cn";
 
 export type TableProps = React.ComponentProps<"table">;

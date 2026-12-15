@@ -73,9 +73,12 @@ with the shadcn CLI and then owned: components use only role utilities that
 resolve to `--wm-*` (no literal colours, Tailwind default palette, `dark:` or
 other `var(--…)`), every variant is a typed `cva` prop, and `cn()`
 (`src/lib/cn.ts`) has tailwind-merge taught the token names. `test/rules.test.ts`
-enforces this; `styles.css` is what apps import. Storybook renders the ui
-source directly (alias in `.storybook/main.ts`), so no build is needed to see a
-change.
+enforces this; `styles.css` is what apps import. Icons are lucide's: the
+whole set is vendored in `packages/ui/vendor/lucide-react` (written only by
+`scripts/vendor-lucide.ts`), and `src/icons.ts` exports the ones in use, which
+are all the bundler keeps. `test/icons.test.ts` holds that list.
+Storybook renders the ui source directly (alias in `.storybook/main.ts`), so
+no build is needed to see a change.
 
 ## Rules
 
@@ -90,6 +93,11 @@ change.
 - Figma (https://www.figma.com/design/b7iGYLKt8osuuMeRIVizvM) is pushed from
   `dist/tokens.json` through the Figma MCP. Pull its edits into `src/` before
   pushing (see `openspec/specs/figma` and `change-intake`).
+- Icons come only from `@ways-means/ui`. A new one is exported from the
+  vendored set in `src/icons.ts` through a change (listed in
+  `openspec/specs/icons`, shown on Storybook's Icons page and Figma's, a minor
+  release). Never add `lucide-react` or another icon package here or in an
+  app, and never edit `packages/ui/vendor/` by hand.
 - Use npm; this is an npm workspace.
 - Keep apps out. This repository and the Figma file are public, so they hold
   the general system only. Don't name the apps that use it, and don't

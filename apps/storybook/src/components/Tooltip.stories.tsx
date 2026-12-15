@@ -1,7 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, screen, userEvent, waitFor } from "storybook/test";
-import { LockIcon } from "lucide-react";
-import { Button, Tooltip, TooltipContent, TooltipTrigger } from "@ways-means/ui";
+import { Button, LockIcon, Tooltip, TooltipContent, TooltipTrigger } from "@ways-means/ui";
 
 const meta = {
   title: "Components/Tooltip",

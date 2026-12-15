@@ -1,8 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useState } from "react";
-import { X } from "lucide-react";
 import { expect } from "storybook/test";
-import { Button, Panel, PanelActions, PanelBody, PanelHeader, PanelTitle, ResizeHandle } from "@ways-means/ui";
+import { Button, Panel, PanelActions, PanelBody, PanelHeader, PanelTitle, ResizeHandle, XIcon } from "@ways-means/ui";
 
 function DockedPanel(props: { title: string; lines: string[] }) {
   return (
@@ -11,7 +10,7 @@ function DockedPanel(props: { title: string; lines: string[] }) {
         <PanelTitle>{props.title}</PanelTitle>
         <PanelActions>
           <Button variant="ghost" size="icon-sm" aria-label={`Hide ${props.title}`}>
-            <X />
+            <XIcon />
           </Button>
         </PanelActions>
       </PanelHeader>
