@@ -29,6 +29,8 @@ The files `@ways-means/tokens` builds for each kind of consumer, and the names e
 - `motion.ease` as `--ease-standard`
 - fonts as `--font-<name>`
 - `text.base` / `leading.base` as `--text-body` / `--text-body--line-height` (not `--text-base`, which Tailwind apps rely on being 16px)
+- the other text roles as `--text-<name>` (`--text-caption`, `--text-small`, `--text-subtitle`, `--text-title`, `--text-heading`, `--text-page-title`, `--text-display`), each with no line height of its own, so their utilities set the font size and the line height is inherited
+- the tracking roles as `--tracking-<name>` (`--tracking-heading`, `--tracking-label`, `--tracking-caps`)
 
 `z.*` and `motion.duration.fast` SHALL have no Tailwind name; they are used through their `--wm-*` variables.
 
@@ -40,7 +42,7 @@ The files `@ways-means/tokens` builds for each kind of consumer, and the names e
 - `--shadow-md` → `shadow.popover`
 - `--shadow-lg` → `shadow.dialog`
 
-Every value in `theme.css` SHALL be a `var(--wm-*)` reference.
+Every value in `theme.css` SHALL be a `var(--wm-*)` reference. `theme.css` SHALL NOT set Tailwind's stock type or letter-spacing steps (`--text-xs` … `--text-9xl`, `--text-base`, `--tracking-tight` … `--tracking-widest`), so they keep Tailwind's values in every app.
 
 #### Scenario: Utility follows the theme
 - **WHEN** an element with `bg-primary` is inside `data-wm-theme="site"`
@@ -54,8 +56,16 @@ Every value in `theme.css` SHALL be a `var(--wm-*)` reference.
 - **WHEN** an element has `h-control-md`
 - **THEN** its height is `var(--wm-control-md)`, 28px in every theme
 
+#### Scenario: A caption
+- **WHEN** an element with `text-caption` sits inside text with the body line height
+- **THEN** its font size is `var(--wm-text-caption)`, 11px, and its line height is the inherited one
+
+#### Scenario: Stock steps untouched
+- **WHEN** an app using `theme.css` has an element with `text-sm` and another with `tracking-wide`
+- **THEN** they are 14px and 0.025em, Tailwind's own values
+
 ### Requirement: Tailwind v3 preset
-`tailwind-preset.cjs` SHALL extend `colors`, `borderRadius`, `boxShadow`, `fontFamily` and `fontSize` with the same names as the v4 theme, each pointing at its `--wm-*` variable.
+`tailwind-preset.cjs` SHALL extend `colors`, `borderRadius`, `boxShadow`, `fontFamily`, `fontSize` and `letterSpacing` with the same names as the v4 theme, each pointing at its `--wm-*` variable. `body` keeps its line height; the other font sizes set the size only.
 
 #### Scenario: v3 colour
 - **WHEN** a Tailwind v3 app uses the preset
