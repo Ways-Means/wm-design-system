@@ -37,14 +37,23 @@
     "./tokens.json": "./dist/tokens.json",
     "./WMTokens.swift": "./dist/WMTokens.swift",
     "./fonts.css": "./dist/fonts.css",
+    "./fonts": {
+      "types": "./dist/fonts.d.ts",
+      "default": "./dist/fonts.js"
+    },
     "./fonts/*": "./dist/fonts/*",
     "./package.json": "./package.json"
   },
+  "bin": {
+    "wm-fonts": "./dist/cli.js"
+  },
   "scripts": {
-    "build": "node build.mjs",
-    "test": "node build.mjs && node --test test.mjs"
+    "build": "node build.mjs && tsc -p tsconfig.json",
+    "test": "npm run build && node --test test.mjs fonts.test.mts"
   },
   "devDependencies": {
-    "style-dictionary": "5.8.0"
+    "@types/node": "22.20.5",
+    "style-dictionary": "5.8.0",
+    "typescript": "5.9.3"
   }
 }

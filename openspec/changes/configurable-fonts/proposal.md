@@ -11,7 +11,7 @@ Every theme sets text in Inter and figures in JetBrains Mono, and an app on the 
 - **Two CSS variables underneath:** `--wm-custom-font-sans` and `--wm-custom-font-mono`. The `font.sans` and `font.mono` roles take them when they are set, in every theme and appearance, including themes set on an element inside the page. Unset, the roles are what they are today. Through the roles they reach Tailwind's `font-sans`/`font-mono` (v4 theme and v3 preset), every component, `ui.css` and the browser build. A page with no build step can set them by hand.
 - **`tokens.json`** names each font role's custom variable, so the MCP server and other tools read it from the one catalogue.
 - **MCP:** `get_system` adds the font config to its imports and a rule saying how to use your own fonts. `get_token` for `font.sans` shows its custom variable.
-- **Storybook** keeps the shipped fonts. A toolbar control switches the preview to the system fonts through the two variables, to show the setting reaching every component. The Type page shows the config.
+- **Storybook** keeps the shipped fonts. A toolbar control switches the preview to the system fonts through the two variables, to show the setting reaching every component. A Fonts page shows the config and a sample in two themes, and its tests check the sample's fonts.
 - **README:** a Fonts section on configuring them: the config, the generator, `next/font`, a page with no build step, and licensing of the app's own fonts.
 
 ## Capabilities
@@ -24,13 +24,13 @@ Every theme sets text in Inter and figures in JetBrains Mono, and an app on the 
 
 - `tokens/outputs`: the package also exports `./fonts` (the config and generator) and the `wm-fonts` command, and the font roles in `tokens.css` take the custom variables when they are set.
 - `mcp`: `get_system` lists the font config among the imports and gains a rule on using an app's own fonts.
-- `storybook`: a toolbar control previews the components with the system fonts through the custom variables.
+- `storybook`: a toolbar control previews the components with the system fonts through the custom variables, and a Fonts page shows the config.
 
 ## Impact
 
 - **Apps on the package:** nothing changes until an app sets its own fonts. Unset, every role, utility and component looks the same as now, and no visible value changes. An app that sets them gets its faces in every theme. It brings and licenses its own font files; the package ships only Inter and JetBrains Mono, as now.
 - **Figma:** unchanged. Font stacks are kept there for reference only, and the shipped faces stay the defaults.
-- **Storybook:** keeps Inter and JetBrains Mono, and gains the toolbar control and a section on the Type page.
+- **Storybook:** keeps Inter and JetBrains Mono, and gains the toolbar control and a Fonts page.
 - **Versions:**
   - `@ways-means/tokens`: minor (a new export and command; the font roles' CSS changes but resolves to the same values).
   - `@ways-means/mcp`: minor (`get_system`'s answer changes).
@@ -39,5 +39,5 @@ Every theme sets text in Inter and figures in JetBrains Mono, and an app on the 
 - **Code:**
   - `packages/tokens`: `build.mjs` (font role output, `tokens.json`), a TypeScript fonts module and command built into `dist/`, `package.json` (`exports`, `bin`, `typescript` as a dev dependency), and tests.
   - `packages/mcp`: `server.mjs` and its tests.
-  - `apps/storybook`: the preview toolbar, the Type page and a test.
+  - `apps/storybook`: the preview toolbar and the Fonts page with its tests.
   - README.

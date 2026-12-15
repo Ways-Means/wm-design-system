@@ -370,11 +370,13 @@
     {
       "path": "font.sans",
       "means": "--sans",
+      "custom": "--wm-custom-font-sans",
       "description": "Everything that is not a figure."
     },
     {
       "path": "font.mono",
       "means": "--mono",
+      "custom": "--wm-custom-font-mono",
       "description": "Figures, so they line up in a column."
     },
     {

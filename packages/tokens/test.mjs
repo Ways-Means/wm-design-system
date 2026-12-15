@@ -218,3 +218,25 @@ test("theme.css sets no stock Tailwind text or tracking step", async () => {
   }
   for (const name of ["heading", "label", "caps"]) assert.match(theme, new RegExp(`--tracking-${name}: var\\(--wm-tracking-${name}\\);`));
 });
+
+test("only the font roles have a custom variable, and an app's value replaces them everywhere", () => {
+  const custom = Object.fromEntries(tokens.roles.filter((r) => r.custom).map((r) => [r.path, r.custom]));
+  assert.deepEqual(custom, { "font.sans": "--wm-custom-font-sans", "font.mono": "--wm-custom-font-mono" });
+  for (const r of tokens.roles) assert.ok(r.custom === null || r.path in custom, r.path);
+  // Each declaration of a font role falls back to that appearance's own stack,
+  // which is its typeface's, so nothing changes until an app sets the variable.
+  for (const [path, variable] of Object.entries(custom)) {
+    const declared = [...css.matchAll(new RegExp(`${role(path).css}: (.+);`, "g"))].map((m) => m[1]);
+    assert.equal(declared.length, css.match(/^\s*color-scheme:/gm).length, `${path} in every theme block`);
+    const stacks = new Set(appearances.map((key) => role(path).values[key].value));
+    for (const value of declared) {
+      const m = value.match(new RegExp(`^var\\(${variable}, (.+)\\)$`));
+      assert.ok(m, `${path}: ${value}`);
+      assert.ok(stacks.has(m[1]), `${path} falls back to a stack it resolves to: ${m[1]}`);
+    }
+    for (const key of appearances) {
+      const primitive = tokens.primitives.find((p) => p.path === role(path).values[key].alias);
+      assert.equal(role(path).values[key].value, primitive.value, `${path} in ${key}`);
+    }
+  }
+});

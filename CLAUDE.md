@@ -23,8 +23,10 @@ Figma re-push).
 
 ## Commands
 
-npm workspaces, Node 22+. `packages/tokens` and `packages/mcp` are plain ESM
-(`.mjs`); `packages/ui` and `apps/storybook` are TypeScript (strict).
+npm workspaces, Node 22.18+. `packages/tokens` and `packages/mcp` are plain ESM
+(`.mjs`), except the tokens' font config and `wm-fonts` command
+(`packages/tokens/fonts/*.ts`, compiled by `tsc` in its build); `packages/ui`
+and `apps/storybook` are TypeScript (strict).
 
 ```
 npm run build                         # tokens (build.mjs → dist/), then ui (tsup → dist/)

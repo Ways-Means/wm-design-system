@@ -8,6 +8,9 @@
 //                            Storybook, Figma and DialKit read this
 //   dist/fonts.css           @font-face for the typefaces the package ships,
 //                            from dist/fonts/ (copied from src/fonts/)
+//
+// npm run build then compiles fonts/*.ts (an app's own font config and the
+// wm-fonts command) into dist/fonts.js, dist/fonts.d.ts and dist/cli.js.
 import StyleDictionary from "style-dictionary";
 import { cp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 
@@ -103,9 +106,15 @@ if (missing.length) {
   process.exit(1);
 }
 
-// tokens.css
+// tokens.css. A role with a custom variable (the font roles) takes the app's
+// value when it is set on the element or an ancestor, and its own otherwise.
 const declarations = (tokens, indent) =>
-  roles.map((role) => `${indent}${cssName(role.path)}: ${tokens.get(role.path).value};`).join("\n");
+  roles
+    .map((role) => {
+      const { value } = tokens.get(role.path);
+      return `${indent}${cssName(role.path)}: ${role.custom ? `var(${role.custom}, ${value})` : value};`;
+    })
+    .join("\n");
 
 function block(selectors, body, scheme, indent = "") {
   return `${indent}${selectors.join(`,\n${indent}`)} {\n${body}\n${indent}  color-scheme: ${scheme};\n${indent}}`;
@@ -252,6 +261,7 @@ const json = {
       ? swiftName(role.path)
       : null,
     means: role.means ?? null,
+    custom: role.custom ?? null,
     values: Object.fromEntries(
       Object.entries(resolved).map(([key, tokens]) => {
         const { value, alias } = tokens.get(role.path);

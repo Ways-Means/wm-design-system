@@ -155,6 +155,21 @@ code {
   align-items: center;
   gap: 12px;
 }
+.example + .example {
+  margin-top: 8px;
+}
+.fonts-sample {
+  display: grid;
+  gap: 8px;
+  margin: 16px 0 8px;
+}
+.fonts-sample > section {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 14px;
+  border-radius: var(--wm-radius-panel);
+}
 .example {
   box-sizing: border-box;
   margin: 0;
