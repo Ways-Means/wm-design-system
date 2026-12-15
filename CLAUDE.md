@@ -77,8 +77,12 @@ other `var(--…)`), every variant is a typed `cva` prop, and `cn()`
 (`src/lib/cn.ts`) has tailwind-merge taught the token names. `test/rules.test.ts`
 enforces this; `styles.css` is what apps import. Icons are lucide's: the
 whole set is vendored in `packages/ui/vendor/lucide-react` (written only by
-`scripts/vendor-lucide.ts`), and `src/icons.ts` exports the ones in use, which
-are all the bundler keeps. `test/icons.test.ts` holds that list.
+`scripts/vendor-lucide.ts`), and each icon in use is a component in a file of
+its own in `src/icons/` (`zoom-in.tsx` → `ZoomInIcon`, which Figma's Code
+Connect points at), re-exported by `src/icons/index.ts`; they are all the
+bundler keeps. An icon lucide lacks is drawn in its own file there through
+lucide's `Icon` base (the pattern is in `index.ts`). `test/icons.test.ts`
+holds the list and checks a file per icon.
 Storybook renders the ui source directly (alias in `.storybook/main.ts`), so
 no build is needed to see a change.
 
@@ -120,8 +124,9 @@ When asked to prepare or check a release:
 - Figma (https://www.figma.com/design/b7iGYLKt8osuuMeRIVizvM) is pushed from
   `dist/tokens.json` through the Figma MCP. Pull its edits into `src/` before
   pushing (see `openspec/specs/figma` and `change-intake`).
-- Icons come only from `@ways-means/ui`. A new one is exported from the
-  vendored set in `src/icons.ts` through a change (listed in
+- Icons come only from `@ways-means/ui`. A new one gets its own file in
+  `src/icons/` (wrapping the vendored icon, or drawn there when lucide has
+  none) through a change (listed in
   `openspec/specs/icons`, shown on Storybook's Icons page and Figma's, a minor
   release). Never add `lucide-react` or another icon package here or in an
   app, and never edit `packages/ui/vendor/` by hand.

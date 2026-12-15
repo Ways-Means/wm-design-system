@@ -1,6 +1,6 @@
-// The icons (openspec/specs/icons): exactly the listed ones are exported, all
-// from the vendored lucide set, and nothing here installs or imports an icon
-// package.
+// The icons (openspec/specs/icons): exactly the listed ones are exported, each
+// a component in a file of its own in src/icons, and nothing here installs or
+// imports an icon package.
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
 import { createElement, type ComponentType } from "react";
@@ -40,7 +40,8 @@ const scanned = ["packages/ui/src", "packages/ui/test", "packages/ui/scripts", "
 const files = (dir: string): string[] =>
   readdirSync(dir).flatMap((name) => {
     const path = join(dir, name);
-    if (statSync(path).isDirectory()) return files(path);
+    // Dot folders are scratch copies other tests make (variants.test.ts copies src/).
+    if (statSync(path).isDirectory()) return name.startsWith(".") ? [] : files(path);
     return /\.(?:ts|tsx|mts|mjs|js|mdx)$/.test(name) ? [path] : [];
   });
 // Static `import … from "x"`, side-effect `import "x"`, `import("x")` and `require("x")`.
@@ -56,9 +57,9 @@ describe("icon imports", () => {
     const stray = sources.flatMap(({ name, specs }) => specs.filter((s) => iconPackage.test(s)).map((s) => `${name} imports ${s}`));
     expect(stray).toEqual([]);
   });
-  it("only src/icons.ts reaches into the vendored set", () => {
-    const allowed = ["packages/ui/src/icons.ts", "packages/ui/test/icons.test.ts"];
-    const direct = sources.filter(({ name, specs }) => !allowed.includes(name) && specs.some((s) => s.includes("vendor/lucide-react")));
+  it("only src/icons reaches into the vendored set", () => {
+    const allowed = (name: string) => name.startsWith("packages/ui/src/icons/") || name === "packages/ui/test/icons.test.ts";
+    const direct = sources.filter(({ name, specs }) => !allowed(name) && specs.some((s) => s.includes("vendor/lucide-react")));
     expect(direct.map(({ name }) => name)).toEqual([]);
   });
   it("the package depends on no icon package", () => {
@@ -68,19 +69,32 @@ describe("icon imports", () => {
 });
 
 describe("exported icons", () => {
-  // An export is an icon when it is one of the vendored set's components,
-  // wherever in the package it was exported from.
-  const vendored = new Set<unknown>(Object.values(lucide));
+  // An export is an icon when its name ends in Icon. A vendored component
+  // exported as it is, under any name, skips its file and is caught too.
   const exported = Object.entries(root)
-    .filter(([, value]) => vendored.has(value))
+    .filter(([name, value]) => /Icon$/.test(name) && typeof value === "function")
     .map(([name]) => name)
     .sort();
+  const vendored = new Set<unknown>(Object.values(lucide));
+
+  it("are none of the vendored components themselves", () => {
+    expect(Object.entries(root).filter(([, value]) => vendored.has(value)).map(([name]) => name)).toEqual([]);
+  });
 
   it("are exactly the listed icons", () => {
     expect({ unlisted: exported.filter((n) => !listed.includes(n)), missing: listed.filter((n) => !exported.includes(n)) }).toEqual({
       unlisted: [],
       missing: [],
     });
+  });
+
+  it("each have a file of their own in src/icons, and nothing else is there", () => {
+    const dir = new URL("../src/icons/", import.meta.url).pathname;
+    const kebab = (name: string) => name.replace(/Icon$/, "").replace(/(?<!^)([A-Z])/g, "-$1").toLowerCase();
+    const found = readdirSync(dir)
+      .filter((file) => !["index.ts", "types.ts"].includes(file))
+      .map((file) => ({ file, exports: [...readFileSync(join(dir, file), "utf8").matchAll(/^export\s+(?:function|const)\s+(\w+)/gm)].map((m) => m[1]) }));
+    expect(found).toEqual(listed.map((name) => ({ file: `${kebab(name)}.tsx`, exports: [name] })));
   });
 
   for (const name of listed) {

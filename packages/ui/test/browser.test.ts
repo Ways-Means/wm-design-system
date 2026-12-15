@@ -29,6 +29,8 @@ describe("dist/browser.js", () => {
   });
   it("holds only the exported icons, not the whole vendored set", () => {
     const source = read("browser.js");
+    // Counts lucide's icon definitions; an icon drawn here has none, so the
+    // first one needs its own check.
     const icons = new Set([...source.matchAll(/name:"([a-z0-9-]+)",size:24/g)].map((m) => m[1]));
     expect(icons.size).toBe(19);
     expect(source).toContain("m21 21-4.34-4.34"); // search
