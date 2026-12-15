@@ -17,11 +17,15 @@ const appearances = Object.entries(tokens.themes).flatMap(([theme, { appearances
   appearances.map((appearance) => `${theme}.${appearance}`),
 );
 
+// The variables an app sets to replace a role (the font roles), from tokens.json.
+const customFonts = tokens.roles.filter((role) => role.custom).map((role) => role.custom);
+
 const rules = [
   "Use roles (--wm-primary, --wm-background …), never primitives (--wm-palette-*) or raw values. A role is what a value is for; themes change its value.",
   "Pick a theme with data-wm-theme on <html> or on any element (means is the default when none is set). Pick light or dark with data-theme=\"light\"|\"dark\"; without it, the device decides. A theme with one appearance ignores data-theme.",
   "Load @ways-means/tokens/tokens.css once. With Tailwind v4 also import @ways-means/tokens/theme.css (bg-primary, text-muted-foreground, rounded-control …); with v3 use the @ways-means/tokens/tailwind-preset preset.",
   "Text on a fill uses that fill's pair: primary with primary-foreground, brand.orange with brand.orange-ink, category.<name>.bg with category.<name>.fg.",
+  `To use an app's own typefaces, write a config with defineFonts from @ways-means/tokens/fonts and run wm-fonts to make its CSS (or set ${customFonts.join(" and ")} by hand); every theme, Tailwind font utility and component follows. Never override --wm-font-* or Tailwind's --font-*.`,
   "Never edit the built files (dist/). To change a token, change packages/tokens/src (DTCG JSON) and run npm test in packages/tokens. Figma and any app's dials are pushed from it, not read into it.",
   "If no role fits, say so and propose one; do not invent token names. Every name this server returns exists.",
 ];
@@ -65,6 +69,7 @@ server.registerTool(
       imports: {
         css: "@ways-means/tokens/tokens.css",
         fonts: "@ways-means/tokens/fonts.css",
+        fontsConfig: "@ways-means/tokens/fonts",
         tailwindV4: "@ways-means/tokens/theme.css",
         tailwindV3: "@ways-means/tokens/tailwind-preset",
         swift: "@ways-means/tokens/WMTokens.swift",

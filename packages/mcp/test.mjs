@@ -47,6 +47,19 @@ test("get_system lists the themes, with means as default", async () => {
   assert.ok(system.rules.length > 0);
 });
 
+test("get_system says how to use an app's own fonts", async () => {
+  const system = await call("get_system");
+  assert.equal(system.imports.fontsConfig, "@ways-means/tokens/fonts");
+  const rule = system.rules.find((r) => r.includes("defineFonts"));
+  assert.match(rule, /wm-fonts/);
+  assert.match(rule, /--wm-custom-font-sans and --wm-custom-font-mono/);
+});
+
+test("get_token shows a font role's custom variable", async () => {
+  assert.equal((await call("get_token", { name: "font.mono" })).role.custom, "--wm-custom-font-mono");
+  assert.equal((await call("get_token", { name: "color.primary" })).role.custom, null);
+});
+
 test("get_token finds a role by The Means' old name", async () => {
   const { role } = await call("get_token", { name: "--accent-fill" });
   assert.equal(role.path, "color.primary");

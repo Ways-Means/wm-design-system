@@ -102,6 +102,58 @@ any other host; your bundler copies the files. `tokens.css` doesn't load any
 font. Both faces are under the SIL Open Font License; their licences ship
 beside them.
 
+**Your own fonts.** An app can name its own sans face (text), mono face
+(figures and code) or both, once. They replace Inter and JetBrains Mono in
+every theme, including a theme set on an inner element, and in Tailwind's
+`font-sans`/`font-mono`, every component, `ui.css` and the browser build.
+Write a typed config:
+
+```ts
+// fonts.config.ts
+import { defineFonts } from "@ways-means/tokens/fonts";
+
+export default defineFonts({
+  sans: {
+    family: "Your Sans",
+    fallback: ["system-ui", "sans-serif"], // the default
+    faces: [
+      { src: "./fonts/your-sans.woff2", weight: "100 900" },
+      { src: "./fonts/your-sans-italic.woff2", weight: "100 900", style: "italic" },
+    ],
+  },
+  // A face a font loader already declares, by the variable holding its
+  // family: next/font's `variable` option, for example.
+  mono: { variable: "--font-your-mono" },
+});
+```
+
+Then run `npx wm-fonts --out src/styles/fonts.css` (add it to `prebuild` or
+commit the output) and import that file after `tokens.css`. It holds an
+`@font-face` per file, with URLs relative to the CSS file (a `src` that is a
+full URL or starts with `/` is kept as it is), and sets
+`--wm-custom-font-sans` and `--wm-custom-font-mono`. The command stops
+without writing if the config is wrong or a font file is missing. A
+TypeScript config needs Node 22.18 or later; `fonts.config.mjs` works on any.
+`fontsCss(config)` from the same module returns the CSS to a script.
+
+On a page with no build step, set the two variables yourself after your
+`@font-face` rules:
+
+```css
+:root {
+  --wm-custom-font-sans: "Your Sans", system-ui, sans-serif;
+  --wm-custom-font-mono: "Your Mono", ui-monospace, monospace;
+}
+```
+
+Never override `--wm-font-sans`, `--wm-font-mono` or Tailwind's `--font-*`:
+each theme sets them again. Include weights 400 to 700, upright and italic,
+so the browser doesn't fake them; the type sizes are tuned to Inter, so check
+dense tables and controls in your face. The fonts are yours to license for
+the web; this package ships only Inter and JetBrains Mono. Storybook's Fonts
+page shows it working, and its toolbar can switch every story to the system
+fonts the same way.
+
 Dialogs, menus, popovers and tooltips are drawn in a portal at the end of
 `<body>`, so put `data-wm-theme` and `data-theme` on `<html>` (or `<body>`),
 not on an inner element, or the overlays fall back to the default theme.
