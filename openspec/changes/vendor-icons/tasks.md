@@ -32,6 +32,6 @@
 
 - [x] 6.1 `CLAUDE.md` → Rules: icons come only from `@ways-means/ui`; a new one is exported from the vendored set through a change; never add `lucide-react` or another icon package here or in an app. Also the Architecture paragraph on `packages/ui`: the vendored set and `src/icons.ts`; verify by reading it against specs/icons
 - [x] 6.2 README → Use in an app: the icon exports, an icon-button example importing from `@ways-means/ui`, and the same rule; the Working on it table gains `packages/ui/vendor`; verify the example compiles by copying it into a story
-- [x] 6.3 No version bump here (the icons ship in the next `@ways-means/ui` minor, cut with `configurable-fonts`); `npm test`, the Storybook build and `openspec validate --all` pass
+- [x] 6.3 A minor changeset for `@ways-means/ui`, no version edit (the icons ship in the next release); `npm test`, the Storybook build and `openspec validate --all` pass
 - [ ] 6.4 Open the PR with a screenshot of the Storybook Icons page and the Figma Icons page
 - [ ] 6.5 After merge and publish, archive this change

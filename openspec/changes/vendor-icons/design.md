@@ -63,6 +63,6 @@ Five new components on the Icons page (`Icon/AArrowDown`, `Icon/AArrowUp`, `Icon
 
 ## Migration Plan
 
-1. Release the next `@ways-means/ui` minor (cut with `configurable-fonts`) with the icons exported and `lucide-react` removed from its dependencies.
+1. Release the next `@ways-means/ui` minor (the Version packages pull request after this merges) with the icons exported and `lucide-react` removed from its dependencies.
 2. Each app pins that version, replaces its `lucide-react` imports of the fifteen with `@ways-means/ui`, and, if it uses other lucide icons, asks for them to be exported before removing `lucide-react`.
 3. Rollback: apps pin the version before it again; nothing in it removes an API.
