@@ -1,6 +1,6 @@
 {
   "name": "@ways-means/mcp",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "type": "module",
   "description": "Read-only MCP server for the Ways & Means design tokens.",
   "keywords": [
