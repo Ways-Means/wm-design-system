@@ -61,8 +61,8 @@ Letter spacing has the same gap. Small uppercase labels and headings need a few 
   - **Storybook:** the Type page lists the roles and their utilities.
 - **Visible values:** no existing token changes value. The only visible change is PanelTitle's letter spacing, as above.
 - **Versions:**
-  - `@ways-means/tokens`: 0.8.0 → next minor (new roles and primitives; nothing renamed or removed).
-  - `@ways-means/ui`: next minor (it now needs the new tokens, and PanelTitle's letter spacing changes slightly).
+  - `@ways-means/tokens`: 0.8.0 → next minor, by changeset (new roles and primitives; nothing renamed or removed).
+  - `@ways-means/ui`: next minor, by changeset (it now needs the new tokens, and PanelTitle's letter spacing changes slightly).
 - **Order with `add-paper-theme`** (open as #5):
   - Both changes add roles, so their counts and the "Role groups" list touch the same lines.
   - Whichever is archived second rebases its spec deltas on the other. The role count then adds up: 95 + 3 (paper) + 10 (this change) = 108.

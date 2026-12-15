@@ -7,14 +7,14 @@
 - [x] 1.3 Set them in `themes/means/light.json` and `means/dark.json`, aliasing `size.text.xs|sm|md|lg|xl|2xl|3xl` and `size.tracking.tight|wide|caps`; `board`, `site` (and `paper`, if present) inherit them through their file lists
 - [x] 1.4 `build.mjs`: `tailwindName()` maps `text.<name>` to `--text-<name>` (keeping `base` → `body`) and a new `tracking` group to `--tracking-<name>`; the v3 preset gets `fontSize` entries without a line height for the new text roles and a `letterSpacing` group; verify `dist/theme.css` has `--text-caption: var(--wm-text-caption)` and `--tracking-caps: var(--wm-tracking-caps)`, and no `--text-xs`, `--text-sm`, `--text-base` or `--tracking-tight|wide|wider|widest`
 - [x] 1.5 `test.mjs`: every new role resolves in every theme appearance; each text role equals its size primitive; the 25 legacy variables resolve as before in light and dark; `theme.css` defines no stock Tailwind text or tracking step
-- [x] 1.6 Bump `packages/tokens/package.json` to the next minor; `npm test` in `packages/tokens` passes
+- [x] 1.6 A minor changeset for `@ways-means/tokens` (no version edit); `npm test` in `packages/tokens` passes
 
 ## 2. Components
 
 - [x] 2.1 In `packages/ui/src`, replace each `text-[length:var(--wm-size-text-xs|sm|lg|2xl)]` with `text-caption|small|title|page-title`, and each `tracking-[0.05em]`/`tracking-[0.06em]` with `tracking-caps`; verify `grep -rE 'text-\[length:|tracking-\[' packages/ui/src` finds nothing (it finds only the two `text-[length:inherit]`, a cell select and a count in a segmented item that take their parent's size, which no role expresses; the rule in 2.2 allows `inherit`)
 - [x] 2.2 `test/rules.test.ts`: forbid `text-[length:` and `tracking-[` in components and `dist/index.js`
 - [x] 2.3 Check there's no visual change but PanelTitle's: render every Storybook story before and after and compare computed font size, line height and letter spacing for every element; only PanelTitle's letter spacing differs (0.05 → 0.06em)
-- [x] 2.4 Raise the peer range on `@ways-means/tokens` to the new minor; bump `packages/ui/package.json` to the next minor; `npm test` at the root passes
+- [x] 2.4 Raise the peer range on `@ways-means/tokens` to the new minor (0.9.0); a minor changeset for `@ways-means/ui` (no version edit); `npm test` at the root passes
 
 ## 3. Storybook
 
