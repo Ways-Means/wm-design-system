@@ -233,13 +233,14 @@ See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Releasing
 
-Merging a pull request publishes nothing; releases are cut on purpose.
+Merging a pull request publishes nothing. A release happens only when someone
+merges the "Version packages" pull request.
 
 1. **Each pull request adds a changeset.** Run `npx changeset`, pick each
-   package you changed and its bump (below), and write the line for its
-   changelog. It writes a file in `.changeset/` to commit with the change. A
-   change that needs no release (tests, docs, tooling) adds
-   `npx changeset --empty`. Never edit a package's `version` by hand; the
+   package you changed and its bump (see "Versions" below), and write the line
+   for its changelog. It writes a file in `.changeset/` to commit with the
+   change. A change to a package that needs no release (tests, docs, tooling)
+   adds `npx changeset --empty`. Never edit a package's `version` by hand: the
    pull request check fails on a missing changeset or a hand-edited version.
 2. **Merged changesets wait in the "Version packages" pull request.**
    `.github/workflows/publish.yml` keeps it open and up to date: it bumps the
@@ -250,35 +251,101 @@ Merging a pull request publishes nothing; releases are cut on purpose.
    each published version a tag (`@ways-means/ui@0.21.0`) and a GitHub
    release with its changelog entry.
 
-The Version packages pull request is opened by the repository's release
-GitHub App (client ID in the `RELEASE_APP_CLIENT_ID` variable, key in the
-`RELEASE_APP_PRIVATE_KEY` secret), so `check` runs on it like any other.
+### Cutting a release
 
-Versions follow semver. Before 1.0: a changed value or a new role is a minor
-bump; a renamed or removed role or primitive is a minor bump, marked breaking;
-a fix that keeps the specs true is a patch. For the components, a new
-component, variant or prop is a minor bump; renaming or removing one, or
-visibly changing an existing variant, is a minor bump marked breaking. For the
-MCP server, a new tool or a changed answer is a minor bump. Below 1.0 there
-is no major: a breaking change is a minor whose changeset summary starts with
-"**Breaking:**" (the check rejects a major changeset). Apps take a new version
-by changing their pinned version.
+1. **Read the Version packages pull request.** Check the versions it bumps
+   and its changelog entries, and that `check` passed. Each entry is what an
+   app's developer reads before upgrading, so fix any unclear entry in its
+   changeset on `main`. The pull request then updates itself.
+2. **Bring Figma up to date** (see "Figma" below) when the release changes
+   tokens or components, and publish the library.
+3. **Merge it.** Watch the "Publish packages" run on `main`
+   (`gh run watch`). It publishes in the order tokens, ui, mcp.
+4. **Check that it went out.** Each package's new version should be on npm
+   with provenance, with a tag and GitHub release for each:
+
+   ```sh
+   npm view @ways-means/ui@0.21.0 version dist.attestations.provenance.predicateType
+   gh release list
+   ```
+
+   npm can take a few minutes to show a new version.
+5. **Afterwards:** archive the OpenSpec changes the release shipped
+   (`/opsx:archive`). Apps upgrade by changing their pinned version.
+
+### When publishing fails
+
+A failed run doesn't undo anything. Versions it published stay published, and
+nothing after the failure is published, tagged or released. Fix the cause,
+then re-run the failed job (`gh run rerun <run id> --failed`, or "Re-run
+failed jobs" in Actions). The publish step skips any version already on npm,
+so a re-run finishes the release. Don't add a changeset or bump a version to
+retry.
+
+`ENEEDAUTH` (or a 404 on `PUT`) means npm doesn't trust the workflow for that
+package. Check the package's trusted publisher (see "Setup" below).
+
+### Versions
+
+Versions follow semver. Before 1.0:
+
+- **Tokens:** a changed value or a new role is a minor bump; a renamed or
+  removed role or primitive is a minor bump, marked breaking; a fix that keeps
+  the specs true is a patch.
+- **Components:** a new component, variant or prop is a minor bump; renaming
+  or removing one, or visibly changing an existing variant, is a minor bump
+  marked breaking.
+- **MCP server:** a new tool or a changed answer is a minor bump.
+
+Below 1.0 there is no major: a breaking change is a minor whose changeset
+summary starts with "**Breaking:**" (the check rejects a major changeset).
+Apps take a new version by changing their pinned version.
 
 `@ways-means/ui`'s peer range on `@ways-means/tokens` is kept by hand. When
 components start using new tokens, the same pull request raises the range's
 lower bound to the tokens version its tokens changeset will release (0.8.0
-with a minor changeset: `>=0.9.0 <1.0.0`); `test/rules.test.ts` checks the
-range against the tokens version after their pending changesets.
+with a minor changeset: `>=0.9.0 <1.0.0`). `test/rules.test.ts` checks the
+range against the tokens version after its pending changesets.
 
-When the Version packages pull request bumps `@ways-means/ui`, before merging
-it, check Figma's component sets against the release's variants: run
-`scripts/figma-read-variants.js` through the Figma MCP (`use_figma`) once per
-component page, save the merged result, and run
-`node scripts/compare-figma-variants.mjs packages/ui/dist/variants.json <figma-sets.json>`.
-Fix every difference it lists, in Figma or in the code through a change, then
-add the line "Variants match ui <version>" to the Figma file's Changelog page.
-Then publish the Figma file as a library (Assets → Publish), so files that
-use it get the update.
+### Figma
+
+Before merging a release that changes tokens or components:
+
+- **Tokens:** first pull any edits made in Figma into `packages/tokens/src`,
+  then push the new and changed variables and styles from `dist/tokens.json`
+  through the Figma MCP (`openspec/specs/figma`).
+- **Components** (the release bumps `@ways-means/ui`): check Figma's
+  component sets against the release's variants. Run
+  `scripts/figma-read-variants.js` through the Figma MCP (`use_figma`) once
+  per component page, save the merged result, and run
+  `node scripts/compare-figma-variants.mjs packages/ui/dist/variants.json <figma-sets.json>`.
+  Fix every difference it lists, in Figma or in the code through a change.
+
+Then add an entry to the Figma file's Changelog page naming the package
+versions ("tokens 0.9.0, ui 0.21.0"), including "Variants match ui
+<version>" when components were checked. Publish the file as a library
+(Assets → Publish) so files that use it get the update.
+
+### Setup
+
+These are set once and don't need changing between releases.
+
+- **npm trusted publishing.** Each package's settings on npmjs.com
+  (Settings → Trusted publishing) name the GitHub Actions publisher
+  `Ways-Means` / `wm-design-system` / `publish.yml`, with no environment.
+  Renaming the workflow file breaks publishing until each package's trusted
+  publisher is updated. A trusted publisher is set on an existing package, so
+  a new package's first version is published by hand by an owner of the
+  `@ways-means` scope, and its trusted publisher is added before the next
+  release.
+- **The release GitHub App** ("W&M Release": contents and pull requests read
+  and write, installed only on this repository) opens the Version packages
+  pull request, so `check` runs on it like any other. Its client ID is the
+  repository variable `RELEASE_APP_CLIENT_ID` and its private key the secret
+  `RELEASE_APP_PRIVATE_KEY`. A pull request opened with the workflow's own
+  token wouldn't run `check`, which `main` requires.
+- **`main` is protected:** changes arrive by pull request with `check`
+  passing, administrators included.
 
 ## Licence
 

@@ -45,7 +45,7 @@
     "./package.json": "./package.json"
   },
   "bin": {
-    "wm-fonts": "./dist/cli.js"
+    "wm-fonts": "dist/cli.js"
   },
   "scripts": {
     "build": "node build.mjs && tsc -p tsconfig.json",
