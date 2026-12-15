@@ -70,8 +70,8 @@ Sizes are identical, since each utility resolves to the same variable as before.
 
 ### 5. Figma and Storybook
 
-- **Figma:** each theme collection gains the ten roles as variables. Text roles alias `size/text/*` and are scoped to font size. Tracking roles alias the new `size/tracking/*` primitives and are scoped to letter spacing (Figma takes percent: 6%, 4%, −2%).
-- **Figma text styles** are renamed by role instead of primitive (`Sans/Caption/Regular` for `Sans/xs/Regular`, `Mono/Small/Regular` for `Mono/sm/Regular`, …). Their sizes bind to the role variables, and the tracked styles bind letter spacing to `tracking/caps`. Renaming keeps each style's ID, so instances in files that use the library keep their links.
+- **Figma:** each theme collection gains the ten roles as variables. Text roles alias `size/text/*` and are scoped to font size. Tracking roles alias the new `size/tracking/*` primitives (in percent: −2%, 4%, 6%) but have no scope: Figma binds a number variable to letter spacing in pixels, so binding 6 would give 6px, not 6%. They are kept for reference, like the font stacks.
+- **Figma text styles** are renamed by role instead of primitive (`Sans/Caption/Regular` for `Sans/xs/Regular`, `Mono/Small/Regular` for `Mono/sm/Regular`, …). Their sizes bind to the role variables; the tracked styles set `tracking/caps`'s 6% directly, unbound. Renaming keeps each style's ID, so instances in files that use the library keep their links.
 - **Storybook:** the Type page shows each role with its size, its utility and a sample, then the letter-spacing roles. The Token mapping page lists them like every other role.
 
 ## Risks / Trade-offs
