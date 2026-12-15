@@ -25,13 +25,13 @@
 ## 5. Figma
 
 - [x] 5.1 Draw `Icon/AArrowDown`, `Icon/AArrowUp`, `Icon/Ellipsis`, `Icon/Lock` and `Icon/Plus` on the Icons page from the vendored path data, 16px, stroke bound to `color/foreground`, like the existing ten; update the page note to say the icons are `@ways-means/ui`'s vendored lucide set; verify a read of the page lists fifteen `Icon/*` components and no others, and a screenshot matches the Storybook page
-- [ ] 5.2 Code Connect for the fifteen icons: `packages/ui/src/icons.ts`, component name the export (`CheckIcon`), entered in Figma's Code Connect panel (by hand on the Pro plan); verify the panel shows no unconnected component
-- [ ] 5.3 Changelog line in Figma ("Icons: the fifteen `@ways-means/ui` exports, from its vendored lucide 1.75.0") and publish the library (by hand)
+- [x] 5.2 ~~Code Connect for the fifteen icons~~ Moved to the `icon-components` change: Figma's Code Connect panel rejects `packages/ui/src/icons.ts` (a barrel of re-exports from the vendored `.mjs` files is "not a supported language or framework"), so each icon first needs a `.tsx` file of its own
+- [x] 5.3 Changelog line in Figma ("Icons: the fifteen `@ways-means/ui` exports, from its vendored lucide 1.75.0") and publish the library (by hand)
 
 ## 6. Docs and release
 
 - [x] 6.1 `CLAUDE.md` → Rules: icons come only from `@ways-means/ui`; a new one is exported from the vendored set through a change; never add `lucide-react` or another icon package here or in an app. Also the Architecture paragraph on `packages/ui`: the vendored set and `src/icons.ts`; verify by reading it against specs/icons
 - [x] 6.2 README → Use in an app: the icon exports, an icon-button example importing from `@ways-means/ui`, and the same rule; the Working on it table gains `packages/ui/vendor`; verify the example compiles by copying it into a story
 - [x] 6.3 A minor changeset for `@ways-means/ui`, no version edit (the icons ship in the next release); `npm test`, the Storybook build and `openspec validate --all` pass
-- [ ] 6.4 Open the PR with a screenshot of the Storybook Icons page and the Figma Icons page
-- [ ] 6.5 After merge and publish, archive this change
+- [x] 6.4 Open the PR with a screenshot of the Storybook Icons page and the Figma Icons page
+- [x] 6.5 After merge and publish, archive this change

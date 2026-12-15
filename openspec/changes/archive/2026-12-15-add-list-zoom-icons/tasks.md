@@ -12,9 +12,9 @@
 ## 3. Figma
 
 - [x] 3.1 Draw `Icon/ListIndentDecrease`, `Icon/ListIndentIncrease`, `Icon/ZoomIn` and `Icon/ZoomOut` on the Icons page from the vendored path data, 16px, stroke bound to `color/foreground`, like the others; verify a read of the page lists nineteen `Icon/*` components and no others, and a screenshot
-- [ ] 3.2 Changelog line in Figma naming the four icons and the `@ways-means/ui` version; publish the library (by hand)
+- [x] 3.2 Changelog line in Figma naming the four icons and the `@ways-means/ui` version; publish the library (by hand)
 
 ## 4. Release
 
 - [x] 4.1 `npm test`, the Storybook build and `openspec validate --all` pass; open the PR
-- [ ] 4.2 After the release, archive this change (after `vendor-icons`)
+- [x] 4.2 After the release, archive this change (after `vendor-icons`)
