@@ -20,6 +20,7 @@ describe("parseChangeset", () => {
   });
   it("reads an empty changeset", () => {
     assert.deepEqual(parseChangeset("a.md", "---\n---\n").releases, {});
+    assert.deepEqual(parseChangeset("a.md", "---\n{}\n---\n").releases, {});
   });
   it("rejects a file without front matter or with an unknown bump", () => {
     assert.throws(() => parseChangeset("a.md", "Just text\n"), /no front matter/);

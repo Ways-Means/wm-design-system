@@ -27,13 +27,13 @@ export interface Package {
 export const releaseBranch = "changeset-release/main";
 export const published = ["tokens", "ui", "mcp"];
 
-/** A changeset's front matter: `"@ways-means/ui": minor` lines between `---` fences. */
+/** A changeset's front matter: `"@ways-means/ui": minor` lines between `---` fences, or `{}` (what `changeset --empty` writes). */
 export function parseChangeset(file: string, text: string): Changeset {
   const match = /^---\r?\n([\s\S]*?)^---\s*$/m.exec(text);
   if (!match || text.slice(0, match.index).trim() !== "") throw new Error(`${file}: no front matter (--- fences) at the top`);
   const releases: Record<string, Bump> = {};
   for (const line of match[1].split(/\r?\n/)) {
-    if (!line.trim()) continue;
+    if (!line.trim() || line.trim() === "{}") continue;
     const entry = /^\s*["']?([^"':]+)["']?\s*:\s*(major|minor|patch|none)\s*$/.exec(line);
     if (!entry) throw new Error(`${file}: can't read "${line.trim()}"; expected "<package>": patch|minor`);
     releases[entry[1]] = entry[2] as Bump;

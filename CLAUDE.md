@@ -82,6 +82,31 @@ are all the bundler keeps. `test/icons.test.ts` holds that list.
 Storybook renders the ui source directly (alias in `.storybook/main.ts`), so
 no build is needed to see a change.
 
+## Releasing
+
+`README.md` → Releasing is the full process. In short:
+`.github/workflows/publish.yml` keeps a "Version packages" pull request
+(branch `changeset-release/main`, opened by the "W&M Release" GitHub App)
+open while changesets wait on `main`. Merging it publishes each new version
+to npm through trusted publishing (OIDC, no token), then tags and releases it
+on GitHub. The user merges it; never merge it yourself.
+
+When asked to prepare or check a release:
+1. Read the Version packages pull request: its versions, its changelog
+   entries (fix unclear ones in their changesets on `main`) and `check`.
+2. If tokens change: check Figma for edits to pull into `src/` first, then
+   push the new variables and styles. If ui is bumped, run the variant check
+   (`scripts/figma-read-variants.js`, then
+   `scripts/compare-figma-variants.mjs`). Add a Changelog entry in Figma
+   naming the versions. The user publishes the Figma library.
+3. After the merge: watch the "Publish packages" run, then confirm each
+   version on npm with provenance, and its tag and GitHub release.
+4. If publishing fails, fix the cause and re-run the failed job
+   (`gh run rerun <id> --failed`). Published versions are skipped, so never
+   bump a version or add a changeset to retry. `ENEEDAUTH` means a package's
+   trusted publisher on npmjs.com is missing or wrong: the user fixes that.
+5. Archive the OpenSpec changes the release shipped, in a pull request.
+
 ## Rules
 
 - `packages/tokens/src` is the only source. Never edit `dist/`.
