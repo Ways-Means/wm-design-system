@@ -25,8 +25,8 @@
 
 - [x] 4.1 Pull any Figma edits into `src/` first (see `change-intake`), then push from `tokens.json`: the `size/tracking/*` primitives, and the ten roles in each theme collection (text roles scoped to font size; tracking roles in percent with no scope, since Figma binds letter spacing in pixels)
 - [x] 4.2 Rename the text styles by role (`Sans/Caption/Regular` for `Sans/xs/Regular`, `Mono/Small/Regular` for `Mono/sm/Regular`, …), binding sizes to the role variables, with the tracked styles at `tracking/caps`'s 6% (unbound); relabel the Type page by role
-- [ ] 4.3 Add a Changelog line naming both package versions (done), then publish the library (by hand)
+- [x] 4.3 Add a Changelog line naming both package versions, then publish the library (by hand)
 
 ## 5. Order with add-paper-theme
 
-- [ ] 5.1 If `add-paper-theme` is archived first, rebase this change's spec deltas on it (role count 108; its `highlight` roles and `shadow.page` stay in the Role groups list) and confirm the paper theme resolves every new role
+- [x] 5.1 (Not needed: `add-paper-theme` was not archived first.) If `add-paper-theme` is archived first, rebase this change's spec deltas on it (role count 108; its `highlight` roles and `shadow.page` stay in the Role groups list) and confirm the paper theme resolves every new role

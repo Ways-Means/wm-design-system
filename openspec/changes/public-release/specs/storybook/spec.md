@@ -4,7 +4,7 @@
 
 ### Requirement: Pages
 Storybook SHALL have an Introduction (tiers, direction of truth, how to propose a change, how to install), token pages, component pages, a Writing page and a Use in an artifact page.
-- The token pages are Colour roles (excluding stage, event, brand and category roles), Stage and calendar colours, Brand palette, Cost categories (pills and swatches), Type (each shipped typeface, Inter and JetBrains Mono, at its weights, upright and italic), Space/radius/shadow (with control heights, layers and motion), and Token mapping (every role with its path, CSS, Tailwind v4, shadcn and Swift names, and its value now).
+- The token pages are Colour roles (excluding stage, event, brand and category roles), Stage and calendar colours, Brand palette, Cost categories (pills and swatches), Type (each text role with its size, its utility and a sample, then the tracking roles, then each shipped typeface, Inter and JetBrains Mono, at its weights, upright and italic), Space/radius/shadow (with control heights, layers and motion), and Token mapping (every role with its path, CSS, Tailwind v4, shadcn and Swift names, and its value now).
 - Each component in `@ways-means/ui` SHALL have a page with its props table generated from its TypeScript types, a story for every variant and state, and guidance on when to use it, when not to, and its accessibility.
 - The Writing page SHALL describe the interface voice: plain, sentence-like labels and messages, with examples.
 - The Use in an artifact page SHALL give a complete static HTML page that loads the tokens, fonts, compiled component CSS and components from jsDelivr, pinned to the versions Storybook was built from, and show how to choose a theme and appearance.
@@ -24,6 +24,10 @@ Storybook SHALL have an Introduction (tiers, direction of truth, how to propose 
 #### Scenario: Artifact snippet
 - **WHEN** the snippet on Use in an artifact is copied into an empty HTML file and opened
 - **THEN** it shows a styled component with no build step
+
+#### Scenario: Type page
+- **WHEN** Type is opened
+- **THEN** it lists `text-caption` through `text-display` with `text-body` in its place, each with its size, and `tracking-heading`, `tracking-label` and `tracking-caps` with a sample
 
 ## ADDED Requirements
 

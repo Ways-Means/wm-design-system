@@ -27,6 +27,6 @@
 
 - [x] 5.1 `npm test`, the Storybook build and `openspec validate --all` pass
 - [x] 5.2 Open the pull request; it says what the maintainer sets up by hand (task 5.3) and that open pull requests replace bumps with changesets
-- [ ] 5.3 By hand: create the "W&M Release" GitHub App (contents and pull requests read/write), install it on this repository only, and add its client ID as the repository variable `RELEASE_APP_CLIENT_ID` and a private key as the secret `RELEASE_APP_PRIVATE_KEY`
-- [ ] 5.4 After merge: the first push with a changeset opens the Version packages pull request, and its `check` runs; merging it publishes with provenance, tags and GitHub releases
+- [x] 5.3 By hand: create the "W&M Release" GitHub App (contents and pull requests read/write), install it on this repository only, and add its client ID as the repository variable `RELEASE_APP_CLIENT_ID` and a private key as the secret `RELEASE_APP_PRIVATE_KEY`
+- [x] 5.4 After merge: the first push with a changeset opens the Version packages pull request, and its `check` runs; merging it publishes with provenance, tags and GitHub releases
 - [ ] 5.5 Archive this change after `public-release`

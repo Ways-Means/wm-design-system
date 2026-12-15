@@ -26,7 +26,7 @@ The toolbar SHALL offer every theme in `tokens.json` and light/dark, applied to 
 
 ### Requirement: Pages
 Storybook SHALL have an Introduction (tiers, direction of truth, how to propose a change), token pages, component pages and a Writing page.
-- The token pages are Colour roles (excluding stage, event, brand and category roles), Stage and calendar colours, Brand palette, Cost categories (pills and swatches), Type, Space/radius/shadow (with control heights, layers and motion), and Token mapping (every role with its path, CSS, Tailwind v4, shadcn, Swift and old The Means name, and its value now).
+- The token pages are Colour roles (excluding stage, event, brand and category roles), Stage and calendar colours, Brand palette, Cost categories (pills and swatches), Type (each text role with its size, its utility and a sample, then the tracking roles), Space/radius/shadow (with control heights, layers and motion), and Token mapping (every role with its path, CSS, Tailwind v4, shadcn, Swift and old The Means name, and its value now).
 - Each component in `@ways-means/ui` SHALL have a page with its props table generated from its TypeScript types, a story for every variant and state, and guidance on when to use it, when not to, and its accessibility.
 - The Writing page SHALL describe the interface voice: plain, sentence-like labels and messages, with examples.
 
@@ -41,6 +41,10 @@ Storybook SHALL have an Introduction (tiers, direction of truth, how to propose 
 #### Scenario: Button page
 - **WHEN** Components → Button is opened
 - **THEN** it shows the props table, every variant and size, the disabled state, and the button guidelines
+
+#### Scenario: Type page
+- **WHEN** Type is opened
+- **THEN** it lists `text-caption` through `text-display` with `text-body` in its place, each with its size, and `tracking-heading`, `tracking-label` and `tracking-caps` with a sample
 
 ### Requirement: Public deployment
 Storybook SHALL be deployed as a public static site on Vercel (team DB13 for now, project `wm-design-system`) by a workflow in this repo. The deploy SHALL be production on a push to `main` that changes `packages/tokens`, `packages/ui`, `apps/storybook` or the workflow, and only after `npm test` passes. Every pull request SHALL get a preview deploy with its URL in the job summary. Deploys SHALL use the Vercel CLI with credentials from the repo's secrets, not Vercel's Git integration.
