@@ -192,6 +192,12 @@ is no major: a breaking change is a minor whose changeset summary starts with
 "**Breaking:**" (the check rejects a major changeset). Apps take a new version
 by changing their pinned version.
 
+`@ways-means/ui`'s peer range on `@ways-means/tokens` is kept by hand. When
+components start using new tokens, the same pull request raises the range's
+lower bound to the tokens version its tokens changeset will release (0.8.0
+with a minor changeset: `>=0.9.0 <1.0.0`); `test/rules.test.ts` checks the
+range against the tokens version after their pending changesets.
+
 When the Version packages pull request bumps `@ways-means/ui`, before merging
 it, check Figma's component sets against the release's variants: run
 `scripts/figma-read-variants.js` through the Figma MCP (`use_figma`) once per

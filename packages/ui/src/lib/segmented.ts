@@ -27,7 +27,7 @@ export const segmentedItemVariants = cva(
     variants: {
       size: {
         md: "h-control-sm rounded-md px-3 text-body",
-        sm: "h-control-xs rounded-sm px-2.5 text-[length:var(--wm-size-text-sm)]",
+        sm: "h-control-xs rounded-sm px-2.5 text-small",
       },
     },
     defaultVariants: { size: "md" },

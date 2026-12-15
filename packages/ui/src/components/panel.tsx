@@ -58,7 +58,7 @@ function PanelTitle({ className, asChild = false, ...props }: PanelTitleProps) {
       data-slot="panel-title"
       id={React.useContext(PanelTitleId)}
       className={cn(
-        "m-0 min-w-0 flex-1 truncate text-[length:var(--wm-size-text-sm)] font-semibold tracking-[0.05em] uppercase",
+        "m-0 min-w-0 flex-1 truncate text-small font-semibold tracking-caps uppercase",
         className,
       )}
       {...props}

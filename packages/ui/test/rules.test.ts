@@ -1,5 +1,6 @@
 // The rules every component follows (openspec/specs/components): only the
 // tokens' values, no literal colours, no Tailwind default palette, no dark:,
+// no arbitrary text sizes or letter spacing,
 // every component exported, Badge's categories equal to the tokens'.
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -27,6 +28,9 @@ const forbidden: [string, RegExp][] = [
   ["variables other than --wm-*", /var\(--(?!wm-)/],
   // Tailwind's -(--x) shorthand; Radix's own measurements (--radix-*) only size and place overlays.
   ["shorthand variables other than --wm-* and --radix-*", /-\(--(?!wm-|radix-)/],
+  // A size is a role (text-caption, text-small …); only "inherit" may stay arbitrary.
+  ["arbitrary text sizes", /text-\[length:(?!inherit\])/],
+  ["arbitrary letter spacing", /tracking-\[/],
 ];
 
 describe("components use only the tokens", () => {
@@ -55,20 +59,36 @@ describe("the package", () => {
   });
   // A caret on a 0.x version (^0.6.0) leaves out the next minor, so a tokens
   // release broke installs. The range is plain comparators (">=0.6.0 <1.0.0"),
-  // all of which this repo's tokens must meet.
+  // all of which this repo's tokens must meet. A pull request can raise the
+  // range to a tokens minor its changesets add, so the tokens are taken at
+  // the version the next release gives them (their version once released).
   it("accepts this repo's tokens as its peer", () => {
     const parts = (v: string) => v.split(".").map(Number);
     const compare = (a: number[], b: number[]) => {
       const i = a.findIndex((x, n) => x !== b[n]);
       return i < 0 ? 0 : Math.sign(a[i] - b[i]);
     };
-    const version = parts(tokensPackage.version);
+    const changesetDir = join(root, "../../.changeset");
+    const bumps = readdirSync(changesetDir)
+      .filter((f) => f.endsWith(".md") && f !== "README.md")
+      .flatMap((f) => [
+        ...readFileSync(join(changesetDir, f), "utf8").matchAll(/^["']?@ways-means\/tokens["']?:\s*(patch|minor|major)\s*$/gm),
+      ])
+      .map((m) => m[1]);
+    const [major, minor, patch] = parts(tokensPackage.version);
+    const version = bumps.includes("major")
+      ? [major + 1, 0, 0]
+      : bumps.includes("minor")
+        ? [major, minor + 1, 0]
+        : bumps.includes("patch")
+          ? [major, minor, patch + 1]
+          : [major, minor, patch];
     for (const term of uiPackage.peerDependencies["@ways-means/tokens"].split(" ")) {
       const m = term.match(/^(>=|<=|>|<|=)?(\d+\.\d+\.\d+)$/);
       expect(m, `a range of plain comparators, not ${term}`).not.toBeNull();
       const c = compare(version, parts(m![2]));
       const holds = { ">=": c >= 0, "<=": c <= 0, ">": c > 0, "<": c < 0, "=": c === 0 }[m![1] ?? "="];
-      expect(holds, `tokens ${tokensPackage.version} against ${term}`).toBe(true);
+      expect(holds, `tokens ${version.join(".")} (${tokensPackage.version} with its changesets) against ${term}`).toBe(true);
     }
   });
   it("names the same cost categories as the tokens", () => {

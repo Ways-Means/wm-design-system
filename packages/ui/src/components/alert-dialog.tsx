@@ -46,7 +46,7 @@ function AlertDialogTitle({ className, ...props }: AlertDialogTitleProps) {
   return (
     <AlertDialogPrimitive.Title
       data-slot="alert-dialog-title"
-      className={cn("m-0 text-[length:var(--wm-size-text-lg)] leading-tight font-semibold", className)}
+      className={cn("m-0 text-title leading-tight font-semibold", className)}
       {...props}
     />
   );

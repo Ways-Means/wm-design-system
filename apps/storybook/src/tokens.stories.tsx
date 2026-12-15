@@ -70,7 +70,7 @@ export const CostCategories: Story = {
 
 export const Type: Story = {
   render: () => (
-    <Page title="Type" intro="The type steps, in the theme's text face and its figure face; then every typeface the tokens offer: Inter and JetBrains Mono, shipped in fonts.css, and the system faces.">
+    <Page title="Type" intro="The text sizes, each with its utility, in the theme's text face and its figure face; the letter spacing steps; then every typeface the tokens offer: Inter and JetBrains Mono, shipped in fonts.css, and the system faces.">
       <TypeScale />
       <Typefaces />
     </Page>

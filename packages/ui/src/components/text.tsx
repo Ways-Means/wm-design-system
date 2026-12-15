@@ -8,7 +8,7 @@ const textVariants = cva("", {
     variant: {
       body: "text-body text-foreground",
       /** Quiet, small, secondary: a note beside or under something. */
-      hint: "text-[length:var(--wm-size-text-xs)] font-normal text-muted-foreground",
+      hint: "text-caption font-normal text-muted-foreground",
       label: "text-body font-medium text-foreground",
     },
   },
