@@ -23,9 +23,9 @@
 
 ## 4. Figma
 
-- [ ] 4.1 Pull any Figma edits into `src/` first (see `change-intake`), then push from `tokens.json`: the `size/tracking/*` primitives, and the ten roles in each theme collection (text roles scoped to font size, tracking roles to letter spacing, in percent)
-- [ ] 4.2 Rename the text styles by role (`Sans/Caption/Regular` for `Sans/xs/Regular`, `Mono/Small/Regular` for `Mono/sm/Regular`, …), binding sizes to the role variables and the tracked styles' letter spacing to `tracking/caps`
-- [ ] 4.3 Add a Changelog line naming both package versions, then publish the library
+- [x] 4.1 Pull any Figma edits into `src/` first (see `change-intake`), then push from `tokens.json`: the `size/tracking/*` primitives, and the ten roles in each theme collection (text roles scoped to font size; tracking roles in percent with no scope, since Figma binds letter spacing in pixels)
+- [x] 4.2 Rename the text styles by role (`Sans/Caption/Regular` for `Sans/xs/Regular`, `Mono/Small/Regular` for `Mono/sm/Regular`, …), binding sizes to the role variables, with the tracked styles at `tracking/caps`'s 6% (unbound); relabel the Type page by role
+- [ ] 4.3 Add a Changelog line naming both package versions (done), then publish the library (by hand)
 
 ## 5. Order with add-paper-theme
 
