@@ -51,13 +51,43 @@ test("tokens.css declares every role", () => {
   for (const role of tokens.roles) assert.ok(css.includes(`${role.css}:`), role.css);
 });
 
-test("every theme reads in Inter, with JetBrains Mono for figures and code", () => {
+test("every theme reads in Inter, except paper's print stack, with JetBrains Mono for figures and code", () => {
   for (const key of appearances) {
-    assert.equal(role("font.sans").values[key].alias, "typeface.inter", key);
     assert.equal(role("font.mono").values[key].alias, "typeface.jetbrains-mono", key);
-    assert.match(String(role("font.sans").values[key].value), /^Inter,/, key);
     assert.match(String(role("font.mono").values[key].value), /^'JetBrains Mono',.* monospace$/, key);
+    if (key === "paper.light") continue;
+    assert.equal(role("font.sans").values[key].alias, "typeface.inter", key);
+    assert.match(String(role("font.sans").values[key].value), /^Inter,/, key);
   }
+  // Helvetica as PDFs set it, so lines break where the PDF's do: not Helvetica Neue.
+  assert.equal(role("font.sans").values["paper.light"].alias, "typeface.helvetica-pdf");
+  assert.match(String(role("font.sans").values["paper.light"].value), /^Helvetica, Arial, 'Liberation Sans', sans-serif$/);
+});
+
+test("paper is a white page with black ink and rules, and means light underneath", () => {
+  const value = (path, key) => role(path).values[key].value;
+  for (const path of ["color.background", "color.card"]) assert.equal(value(path, "paper.light"), "#ffffff", path);
+  for (const path of ["color.foreground", "color.card-foreground", "color.border"]) {
+    assert.equal(value(path, "paper.light"), "#000000", path);
+  }
+  for (const path of ["color.primary", "color.ring", "color.accent", "color.popover", "color.muted-foreground", "shadow.popover"]) {
+    assert.equal(value(path, "paper.light"), value(path, "means.light"), path);
+  }
+  assert.equal(value("text.base", "paper.light"), "12px");
+  assert.equal(value("leading.base", "paper.light"), 1.25);
+  assert.deepEqual(tokens.themes.paper.appearances, ["light"]);
+  const blocks = [...css.matchAll(/\[data-wm-theme="paper"\][^{]*\{([^}]*)\}/g)].map((m) => m[1]);
+  assert.equal(blocks.length, 1, "one paper block, no dark one");
+  assert.match(blocks[0], /color-scheme: light;/);
+});
+
+test("the highlight is warn's colours, and a page's shadow the same everywhere", () => {
+  for (const key of ["means.light", "means.dark"]) {
+    assert.equal(role("color.highlight").values[key].alias, role("color.warn-wash").values[key].alias, key);
+    assert.equal(role("color.highlight-foreground").values[key].alias, role("color.warn").values[key].alias, key);
+  }
+  const shadows = new Set(appearances.map((key) => role("shadow.page").values[key].value));
+  assert.deepEqual([...shadows], ["0 1px 4px 0 rgba(0, 0, 0, 0.18), 0 10px 30px 0 rgba(0, 0, 0, 0.12)"]);
 });
 
 test("fonts.css loads every face from the package only, and tokens.css doesn't load it", async () => {
@@ -88,7 +118,7 @@ test("the package ships only fonts it may pass on, each with its licence", async
   const fonts = await readFile(new URL("dist/fonts.css", import.meta.url), "utf8");
   assert.doesNotMatch(JSON.stringify(tokens) + fonts, /areal/i);
   // A typeface a theme uses is either shipped or on the device.
-  const system = new Set(["typeface.system", "typeface.system-mono", "typeface.helvetica"]);
+  const system = new Set(["typeface.system", "typeface.system-mono", "typeface.helvetica", "typeface.helvetica-pdf"]);
   for (const path of ["font.sans", "font.mono"]) {
     for (const key of appearances) {
       const alias = role(path).values[key].alias;
@@ -103,7 +133,7 @@ test("theme.css only points at --wm-* variables", async () => {
   const theme = await readFile(new URL("dist/theme.css", import.meta.url), "utf8");
   const declarations = theme.split("\n").filter((line) => line.trim().startsWith("--"));
   for (const line of declarations) assert.match(line, /^ {2}--[a-z0-9-]+: var\(--wm-[a-z0-9-]+\);$/, line);
-  for (const name of ["--radius-md", "--radius-xl", "--shadow-xs", "--shadow-sm", "--shadow-md", "--shadow-lg"]) {
+  for (const name of ["--radius-md", "--radius-xl", "--shadow-xs", "--shadow-sm", "--shadow-md", "--shadow-lg", "--shadow-page"]) {
     assert.ok(declarations.some((line) => line.trim().startsWith(`${name}:`)), name);
   }
 });
@@ -144,7 +174,7 @@ test("only layers and durations have no Tailwind name, and Swift has no motion",
   for (const role of tokens.roles.filter((r) => r.path.startsWith("motion."))) assert.equal(role.swift, null, role.path);
 });
 
-test("text reads at 4.5:1 in The Means and the board", () => {
+test("text reads at 4.5:1 in The Means, the board and on paper", () => {
   const value = (path, key) => tokens.roles.find((r) => r.path === path).values[key].value;
   const luminance = (hex) => {
     const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255);
@@ -169,6 +199,7 @@ test("text reads at 4.5:1 in The Means and the board", () => {
     ["destructive", "destructive-wash"],
     ["destructive", "background"],
     ["warn", "warn-wash"],
+    ["highlight-foreground", "highlight"],
     ["good", "good-wash"],
     ["good", "background"],
     ["good", "card"],
@@ -177,7 +208,7 @@ test("text reads at 4.5:1 in The Means and the board", () => {
     pairs.push([role.path, role.path.replace(/\.fg$/, ".bg")]);
   }
   const low = [];
-  for (const key of ["means.light", "means.dark", "board.dark"]) {
+  for (const key of ["means.light", "means.dark", "board.dark", "paper.light"]) {
     for (const [fg, bg] of pairs) {
       const ratio = contrast(value(fg, key), value(bg, key));
       if (ratio < 4.5) low.push(`${key}: ${fg} on ${bg} is ${ratio.toFixed(2)}`);
@@ -200,8 +231,10 @@ test("each text role is its size step, and each tracking role its step, in every
     "tracking.label": "size.tracking.wide",
     "tracking.caps": "size.tracking.caps",
   };
+  // A printed page's body is set smaller: paper's base is the small step.
+  const own = { "paper.light": { "text.base": "size.text.sm" } };
   for (const [path, alias] of Object.entries(steps)) {
-    for (const key of appearances) assert.equal(role(path).values[key].alias, alias, `${path} in ${key}`);
+    for (const key of appearances) assert.equal(role(path).values[key].alias, own[key]?.[path] ?? alias, `${path} in ${key}`);
   }
 });
 

@@ -59,8 +59,8 @@ Three tiers:
   legacy variable name it replaced (`means`). Name tokens by role, never by
   primitive or value.
 - **Themes** (`src/themes.json` + `src/themes/<theme>/<appearance>.json`):
-  each appearance is a list of files merged in order, so `board` and `site`
-  layer over `means` files. The first theme is the default (`:root`).
+  each appearance is a list of files merged in order, so `board`, `site` and
+  `paper` layer over `means` files. The first theme is the default (`:root`).
 
 `build.mjs` fails if any theme appearance leaves a role unset, or sets a path
 that is neither a primitive nor in `roles.json`. Every role gets a name per

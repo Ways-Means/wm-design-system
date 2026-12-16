@@ -58,7 +58,7 @@ None.
 
 - `tokens/themes`: a fourth theme, `paper`, and the exception to the type
   stack rule.
-- `tokens/roles`: 94 → 97 roles (`color.highlight`,
+- `tokens/roles`: 105 → 108 roles (`color.highlight`,
   `color.highlight-foreground`, `shadow.page`); the readable-text pairs cover
   `paper.light` and the highlight pair.
 - `tokens/source`: the two new primitives (an added "Print primitives"

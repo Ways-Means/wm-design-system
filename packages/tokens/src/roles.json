@@ -147,6 +147,14 @@
       "description": "The backdrop behind a modal window."
     },
     {
+      "path": "color.highlight",
+      "description": "Something picked out or brought in from elsewhere, like a highlighter."
+    },
+    {
+      "path": "color.highlight-foreground",
+      "description": "Text on color.highlight."
+    },
+    {
       "path": "color.stage.bidding",
       "description": "A job being bid (statusboard: creative)."
     },
@@ -343,6 +351,10 @@
     {
       "path": "shadow.dialog",
       "description": "Modal windows."
+    },
+    {
+      "path": "shadow.page",
+      "description": "A sheet of paper lying on the app. The same in every theme."
     },
     {
       "path": "radius.xs",
