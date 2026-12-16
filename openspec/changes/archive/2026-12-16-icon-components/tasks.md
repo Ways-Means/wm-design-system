@@ -17,5 +17,5 @@
 
 ## 4. Figma
 
-- [ ] 4.1 After the merge, Code Connect each `Icon/<Name>` to `packages/ui/src/icons/<kebab>.tsx` with the export as the component name, in the panel (by hand); verify the panel shows no unconnected icon
-- [ ] 4.2 After the release, archive this change
+- [x] 4.1 After the merge, Code Connect each `Icon/<Name>` to `packages/ui/src/icons/<kebab>.tsx` with the export as the component name, in the panel (by hand); verify the panel shows no unconnected icon
+- [x] 4.2 After the release, archive this change
