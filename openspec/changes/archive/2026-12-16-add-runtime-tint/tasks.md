@@ -23,9 +23,9 @@
 
 ## 4. Figma
 
-- [ ] 4.1 Badge's component set: an example of `tint` with a sample hue at 16% behind `foreground` text; the bindings check lists that fill as an allowed raw value, with the reason
-- [ ] 4.2 The Content page's Badge note says the colour is set at runtime
-- [ ] 4.3 Add a Changelog line naming both package versions, then publish the library (by hand)
+- [x] 4.1 Beside Badge's component set (not a variant): an example of `tint` with a sample hue at 16% behind `foreground` text; the bindings check lists that fill as an allowed raw value, with the reason
+- [x] 4.2 The Content page's Badge note says the colour is set at runtime
+- [x] 4.3 Add a Changelog line naming both package versions, then publish the library (by hand)
 
 ## 5. Docs
 

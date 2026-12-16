@@ -81,3 +81,15 @@ Every component story SHALL run as a test in CI (`check.yml`): it SHALL render w
 #### Scenario: An inaccessible change
 - **WHEN** a pull request gives a component text that fails colour contrast in a story
 - **THEN** the Check workflow fails naming that story
+
+### Requirement: Runtime colour
+Storybook SHALL have a Tint story that shows:
+- Badge's `tint` in at least four colours, in Light and Dark;
+- the `tint` utilities composed into a solid swatch, a soft fill with an edge and its hover, and a dashed outline;
+- the guidance on where a tint may carry text.
+
+The Token mapping page SHALL list `--color-tint` and the `--wm-tint` input, read from `tokens.json`.
+
+#### Scenario: Tint in Dark
+- **WHEN** the Tint story is shown with the appearance set to Dark
+- **THEN** each tinted Badge shows its colour at 16% behind `foreground` text on the dark card

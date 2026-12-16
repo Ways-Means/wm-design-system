@@ -27,5 +27,5 @@
 
 - [ ] 4.1 Archive `public-release` first. Its "Primitive set" requirement lists the typeface primitives "exactly"; when this change is archived after it, add `helvetica-pdf` to that list and `snug` to its line heights in `openspec/specs/tokens/source/spec.md`, so the two requirements agree.
 - [x] 4.2 A minor changeset for `@ways-means/tokens` (no version edit; Changesets bumps it). Verify `npm test`, the Storybook build and `openspec validate add-paper-theme --strict` pass.
-- [ ] 4.3 Open a pull request with the user's go-ahead. After the Version packages pull request merges, confirm the new version is published on npm.
-- [ ] 4.4 Pull Figma, then push from `dist/tokens.json`: the `Paper` collection (Light), the new primitives and roles in every collection, the `Means/Light|Dark/Page` effect styles, Paper Light on the Colour page, and a Changelog line. Verify by reading back the variable counts per collection.
+- [x] 4.3 Open a pull request with the user's go-ahead. After the Version packages pull request merges, confirm the new version is published on npm.
+- [x] 4.4 Pull Figma, then push from `dist/tokens.json`: the `Paper` collection (Light), the new primitives and roles in every collection, the `Means/Light|Dark/Page` effect styles, Paper Light on the Colour page, and a Changelog line. Verify by reading back the variable counts per collection.
