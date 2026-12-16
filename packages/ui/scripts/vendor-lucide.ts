@@ -5,7 +5,7 @@
 //
 // Takes lucide-react's published ESM build as it is: every dist/esm module,
 // its typings beside the barrel, the licence and a trimmed package.json that
-// keeps "sideEffects": false, so the bundler drops the icons src/icons.ts
+// keeps "sideEffects": false, so the bundler drops the icons src/icons/
 // doesn't export. Source maps aren't copied, and each module's
 // sourceMappingURL comment goes with them. The directory is replaced
 // wholesale; this script is the only thing that changes it.
@@ -56,7 +56,7 @@ The whole lucide icon set (${icons} icons) as \`lucide-react@${version}\` publis
 its ESM build, copied in by \`packages/ui/scripts/vendor-lucide.ts\`. Don't edit
 these files: run the script with a newer version instead, through a change.
 
-Only the icons \`packages/ui/src/icons.ts\` exports reach \`@ways-means/ui\`.
+Only the icons in \`packages/ui/src/icons\` reach \`@ways-means/ui\`.
 To add one, export it there (see \`openspec/specs/icons\`).
 
 Changed from the published files: source maps and their \`sourceMappingURL\`

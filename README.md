@@ -91,6 +91,8 @@ import { Button, PlusIcon } from "@ways-means/ui";
 Take icons only from `@ways-means/ui`; don't add `lucide-react` or another
 icon package to an app. For an icon that isn't exported yet, propose a change
 here that exports it (see `openspec/specs/icons`); it ships in a minor release.
+An icon lucide doesn't have can be drawn here, on lucide's 24px grid and
+stroke, in its own file in `packages/ui/src/icons`.
 
 Tokens only: `@import "@ways-means/tokens/tokens.css";` (and `theme.css` for
 Tailwind v4, or the `@ways-means/tokens/tailwind-preset` preset for v3).
@@ -206,7 +208,7 @@ claude mcp add wm-design-system -- npx -y @ways-means/mcp
 | `packages/tokens/src/themes` | Each theme's values for the roles: `means` (light, dark), `board` (dark), `site` (light) |
 | `packages/tokens/src/fonts` | Inter and JetBrains Mono, with their licences |
 | `packages/ui` | The components (TypeScript, built with `tsup`), `styles.css`, and the `ui.css` and `browser.js` builds |
-| `packages/ui/src/icons.ts` | The icons the package exports |
+| `packages/ui/src/icons` | The icons the package exports, a file each: lucide's from the vendored set, or drawn here |
 | `packages/ui/vendor/lucide-react` | The whole lucide icon set, copied in by `packages/ui/scripts/vendor-lucide.ts`; never edited by hand |
 | `apps/storybook` | Token pages drawn from `tokens.json`, and a page per component |
 | `packages/mcp` | The MCP server |

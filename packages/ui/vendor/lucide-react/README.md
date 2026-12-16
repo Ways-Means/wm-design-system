@@ -4,7 +4,7 @@ The whole lucide icon set (2402 icons) as `lucide-react@1.75.0` publishes
 its ESM build, copied in by `packages/ui/scripts/vendor-lucide.ts`. Don't edit
 these files: run the script with a newer version instead, through a change.
 
-Only the icons `packages/ui/src/icons.ts` exports reach `@ways-means/ui`.
+Only the icons in `packages/ui/src/icons` reach `@ways-means/ui`.
 To add one, export it there (see `openspec/specs/icons`).
 
 Changed from the published files: source maps and their `sourceMappingURL`

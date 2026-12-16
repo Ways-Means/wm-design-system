@@ -50,9 +50,9 @@ export const Icons: StoryObj = {
       <h2>Adding an icon</h2>
       <p>
         The package holds the whole lucide set, but exports only these. To use another, propose a change to the design system
-        that exports it from <code>packages/ui/src/icons.ts</code> and adds it to this page and to Figma's Icons page. It is
-        released as a minor version. An icon lucide has added since the vendored version comes with a change that updates
-        the whole set.
+        that gives it a file in <code>packages/ui/src/icons</code>, exports it, and adds it to this page and to Figma's Icons
+        page. It is released as a minor version. An icon lucide has added since the vendored version comes with a change
+        that updates the whole set, and one lucide doesn't have is drawn there on the same 24px grid and stroke.
       </p>
     </main>
   ),
