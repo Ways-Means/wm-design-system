@@ -1,5 +1,13 @@
 # @ways-means/tokens
 
+## 0.10.0
+
+### Minor Changes
+
+- [#22](https://github.com/Ways-Means/wm-design-system/pull/22) [`64906af`](https://github.com/Ways-Means/wm-design-system/commit/64906af263a25473196809815c34873791a468f3) Thanks [@dblodorn](https://github.com/dblodorn)! - A `paper` theme for a printed page shown on screen: `data-wm-theme="paper"` on an element makes it white with black ink and rules, set in Helvetica as PDFs set it (`typeface.helvetica-pdf`) at 12px with a line height of 1.25, inside any theme or appearance. Everything else on the page is `means` light. New roles in every theme: `color.highlight` and `color.highlight-foreground` (something picked out, valued as warn's wash and text) and `shadow.page` (Tailwind `shadow-page`). New primitives `typeface.helvetica-pdf` and `size.leading.snug`. No existing value changes.
+
+- [#23](https://github.com/Ways-Means/wm-design-system/pull/23) [`bd4e99b`](https://github.com/Ways-Means/wm-design-system/commit/bd4e99b36dc8fcaf1b73d9efb46b06b1831f8a23) Thanks [@dblodorn](https://github.com/dblodorn)! - A colour set at runtime: `theme.css` and the v3 preset define the Tailwind colour `tint` as `var(--wm-tint, var(--wm-muted-foreground))`, so `bg-tint`, `bg-tint/20`, `border-tint`, `text-tint` and the other colour utilities read a colour an element sets inline as `--wm-tint` (a label's chosen colour, an external source's colour). It is an input, not a role: no theme sets it, and `tokens.json` describes it under `inputs`. Nothing changes until something sets it.
+
 ## 0.9.0
 
 ### Minor Changes

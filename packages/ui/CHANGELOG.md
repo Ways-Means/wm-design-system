@@ -1,5 +1,15 @@
 # @ways-means/ui
 
+## 0.23.0
+
+### Minor Changes
+
+- [#23](https://github.com/Ways-Means/wm-design-system/pull/23) [`bd4e99b`](https://github.com/Ways-Means/wm-design-system/commit/bd4e99b36dc8fcaf1b73d9efb46b06b1831f8a23) Thanks [@dblodorn](https://github.com/dblodorn)! - Badge takes `tint`, a colour known only at runtime: `<Badge tint="#2a9d8f">` draws a soft fill of it (`bg-tint/16`) behind `foreground` text. It is an alternative to `tone` and `category` (only one of the three). Badge without `tint` is unchanged. Needs `@ways-means/tokens` 0.10.0 or later.
+
+### Patch Changes
+
+- [#21](https://github.com/Ways-Means/wm-design-system/pull/21) [`391fc74`](https://github.com/Ways-Means/wm-design-system/commit/391fc741c6cdb8d76f6101e863e2156d60296224) Thanks [@dblodorn](https://github.com/dblodorn)! - Icons: each is a component in a file of its own in `src/icons/`, so Figma's Code Connect can point at it, with room for icons drawn here. The exports and their markup are unchanged.
+
 ## 0.22.0
 
 ### Minor Changes
