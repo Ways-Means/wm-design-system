@@ -25,18 +25,35 @@ export type BadgeCategory = Category;
 
 type BadgeBaseProps = React.ComponentProps<"span"> & { asChild?: boolean };
 
-/** A status or label: either a tone, or a cost category's own colours. */
+/**
+ * A status or label: a tone, a cost category's own colours, or `tint`, a
+ * colour known only at runtime (a label's chosen colour), drawn as a soft fill
+ * behind `foreground` text. Only one of the three.
+ */
 export type BadgeProps = BadgeBaseProps &
-  ({ tone?: BadgeTone; category?: never } | { category: BadgeCategory; tone?: never });
+  (
+    | { tone?: BadgeTone; category?: never; tint?: never }
+    | { category: BadgeCategory; tone?: never; tint?: never }
+    | { tint: string; tone?: never; category?: never }
+  );
 
-function Badge({ className, tone, category, asChild = false, ...props }: BadgeProps) {
+function Badge({ className, tone, category, tint, style, asChild = false, ...props }: BadgeProps) {
   const Comp = asChild ? Slot.Root : "span";
+  const own = category ?? tint;
   return (
     <Comp
       data-slot="badge"
-      data-tone={category ? undefined : (tone ?? "neutral")}
+      data-tone={own ? undefined : (tone ?? "neutral")}
       data-category={category}
-      className={cn(badgeVariants({ tone: category ? null : tone }), category && categoryClass(category), className)}
+      data-tint={tint ? "" : undefined}
+      className={cn(
+        badgeVariants({ tone: own ? null : tone }),
+        category && categoryClass(category),
+        tint && "bg-tint/16 text-foreground",
+        className,
+      )}
+      // The runtime colour goes in only as --wm-tint, which the tint utilities read.
+      style={tint ? ({ "--wm-tint": tint, ...style } as React.CSSProperties) : style}
       {...props}
     />
   );

@@ -132,7 +132,10 @@ test("the package ships only fonts it may pass on, each with its licence", async
 test("theme.css only points at --wm-* variables", async () => {
   const theme = await readFile(new URL("dist/theme.css", import.meta.url), "utf8");
   const declarations = theme.split("\n").filter((line) => line.trim().startsWith("--"));
-  for (const line of declarations) assert.match(line, /^ {2}--[a-z0-9-]+: var\(--wm-[a-z0-9-]+\);$/, line);
+  // A role, or an input with a role as its fallback.
+  for (const line of declarations) {
+    assert.match(line, /^ {2}--[a-z0-9-]+: var\(--wm-[a-z0-9-]+(, var\(--wm-[a-z0-9-]+\))?\);$/, line);
+  }
   for (const name of ["--radius-md", "--radius-xl", "--shadow-xs", "--shadow-sm", "--shadow-md", "--shadow-lg", "--shadow-page"]) {
     assert.ok(declarations.some((line) => line.trim().startsWith(`${name}:`)), name);
   }
@@ -272,4 +275,21 @@ test("only the font roles have a custom variable, and an app's value replaces th
       assert.equal(role(path).values[key].value, primitive.value, `${path} in ${key}`);
     }
   }
+});
+
+test("tint reads a colour set at runtime, which nothing in the system sets", async () => {
+  const theme = await readFile(new URL("dist/theme.css", import.meta.url), "utf8");
+  assert.match(theme, /^ {2}--color-tint: var\(--wm-tint, var\(--wm-muted-foreground\)\);$/m);
+  const preset = (await import("./dist/tailwind-preset.cjs")).default;
+  assert.equal(preset.theme.extend.colors.tint, "var(--wm-tint, var(--wm-muted-foreground))");
+  // An input, not a role: no theme sets it and tokens.css doesn't define it.
+  assert.doesNotMatch(css, /--wm-tint\s*:/);
+  assert.equal(role("color.tint"), undefined);
+  const roles = JSON.parse(await readFile(new URL("src/roles.json", import.meta.url), "utf8"));
+  assert.ok(!JSON.stringify(roles).includes("tint"));
+  assert.deepEqual(
+    tokens.inputs.map(({ css, fallback, tailwind }) => ({ css, fallback, tailwind })),
+    [{ css: "--wm-tint", fallback: "--wm-muted-foreground", tailwind: "--color-tint" }],
+  );
+  assert.match(tokens.inputs[0].description, /bg-tint\/20/);
 });

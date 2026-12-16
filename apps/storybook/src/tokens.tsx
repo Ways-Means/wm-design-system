@@ -256,6 +256,32 @@ function MappingRow({ role }: { role: Role }) {
   );
 }
 
+// Inputs: properties an element sets at runtime, read by utilities. Not roles.
+export function Inputs() {
+  return (
+    <table className="table mapping">
+      <thead>
+        <tr>
+          <th>Input</th>
+          <th>Tailwind v4</th>
+          <th>Unset</th>
+          <th>What it is</th>
+        </tr>
+      </thead>
+      <tbody>
+        {tokens.inputs.map((input) => (
+          <tr key={input.css}>
+            <td><code>{input.css}</code></td>
+            <td><code>{input.tailwind}</code></td>
+            <td><code>{input.fallback}</code></td>
+            <td><span className="note">{input.description}</span></td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  );
+}
+
 export function Mapping() {
   return (
     <table className="table mapping">
