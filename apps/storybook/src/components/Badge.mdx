@@ -25,6 +25,12 @@ A short status or label beside something: a budget's state, a cost's category.
 
 <Canvas of={Stories.CostCategories} />
 
+## Runtime colour
+
+`tint` takes a colour known only at runtime, such as a label's colour a person picked: a soft fill of it behind `foreground` text, so the text reads whatever the colour. It is a third alternative to `tone` and `category`; only one of the three may be set. Badge sets it as `--wm-tint`; the Tint page shows the utilities that read it.
+
+<Canvas of={Stories.RuntimeColour} />
+
 ## Writing
 
 One or two words, in sentence case: "Over budget", not "OVER BUDGET". A badge isn't a button; if it does something when pressed, use a Button.

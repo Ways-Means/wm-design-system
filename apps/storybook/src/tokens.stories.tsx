@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import type { ReactNode } from "react";
-import { Categories, Mapping, Shape, Swatches, TypeScale, Typefaces } from "./tokens";
+import { Categories, Inputs, Mapping, Shape, Swatches, TypeScale, Typefaces } from "./tokens";
 
 function Page({ title, intro, children }: { title: string; intro: string; children: ReactNode }) {
   return (
@@ -97,6 +97,9 @@ export const TokenMapping: Story = {
       intro="Every role and its name in each place it is used. Now is the value in the theme and appearance chosen in the toolbar."
     >
       <Mapping />
+      <h2>Inputs</h2>
+      <p className="intro">Set by an element at runtime, not by a theme. Utilities read them where they're used.</p>
+      <Inputs />
     </Page>
   ),
 };

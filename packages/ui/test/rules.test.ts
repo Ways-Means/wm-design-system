@@ -1,7 +1,8 @@
 // The rules every component follows (openspec/specs/components): only the
 // tokens' values, no literal colours, no Tailwind default palette, no dark:,
 // no arbitrary text sizes or letter spacing,
-// every component exported, Badge's categories equal to the tokens'.
+// every component exported, Badge's categories equal to the tokens', and a
+// runtime colour set only as --wm-tint.
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
@@ -41,6 +42,37 @@ describe("components use only the tokens", () => {
       });
     }
   }
+});
+
+// A colour known only at runtime goes in as --wm-tint and is read with the tint
+// utilities. `style` may still set layout (widths, offsets), but no colour and
+// no other custom property.
+const colourProperty =
+  /^(?:color|background(?:Color|Image)?|border(?:Top|Right|Bottom|Left|Block|Inline)?(?:Color)?|outline(?:Color)?|fill|stroke|(?:box|text)Shadow|textDecoration(?:Color)?|caretColor|accentColor|columnRuleColor)$/;
+const styleKeys = (text: string) =>
+  [...text.matchAll(/\bstyle(?:=\{|:\s*)\{([^{}]*)\}/g)].flatMap((m) =>
+    [...m[1].matchAll(/(?:^|[,{])\s*(["']?)(--?[\w-]+|\w+)\1\s*:/g)].map((k) => k[2]),
+  );
+
+describe("runtime colours", () => {
+  for (const { name, text } of sources.filter((s) => s.name.startsWith("src/"))) {
+    it(`${name} sets no colour through style, and no custom property but --wm-tint`, () => {
+      const set = styleKeys(text).filter((key) => colourProperty.test(key) || (key.startsWith("--") && key !== "--wm-tint"));
+      // Custom properties set from script anywhere in the file count too.
+      const custom = [...text.matchAll(/["'](--[\w-]+)["']\s*:/g)].map((m) => m[1]).filter((key) => key !== "--wm-tint");
+      expect([...set, ...custom], name).toEqual([]);
+    });
+  }
+  it("Badge's tint is read with the tint utilities, which pass the colour rules", () => {
+    const badge = readFileSync(join(componentDir, "badge.tsx"), "utf8");
+    expect(badge).toContain('"--wm-tint": tint');
+    expect(badge).toContain("bg-tint/16 text-foreground");
+    for (const [what, pattern] of forbidden) {
+      for (const utility of ["bg-tint", "bg-tint/20", "border-tint", "border-l-tint", "text-tint"]) {
+        expect(utility.match(pattern)?.[0], `${utility}: ${what}`).toBeUndefined();
+      }
+    }
+  });
 });
 
 describe("the package", () => {

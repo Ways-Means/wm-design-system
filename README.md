@@ -168,6 +168,30 @@ typed prop. `npm test` enforces this.
 `npm install --no-save ../wm-design-system/packages/tokens` (after
 `npm run build` here) uses your local build until the next `npm ci`.
 
+## Colours set at runtime
+
+Some colours aren't the design's: a label's colour a person picked, or the
+colour an external source (a shared calendar) brings. Set it on the element
+that shows it as `--wm-tint`, and draw with the `tint` colour utilities:
+
+```tsx
+<div style={{ "--wm-tint": label.colour } as React.CSSProperties} className="border-l-3 border-tint bg-tint/20 hover:bg-tint/35">
+  {label.name}
+</div>
+```
+
+`bg-tint` is a solid fill, `bg-tint/20` a soft one; `border-tint`,
+`text-tint`, `ring-tint`, `outline-tint`, `fill-tint` and `stroke-tint` work
+too. Unset, they are `muted-foreground`. `--wm-tint` is an input, not a role:
+no theme sets it. Badge takes it as a prop, `<Badge tint={label.colour}>`.
+
+- A tint marks and groups; pair it with a label.
+- Put text on a soft tint (`/16` to `/35`) in `foreground`, not in
+  `text-tint`: a runtime colour may be too faint on a card or in Dark. Large
+  marks and icons are the exception.
+- Solid fills are for marks with no text: swatches and edges.
+- Set `--wm-tint` on the item, not high up the page.
+
 ## Themes
 
 A theme gives every role a value; apps use the roles (`--wm-primary`), never

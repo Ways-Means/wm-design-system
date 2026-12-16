@@ -47,6 +47,11 @@ export function typeChecks() {
       <Badge category="travel">Travel</Badge>
       {/* @ts-expect-error a tone and a category at once */}
       <Badge tone="warn" category="eft">EFT</Badge>
+      <Badge tint="#2a9d8f">Design</Badge>
+      {/* @ts-expect-error a tint and a tone at once */}
+      <Badge tint="#2a9d8f" tone="warn">Design</Badge>
+      {/* @ts-expect-error a tint and a category at once */}
+      <Badge tint="#2a9d8f" category="eft">Design</Badge>
       <Num tone="over">12,500.00</Num>
       {/* @ts-expect-error not a tone */}
       <Num tone="red">12,500.00</Num>

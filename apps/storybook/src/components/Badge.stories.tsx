@@ -24,6 +24,19 @@ export const Tones: Story = {
   ),
 };
 
+// Colours known only at runtime, as an app gets them from its data.
+export const RuntimeColour: Story = {
+  name: "Runtime colour",
+  render: () => (
+    <div className="flex flex-wrap items-center gap-2">
+      <Badge tint="#2a9d8f">Design</Badge>
+      <Badge tint="#d1453b">Travel</Badge>
+      <Badge tint="#8e5bd6">Studio</Badge>
+      <Badge tint="#c2880a">Shared calendar</Badge>
+    </div>
+  ),
+};
+
 const categoryNames: Record<string, string> = {
   invoice: "Invoice",
   timecard: "Timecard",
