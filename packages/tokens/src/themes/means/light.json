@@ -82,6 +82,12 @@
     "overlay": {
       "$value": "{palette.scrim.light}"
     },
+    "highlight": {
+      "$value": "{palette.amber.100}"
+    },
+    "highlight-foreground": {
+      "$value": "{palette.amber.700}"
+    },
     "stage": {
       "bidding": {
         "$value": "{palette.stage.lilac}"
@@ -302,6 +308,24 @@
           "offsetX": "0",
           "offsetY": "12px",
           "blur": "40px",
+          "spread": "0"
+        }
+      ]
+    },
+    "page": {
+      "$value": [
+        {
+          "color": "rgba(0, 0, 0, 0.18)",
+          "offsetX": "0",
+          "offsetY": "1px",
+          "blur": "4px",
+          "spread": "0"
+        },
+        {
+          "color": "rgba(0, 0, 0, 0.12)",
+          "offsetX": "0",
+          "offsetY": "10px",
+          "blur": "30px",
           "spread": "0"
         }
       ]

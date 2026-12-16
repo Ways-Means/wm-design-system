@@ -47,5 +47,5 @@ There SHALL be four themes. Every appearance of each SHALL set `font.mono` to Je
 - **THEN** they are `means` light's values (`#0071e3`, `#0071e3`, `#e9f2fd`)
 
 #### Scenario: A popover from the page
-- **WHEN** a popover is opened from an element inside the page
-- **THEN** inside the page it takes `means` light's `--wm-popover` and `--wm-shadow-popover`
+- **WHEN** a popover is opened from an element inside the page, and its content, which is portalled out of the page, also carries `data-wm-theme="paper"`
+- **THEN** it takes `means` light's `--wm-popover` and `--wm-shadow-popover`, whatever theme and appearance surround the page

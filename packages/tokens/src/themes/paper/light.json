@@ -1,0 +1,41 @@
+{
+  "$description": "A printed page shown on screen: white paper, black ink, set in the stack PDFs use. Everything else (selection, guides, placeholders, popovers) comes from means/light.json.",
+  "color": {
+    "$type": "color",
+    "background": {
+      "$value": "{palette.white}"
+    },
+    "foreground": {
+      "$value": "{palette.black}"
+    },
+    "card": {
+      "$value": "{palette.white}"
+    },
+    "card-foreground": {
+      "$value": "{palette.black}"
+    },
+    "border": {
+      "$value": "{palette.black}",
+      "$description": "Rules printed on the page."
+    }
+  },
+  "font": {
+    "$type": "fontFamily",
+    "sans": {
+      "$value": "{typeface.helvetica-pdf}"
+    }
+  },
+  "text": {
+    "base": {
+      "$type": "dimension",
+      "$value": "{size.text.sm}",
+      "$description": "12px, 9pt at 96px to the inch."
+    }
+  },
+  "leading": {
+    "base": {
+      "$type": "number",
+      "$value": "{size.leading.snug}"
+    }
+  }
+}

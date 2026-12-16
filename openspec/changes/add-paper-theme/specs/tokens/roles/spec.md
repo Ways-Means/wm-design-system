@@ -3,11 +3,15 @@
 ## MODIFIED Requirements
 
 ### Requirement: Role registry
-`src/roles.json` SHALL list every role with its path and a description of what it is for. A role MAY name its shadcn/ui variable (`shadcn`) and the variable an app used before the tokens (`means`). There SHALL be 97 roles.
+`src/roles.json` SHALL list every role with its path and a description of what it is for. A role MAY name its shadcn/ui variable (`shadcn`) and the variable an app used before the tokens (`means`). There SHALL be 108 roles.
 
 #### Scenario: Looking up a role
 - **WHEN** `color.primary` is read from `tokens.json`
-- **THEN** it has a description, shadcn name `primary` and the old name `--accent-fill`
+- **THEN** it has the description "The one accent fill: the main button, the scenario being edited.", shadcn name `primary` and the old name `--accent-fill`
+
+#### Scenario: Looking up a type role
+- **WHEN** `text.caption` is read from `tokens.json`
+- **THEN** it has a description, no shadcn name, no old name, Tailwind name `--text-caption` and the value 11px in every theme appearance
 
 #### Scenario: Looking up the highlight
 - **WHEN** `color.highlight` is read from `tokens.json`
@@ -27,6 +31,8 @@ The roles SHALL be:
 - `z.sticky`, `z.dock`, `z.modal`, `z.popover` and `z.toast`: stacking layers, in increasing order. Menus and popovers are above modals because they also open from inside them.
 - `motion.duration.fast` and `motion.ease`
 - `font.sans` and `font.mono`; `text.base` and `leading.base`
+- the type sizes `text.caption`, `text.small`, `text.subtitle`, `text.title`, `text.heading`, `text.page-title` and `text.display`, aliasing `size.text.xs`, `sm`, `md`, `lg`, `xl`, `2xl` and `3xl`, in increasing order in every theme, with `text.base` between `text.small` and `text.subtitle` (in `paper`, where a printed page's body is set at 12px, `text.base` equals `text.small`)
+- the letter spacings `tracking.heading` (slightly tight, for large headings and names), `tracking.label` (small labels) and `tracking.caps` (uppercase labels and heading rows)
 
 #### Scenario: shadcn compatibility
 - **WHEN** a shadcn/ui component asks for `bg-card` or `text-muted-foreground`
@@ -43,6 +49,14 @@ The roles SHALL be:
 #### Scenario: A modal's backdrop
 - **WHEN** `color.overlay` is read in `means.light` and `means.dark`
 - **THEN** it is black at 30% and black at 50%
+
+#### Scenario: Type steps in order
+- **WHEN** the text roles are read in `means.light`
+- **THEN** `text.caption`, `text.small`, `text.base`, `text.subtitle`, `text.title`, `text.heading`, `text.page-title` and `text.display` are 11, 12, 13, 14, 15, 17, 22 and 28px
+
+#### Scenario: Letter spacing
+- **WHEN** the tracking roles are read in any theme appearance
+- **THEN** `tracking.heading`, `tracking.label` and `tracking.caps` are −0.02em, 0.04em and 0.06em
 
 #### Scenario: Highlight uses no new colour
 - **WHEN** `color.highlight` and `color.highlight-foreground` are read in `means.light` and `means.dark`

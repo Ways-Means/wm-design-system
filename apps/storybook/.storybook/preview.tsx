@@ -74,7 +74,7 @@ const preview: Preview = {
     layout: "fullscreen",
     // An accessibility violation fails the story's test.
     a11y: { test: "error" },
-    options: { storySort: { order: ["Introduction", "Use in an artifact", "Writing", "Tokens", "Icons", "Fonts", "Components"] } },
+    options: { storySort: { order: ["Introduction", "Use in an artifact", "Writing", "Tokens", "Icons", "Fonts", "Paper", "Components"] } },
   },
 };
 export default preview;

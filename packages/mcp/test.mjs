@@ -40,7 +40,7 @@ test("get_system lists the themes, with means as default", async () => {
   assert.equal(system.defaultTheme, "means");
   assert.deepEqual(
     Object.fromEntries(Object.entries(system.themes).map(([name, t]) => [name, t.appearances])),
-    { means: ["light", "dark"], board: ["dark"], site: ["light"] },
+    { means: ["light", "dark"], board: ["dark"], site: ["light"], paper: ["light"] },
   );
   assert.equal(system.imports.css, "@ways-means/tokens/tokens.css");
   assert.equal(system.imports.fonts, "@ways-means/tokens/fonts.css");

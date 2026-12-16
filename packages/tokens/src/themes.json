@@ -28,5 +28,14 @@
         "site/light.json"
       ]
     }
+  },
+  "paper": {
+    "description": "A printed page shown on screen: white with black ink in any theme or appearance, set in Helvetica as PDFs set it. Light only. Everything it doesn't set is the means theme's light value.",
+    "appearances": {
+      "light": [
+        "means/light.json",
+        "paper/light.json"
+      ]
+    }
   }
 }

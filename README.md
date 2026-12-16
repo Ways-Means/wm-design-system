@@ -173,13 +173,21 @@ typed prop. `npm test` enforces this.
 A theme gives every role a value; apps use the roles (`--wm-primary`), never
 a theme's values directly. `themes.json` lists each theme's appearances and
 the files they are built from, in order, so a theme only states what differs
-from the one it starts from (`board` and `site` start from `means`). The build
+from the one it starts from (`board`, `site` and `paper` start from `means`). The build
 fails if any theme leaves a role without a value.
 
 On a page, `tokens.css` applies `means` by default. `data-wm-theme="board"` or
 `"site"` on `<html>` (or any element, for a part of the page) switches theme,
 and `data-theme="light"|"dark"` overrides the device's appearance where the
 theme has both.
+
+`paper` is for a printed page shown on screen: put `data-wm-theme="paper"` on
+the page element and it is white with black ink, set in Helvetica as PDFs set
+it, inside any theme or appearance. Use the usual role utilities on it, with
+`shadow-page` on the sheet and `bg-highlight text-highlight-foreground` for a
+block picked out. A popover or menu opened from the page needs
+`data-wm-theme="paper"` on its content too, since it renders in a portal.
+Storybook's Paper page shows a sample.
 
 ## MCP server
 
@@ -205,7 +213,7 @@ claude mcp add wm-design-system -- npx -y @ways-means/mcp
 | `packages/tokens/src/primitives` | Palette, type sizes, space, radii, typefaces |
 | `packages/tokens/src/roles.json` | Every role (shadcn names plus `warn`, `good`, `stage.*`, `category.*`) and what it is for |
 | `packages/tokens/src/themes.json` | The themes and the files each is built from |
-| `packages/tokens/src/themes` | Each theme's values for the roles: `means` (light, dark), `board` (dark), `site` (light) |
+| `packages/tokens/src/themes` | Each theme's values for the roles: `means` (light, dark), `board` (dark), `site` (light), `paper` (light) |
 | `packages/tokens/src/fonts` | Inter and JetBrains Mono, with their licences |
 | `packages/ui` | The components (TypeScript, built with `tsup`), `styles.css`, and the `ui.css` and `browser.js` builds |
 | `packages/ui/src/icons` | The icons the package exports, a file each: lucide's from the vendored set, or drawn here |

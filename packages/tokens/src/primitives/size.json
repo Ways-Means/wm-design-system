@@ -1,7 +1,5 @@
 {
   "space": {
-    "$type": "dimension",
-    "$description": "Spacing steps, named by their pixel size.",
     "1": {
       "$value": "1px"
     },
@@ -31,11 +29,12 @@
     },
     "24": {
       "$value": "24px"
-    }
+    },
+    "$type": "dimension",
+    "$description": "Spacing steps, named by their pixel size."
   },
   "size": {
     "radius": {
-      "$type": "dimension",
       "2": {
         "$value": "2px"
       },
@@ -54,6 +53,7 @@
       "12": {
         "$value": "12px"
       },
+      "$type": "dimension",
       "pill": {
         "$value": "999px"
       }
@@ -90,6 +90,10 @@
       "$type": "number",
       "tight": {
         "$value": 1.2
+      },
+      "snug": {
+        "$value": 1.25,
+        "$description": "A printed page's body."
       },
       "normal": {
         "$value": 1.4
@@ -160,6 +164,15 @@
         "Segoe UI",
         "Roboto",
         "Helvetica Neue",
+        "sans-serif"
+      ]
+    },
+    "helvetica-pdf": {
+      "$description": "Helvetica as PDF writers set it, with metric-compatible fallbacks, for pages shown as they print. All on the device; none shipped.",
+      "$value": [
+        "Helvetica",
+        "Arial",
+        "Liberation Sans",
         "sans-serif"
       ]
     }
