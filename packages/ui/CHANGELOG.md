@@ -1,5 +1,11 @@
 # @ways-means/ui
 
+## 0.24.0
+
+### Minor Changes
+
+- [#25](https://github.com/Ways-Means/wm-design-system/pull/25) [`0fd2dbb`](https://github.com/Ways-Means/wm-design-system/commit/0fd2dbb335283535e4af802891614007877ac4fd) Thanks [@johnwheelright](https://github.com/johnwheelright)! - TableHead and TableCell take `tint`, a colour known only at runtime, to colour a table's column: give it to the column's head and each of its cells. Cells take a soft fill; the head lays the colour over its own fill, with a top edge and its label in `foreground`. `focus`, `sticky` and a row's own fill keep theirs. Without `tint`, nothing changes.
+
 ## 0.23.0
 
 ### Minor Changes
