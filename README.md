@@ -185,6 +185,17 @@ that shows it as `--wm-tint`, and draw with the `tint` colour utilities:
 too. Unset, they are `muted-foreground`. `--wm-tint` is an input, not a role:
 no theme sets it. Badge takes it as a prop, `<Badge tint={label.colour}>`.
 
+TableHead and TableCell take `tint` too, to colour a table's column: give the
+same colour to the column's head and each of its cells. Cells take a soft fill
+(`/8`); the head lays the colour at `/16` over its own fill, with a top edge
+and its label in `foreground`. `focus`, `sticky` and a row's own fill win.
+
+```tsx
+<TableHead numeric tint={group.colour}>{group.name}</TableHead>
+// …and in every row:
+<TableCell numeric tint={group.colour}>{figure}</TableCell>
+```
+
 - A tint marks and groups; pair it with a label.
 - Put text on a soft tint (`/16` to `/35`) in `foreground`, not in
   `text-tint`: a runtime colour may be too faint on a card or in Dark. Large
