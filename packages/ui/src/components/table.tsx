@@ -125,11 +125,21 @@ type CellOptions = {
   focus?: boolean;
   /** Stays in view as the table scrolls sideways: `true` at the left edge, or pixels from it. */
   sticky?: boolean | number;
+  /**
+   * A colour known only at runtime, such as one a person chose for what the
+   * column stands for. Give it to a column's head and each of its cells: a
+   * cell takes a soft fill of it, the head a stronger fill and a top edge.
+   * `focus`, `sticky` and a row's own fill win over it.
+   */
+  tint?: string;
 };
 
 const edge = "h-control-md border-b border-border px-2 text-left whitespace-nowrap";
 const stuck = (sticky: boolean | number | undefined, style: React.CSSProperties | undefined) =>
   sticky === undefined || sticky === false ? style : { left: sticky === true ? 0 : sticky, ...style };
+// The runtime colour goes in only as --wm-tint, which the tint utilities read.
+const tinted = (tint: string | undefined, style: React.CSSProperties | undefined) =>
+  tint ? ({ "--wm-tint": tint, ...style } as React.CSSProperties) : style;
 
 export type TableHeadProps = React.ComponentProps<"th"> &
   CellOptions & {
@@ -154,6 +164,7 @@ function TableHead({
   sort,
   onSort,
   aside,
+  tint,
   scope = "col",
   style,
   children,
@@ -170,13 +181,19 @@ function TableHead({
       scope={scope}
       aria-sort={sort}
       aria-labelledby={label}
+      data-tint={tint ? "" : undefined}
       // An aside (a column's edge) reaches past the head's box, so an app's
       // own overflow rule mustn't clip it; the label truncates itself instead.
-      style={aside ? { ...stuck(sticky, style), overflow: "visible" } : stuck(sticky, style)}
+      style={tinted(tint, aside ? { ...stuck(sticky, style), overflow: "visible" } : stuck(sticky, style))}
       className={cn(
         edge,
         "sticky top-0 z-1 bg-muted text-caption font-medium text-muted-foreground",
         quiet && "bg-card text-small font-semibold",
+        // The colour laid over the head's own fill, so a sticky head stays
+        // opaque; its label in foreground, for contrast on the tint. The
+        // column being edited keeps accent, and the colour's edge.
+        tint && "border-t-3 border-t-tint",
+        tint && !focus && "bg-linear-to-b from-tint/16 to-tint/16 text-foreground",
         numeric && "text-right",
         focus && "bg-accent text-accent-foreground",
         sticky !== undefined && sticky !== false && "z-2",
@@ -222,17 +239,20 @@ function TableHead({
 
 export type TableCellProps = React.ComponentProps<"td"> & CellOptions;
 
-function TableCell({ className, numeric, focus, sticky, style, ...props }: TableCellProps) {
+function TableCell({ className, numeric, focus, sticky, tint, style, ...props }: TableCellProps) {
   return (
     <td
       data-slot="table-cell"
       data-numeric={numeric || undefined}
-      style={stuck(sticky, style)}
+      data-tint={tint ? "" : undefined}
+      style={tinted(tint, stuck(sticky, style))}
       className={cn(
         edge,
         // A figure chosen for useSelectionSum.
         "data-sum:bg-accent",
         numeric && "text-right font-mono text-small",
+        // Before focus and sticky, so their fills win.
+        tint && "bg-tint/8",
         focus && "bg-accent",
         sticky !== undefined && sticky !== false && "sticky z-1 bg-card",
         className,

@@ -1,7 +1,7 @@
 import type { CSSProperties } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect } from "storybook/test";
-import { Badge } from "@ways-means/ui";
+import { Badge, Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@ways-means/ui";
 
 // Colours a person picks or a source brings, known only at runtime. They are
 // sample data, so they're literal here; an app gets them from its data.
@@ -11,6 +11,18 @@ const samples = [
   { name: "Studio", colour: "#8e5bd6" },
   { name: "Shared calendar", colour: "#c2880a" },
   { name: "Unset", colour: undefined },
+];
+
+// A table whose columns each stand for something with its own colour.
+const columns = [
+  { name: "Design", colour: "#2a9d8f", focus: false },
+  { name: "Travel", colour: "#d1453b", focus: true },
+  { name: "Studio", colour: "#8e5bd6", focus: false },
+];
+const rows = [
+  { name: "First item", figures: ["1,200.00", "950.00", "2,400.00"] },
+  { name: "Second item", figures: ["310.00", "1,075.50", "88.00"] },
+  { name: "Third item", figures: ["4,500.00", "4,200.00", "4,812.25"] },
 ];
 
 // Set as close as possible to where it's read: on the item.
@@ -46,6 +58,32 @@ function Examples({ appearance }: { appearance: "light" | "dark" }) {
           </div>
         ))}
       </div>
+      {/* A column in a runtime colour: its head and each of its cells take the
+          same tint. The column being edited keeps accent, with its colour's edge. */}
+      <Table aria-label={`Tinted columns, ${appearance}`} data-testid="tinted-table">
+        <TableHeader>
+          <TableRow>
+            <TableHead>Item</TableHead>
+            {columns.map((c) => (
+              <TableHead key={c.name} numeric tint={c.colour} focus={c.focus}>
+                {c.name}
+              </TableHead>
+            ))}
+          </TableRow>
+        </TableHeader>
+        <TableBody>
+          {rows.map((r) => (
+            <TableRow key={r.name}>
+              <TableCell>{r.name}</TableCell>
+              {r.figures.map((f, i) => (
+                <TableCell key={columns[i].name} numeric tint={columns[i].colour} focus={columns[i].focus}>
+                  {f}
+                </TableCell>
+              ))}
+            </TableRow>
+          ))}
+        </TableBody>
+      </Table>
     </section>
   );
 }
@@ -78,6 +116,11 @@ function Tint() {
         <li>
           Set <code>--wm-tint</code> on the item, not high up the page, so nothing inside picks up a stale colour.
         </li>
+        <li>
+          To colour a table's column, give the same <code>tint</code> to its TableHead and each of its TableCells: cells
+          take <code>/8</code>, the head <code>/16</code> and a top edge. The column being edited (<code>focus</code>),
+          sticky cells and a row's own fill keep theirs.
+        </li>
       </ul>
     </main>
   );
@@ -106,6 +149,17 @@ export const RuntimeColour: StoryObj = {
       section.append(muted);
       await expect(bg(swatches[swatches.length - 1])).toBe(getComputedStyle(muted).color);
       muted.remove();
+      // A tinted column: cells at 8%, the head at 16% with the colour's edge;
+      // the focus column's head stays on accent and keeps its edge.
+      const table = section.querySelector('[data-testid="tinted-table"]')!;
+      const heads = table.querySelectorAll('[data-slot="table-head"][data-tint]');
+      await expect(heads.length).toBe(3);
+      await expect(getComputedStyle(heads[0]).borderTopColor).toBe("rgb(42, 157, 143)");
+      await expect(getComputedStyle(heads[0]).backgroundImage).toContain("gradient");
+      await expect(getComputedStyle(heads[1]).borderTopColor).toBe("rgb(209, 69, 59)");
+      const cells = table.querySelectorAll('[data-slot="table-cell"][data-tint]');
+      await expect(cells.length).toBe(9);
+      await expect(bg(cells[0])).toMatch(/ \/ 0\.08\)$|0\.08\)$/);
     }
   },
 };
