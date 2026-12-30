@@ -20,3 +20,8 @@
 ## 4. Docs
 
 - [x] 4.1 README's runtime colour section: TableHead's and TableCell's `tint`, and tinting a column by passing it to each cell
+
+## 5. The column being edited keeps its colour
+
+- [x] 5.1 A tinted `focus` column: cells `bg-tint/16`; head the colour at 28%, its top edge, and `border-b-2 border-b-primary`; untinted `focus` stays on `accent`
+- [x] 5.2 Tests and the Tint story's play function for it; the story's note

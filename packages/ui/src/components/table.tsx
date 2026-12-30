@@ -129,7 +129,8 @@ type CellOptions = {
    * A colour known only at runtime, such as one a person chose for what the
    * column stands for. Give it to a column's head and each of its cells: a
    * cell takes a soft fill of it, the head a stronger fill and a top edge.
-   * `focus`, `sticky` and a row's own fill win over it.
+   * With `focus` the column keeps its colour, stronger, and its head an
+   * accent edge along the bottom. `sticky` and a row's own fill win over it.
    */
   tint?: string;
 };
@@ -191,11 +192,13 @@ function TableHead({
         quiet && "bg-card text-small font-semibold",
         // The colour laid over the head's own fill, so a sticky head stays
         // opaque; its label in foreground, for contrast on the tint. The
-        // column being edited keeps accent, and the colour's edge.
+        // column being edited keeps its colour, stronger, with an accent edge
+        // along the bottom to say it is the one being edited.
         tint && "border-t-3 border-t-tint",
         tint && !focus && "bg-linear-to-b from-tint/16 to-tint/16 text-foreground",
+        tint && focus && "border-b-2 border-b-primary bg-linear-to-b from-tint/28 to-tint/28 text-foreground",
         numeric && "text-right",
-        focus && "bg-accent text-accent-foreground",
+        focus && !tint && "bg-accent text-accent-foreground",
         sticky !== undefined && sticky !== false && "z-2",
         // The button takes the padding, so the whole head sorts.
         sort && "px-0",
@@ -251,9 +254,10 @@ function TableCell({ className, numeric, focus, sticky, tint, style, ...props }:
         // A figure chosen for useSelectionSum.
         "data-sum:bg-accent",
         numeric && "text-right font-mono text-small",
-        // Before focus and sticky, so their fills win.
-        tint && "bg-tint/8",
-        focus && "bg-accent",
+        // Before sticky, so its fill wins. The column being edited keeps its
+        // colour, twice as strong; untinted, it is on accent.
+        tint && (focus ? "bg-tint/16" : "bg-tint/8"),
+        focus && !tint && "bg-accent",
         sticky !== undefined && sticky !== false && "sticky z-1 bg-card",
         className,
       )}

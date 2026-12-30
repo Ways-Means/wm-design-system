@@ -15,7 +15,7 @@
   - A cell's text is unchanged.
 - **A column is tinted by giving `tint` to its head and to each of its cells.** The app knows which cells form a column; the table doesn't track columns.
 - **Other states win over the fill:**
-  - `focus` (the column being edited) keeps `accent`. A tinted head keeps its top edge, so the colour still shows.
+  - `focus` (the column being edited) keeps its colour, stronger: cells at 16% instead of 8%, the head at 28% with its top edge, and a 2px `primary` edge along the head's bottom to mark it as the one being edited. An untinted `focus` column stays on `accent`.
   - `sticky` keeps `card`.
   - A `selected`, `heading` or `interactive` row's fill and a figure chosen for a selection sum keep theirs.
 - **Without `tint`,** TableHead and TableCell render exactly as before.
