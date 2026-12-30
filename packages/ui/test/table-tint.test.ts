@@ -35,14 +35,21 @@ describe("A tinted column", () => {
       expect.arrayContaining(["border-t-3", "border-t-tint", "bg-muted", "bg-linear-to-b", "from-tint/16", "to-tint/16", "text-foreground"]),
     );
   });
-  it("the column being edited keeps accent, and its head the edge", () => {
+  it("the column being edited keeps its colour, stronger, and its head an accent edge", () => {
     const h = classOf(head({ tint: "#2a9d8f", focus: true }), "table-head");
-    expect(h).toContain("bg-accent");
+    expect(h).not.toContain("bg-accent");
     expect(h).not.toContain("from-tint/16");
-    expect(h).toEqual(expect.arrayContaining(["border-t-3", "border-t-tint"]));
+    expect(h).toEqual(
+      expect.arrayContaining(["border-t-3", "border-t-tint", "from-tint/28", "to-tint/28", "border-b-2", "border-b-primary", "text-foreground"]),
+    );
     const c = classOf(cell({ tint: "#2a9d8f", focus: true }), "table-cell");
-    expect(c).toContain("bg-accent");
+    expect(c).toContain("bg-tint/16");
+    expect(c).not.toContain("bg-accent");
     expect(c).not.toContain("bg-tint/8");
+  });
+  it("untinted, the column being edited is on accent as before", () => {
+    expect(classOf(head({ focus: true }), "table-head")).toEqual(expect.arrayContaining(["bg-accent", "text-accent-foreground"]));
+    expect(classOf(cell({ focus: true }), "table-cell")).toContain("bg-accent");
   });
   it("a sticky cell keeps card, and its offset", () => {
     const html = cell({ tint: "#2a9d8f", sticky: 72 });

@@ -15,4 +15,4 @@ The Token mapping page SHALL list `--color-tint` and the `--wm-tint` input, read
 
 #### Scenario: A tinted table
 - **WHEN** the Tint story's table is shown in Light and in Dark
-- **THEN** each tinted column's cells show a soft fill of its colour, its head a stronger fill and a top edge, and the `focus` column's head is on `accent` with its colour's edge
+- **THEN** each tinted column's cells show a soft fill of its colour, its head a stronger fill and a top edge, and the `focus` column shows its colour more strongly, its head with an accent edge along the bottom

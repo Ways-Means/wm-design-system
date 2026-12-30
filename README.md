@@ -188,7 +188,7 @@ no theme sets it. Badge takes it as a prop, `<Badge tint={label.colour}>`.
 TableHead and TableCell take `tint` too, to colour a table's column: give the
 same colour to the column's head and each of its cells. Cells take a soft fill
 (`/8`); the head lays the colour at `/16` over its own fill, with a top edge
-and its label in `foreground`. `focus`, `sticky` and a row's own fill win.
+and its label in `foreground`. The column being edited (`focus`) keeps its colour, stronger, with a `primary` edge under its head; `sticky` and a row's own fill win.
 
 ```tsx
 <TableHead numeric tint={group.colour}>{group.name}</TableHead>

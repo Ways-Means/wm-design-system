@@ -118,8 +118,9 @@ function Tint() {
         </li>
         <li>
           To colour a table's column, give the same <code>tint</code> to its TableHead and each of its TableCells: cells
-          take <code>/8</code>, the head <code>/16</code> and a top edge. The column being edited (<code>focus</code>),
-          sticky cells and a row's own fill keep theirs.
+          take <code>/8</code>, the head <code>/16</code> and a top edge. The column being edited (<code>focus</code>)
+          keeps its colour, twice as strong, with an accent edge under its head. Sticky cells and a row's own fill keep
+          theirs.
         </li>
       </ul>
     </main>
@@ -150,16 +151,20 @@ export const RuntimeColour: StoryObj = {
       await expect(bg(swatches[swatches.length - 1])).toBe(getComputedStyle(muted).color);
       muted.remove();
       // A tinted column: cells at 8%, the head at 16% with the colour's edge;
-      // the focus column's head stays on accent and keeps its edge.
+      // the focus column keeps its colour, stronger, with an accent edge.
       const table = section.querySelector('[data-testid="tinted-table"]')!;
       const heads = table.querySelectorAll('[data-slot="table-head"][data-tint]');
       await expect(heads.length).toBe(3);
       await expect(getComputedStyle(heads[0]).borderTopColor).toBe("rgb(42, 157, 143)");
       await expect(getComputedStyle(heads[0]).backgroundImage).toContain("gradient");
       await expect(getComputedStyle(heads[1]).borderTopColor).toBe("rgb(209, 69, 59)");
+      await expect(getComputedStyle(heads[1]).backgroundImage).toContain("gradient");
+      await expect(getComputedStyle(heads[1]).borderBottomWidth).toBe("2px");
       const cells = table.querySelectorAll('[data-slot="table-cell"][data-tint]');
       await expect(cells.length).toBe(9);
       await expect(bg(cells[0])).toMatch(/ \/ 0\.08\)$|0\.08\)$/);
+      // Cells go Design, Travel, Studio along each row: Travel is the focus column.
+      await expect(bg(cells[1])).toMatch(/ \/ 0\.16\)$|0\.16\)$/);
     }
   },
 };
